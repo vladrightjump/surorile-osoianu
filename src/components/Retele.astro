@@ -3,11 +3,9 @@ import Icon from './Icon.astro';
 import { retele } from '../data/continut';
 ---
 <div class="retele">
-  {retele.map((r) => <a href={r.link} target="_blank" rel="noopener" aria-label={r.nume}><Icon nume={r.icon} /></a>)}
+  {retele.map((r) => <a href={r.link} target="_blank" rel="noopener" class="patrat" aria-label={r.nume}><Icon nume={r.icon} /></a>)}
 </div>
 
 <style>
-  .retele { display: flex; gap: var(--spatiu-1); }
-  a { width: 44px; height: 44px; border-radius: var(--raza); display: grid; place-items: center; background: var(--fond-retele, var(--cald)); transition: background-color var(--rapid) ease, color var(--rapid) ease; }
-  @media (hover: hover) and (pointer: fine) { a:hover { background: var(--teracota); color: var(--alb); } }
+  .retele { display: flex; gap: var(--spatiu-1); --latura: 44px; --fond: var(--fond-retele, var(--cald)); }
 </style>

@@ -13,13 +13,13 @@ import Retele from './Retele.astro';
       <div class="linii">
         <div class="linie">
           <span class="semn"><Icon nume="mail" /></span>
-          <a href={`mailto:${contact.email}`}><small>Email</small>{contact.email}</a>
+          <a href={`mailto:${contact.email}`}><small>Email</small><span class="cusut">{contact.email}</span></a>
           <button id="copiaza" data-email={contact.email} aria-label="Copiază adresa de email">
             <span class="stare"><Icon nume="copy" /></span><span class="stare gata"><Icon nume="check" /></span><span class="cuvant" aria-live="polite">Copiază</span>
           </button>
         </div>
         {contact.telefoane.map((t) => (
-          <a class="linie" href={`tel:${t.tel}`}><span class="semn"><Icon nume="phone" /></span><span><small>{t.tara}</small>{t.numar}</span></a>
+          <a class="linie" href={`tel:${t.tel}`}><span class="semn"><Icon nume="phone" /></span><span><small>{t.tara}</small><span class="cusut">{t.numar}</span></span></a>
         ))}
       </div>
     </div>
@@ -35,12 +35,14 @@ import Retele from './Retele.astro';
   footer { overflow: clip; }
   .contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--spatiu-5); align-items: center; padding-block: var(--sectiune); }
   .linii { display: grid; gap: var(--spatiu-2); margin-top: var(--spatiu-5); max-width: 620px; }
-  .linie { display: grid; grid-template-columns: 52px 1fr auto; gap: var(--spatiu-3); align-items: center; background: var(--alb); border-radius: var(--raza-mare); padding: 14px 18px 14px 14px; font-weight: 700; font-size: var(--text-3); line-height: var(--rand-2); text-decoration: none; transition: transform var(--rapid) var(--ease-out); }
+  .linie { display: grid; grid-template-columns: 52px 1fr auto; gap: var(--spatiu-3); align-items: center; background: var(--alb); border-radius: var(--raza-mare); padding: 14px 18px 14px 14px; font-weight: 700; font-size: var(--text-3); line-height: var(--rand-2); text-decoration: none; }
+  .cusut { display: inline-block; }
+  .cusut::after { bottom: -5px; }
   .linie a { text-decoration: none; }
   small { display: block; font-size: var(--text-1); font-weight: 500; color: var(--soft); }
-  .semn { width: 52px; height: 52px; border-radius: var(--raza); background: var(--teracota); color: var(--alb); display: grid; place-items: center; }
+  .semn { width: 52px; height: 52px; border-radius: var(--raza); background: var(--teracota); color: var(--alb); display: grid; place-items: center; transition: background-color var(--rapid) ease; }
   .semn :global(.icon) { transition: transform var(--mediu) var(--ease-out); }
-  #copiaza { display: grid; grid-template-columns: 24px auto; gap: var(--spatiu-1); align-items: center; font-size: var(--text-1); color: var(--teracota); min-height: 44px; padding: 0 6px; }
+  #copiaza { display: grid; grid-template-columns: 24px auto; gap: var(--spatiu-1); align-items: center; font-size: var(--text-1); color: var(--teracota); min-height: 44px; padding: 0 var(--spatiu-2); border-radius: var(--raza); transition: scale var(--rapid) var(--ease-out), background-color var(--rapid) ease; }
   .stare { grid-area: 1 / 1; transition: opacity var(--rapid) ease, transform var(--rapid) var(--ease-out); }
   .stare.gata, #copiaza:global(.gata) .stare:not(.gata) { opacity: 0; transform: scale(0.8); }
   #copiaza:global(.gata) .stare.gata { opacity: 1; transform: none; }
@@ -57,6 +59,7 @@ import Retele from './Retele.astro';
   .sigla :global(.orange) { fill: var(--teracota); }
   .sigla :global(.peach) { fill: var(--sofran); }
   .sigla :global(.inel), .sigla :global(.motiv) { transform-origin: 375.4px 370.8px; }
+  .sigla :global(.motiv) { transition: rotate var(--aparitie) var(--ease-out); }
   .sigla :global(.litera), .sigla :global(.romb) { transform-box: fill-box; transform-origin: center; }
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .sigla :global(.inel), :global(.js) .sigla :global(.litera), :global(.js) .sigla :global(.romb) { opacity: 0; }
@@ -72,10 +75,13 @@ import Retele from './Retele.astro';
     @keyframes sfert { 0%, 14% { transform: rotate(0); } 25%, 39% { transform: rotate(90deg); } 50%, 64% { transform: rotate(180deg); } 75%, 89% { transform: rotate(270deg); } 100% { transform: rotate(360deg); } }
   }
   @media (hover: hover) and (pointer: fine) {
-    a.linie:hover, .linie:has(a:hover) { transform: translateX(6px); }
-    a.linie:hover .semn :global(.icon) { transform: rotate(-14deg) scale(1.1); }
+    a.linie:hover .semn, .linie:has(a:hover) .semn { background: var(--teracota-inchis); }
+    a.linie:hover .semn :global(.icon), .linie:has(a:hover) .semn :global(.icon) { transform: rotate(-14deg) scale(1.12); }
+    #copiaza:hover { background: var(--cald); }
+    .sigla:hover :global(.motiv) { rotate: 90deg; }
   }
   @media (max-width: 1100px) { .linie { font-size: var(--text-2); gap: var(--spatiu-3); } .cuvant { display: none; } #copiaza { grid-template-columns: 24px; } }
+  @media (prefers-reduced-motion: reduce) { .semn :global(.icon), .sigla :global(.motiv) { transition: none; transform: none !important; rotate: none !important; } }
   @media (max-width: 700px) {
     .contact { grid-template-columns: minmax(0, 1fr); }
     .linie { padding-right: var(--spatiu-1); }

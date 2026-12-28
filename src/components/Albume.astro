@@ -58,7 +58,7 @@ const ales = 3;
   .platan::after { content: ''; position: absolute; inset: 48.6%; border-radius: 50%; background: var(--alb); }
   @keyframes invarte { to { transform: rotate(1turn); } }
 
-  .rand { display: grid; grid-template-columns: 72px 1fr 28px; gap: var(--spatiu-3); align-items: center; width: 100%; padding: var(--spatiu-2); border-radius: var(--raza-mare); transition: background-color var(--rapid) ease; }
+  .rand { display: grid; grid-template-columns: 72px 1fr 28px; gap: var(--spatiu-3); align-items: center; width: 100%; padding: var(--spatiu-2); border-radius: var(--raza-mare); transition: scale var(--rapid) var(--ease-out), background-color var(--rapid) ease; }
   .rand :global(img) { border-radius: var(--raza-mica); aspect-ratio: 1; height: auto; }
   .rand b { font-size: var(--text-3); line-height: var(--rand-2); font-weight: 700; }
   .rand :global(.icon) { opacity: 0; color: var(--teracota); transform: scale(0.8); transition: opacity var(--rapid) ease, transform var(--rapid) var(--ease-out); }
@@ -67,6 +67,7 @@ const ales = 3;
   .asculta { display: flex; gap: var(--spatiu-2); margin-top: var(--spatiu-4); padding-left: 12px; flex-wrap: wrap; }
 
   @media (hover: hover) and (pointer: fine) {
+    .rand:hover { background: var(--cald); }
     .scena:hover .platan { animation-play-state: running; }
     .scena:global(.vazut):not(:global(.schimba)):hover .disc { transform: translateX(7%); }
     .scena:hover .coperti { transform: translateX(-2%) rotate(-1deg); }

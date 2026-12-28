@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Pagina from '../layouts/Pagina.astro';
 import Antet from '../components/Antet.astro';
+import Icon from '../components/Icon.astro';
 import Subsol from '../components/Subsol.astro';
 import { capitole } from '../data/poveste';
 import muchia from '../assets/foto/muchia.jpg';
@@ -20,7 +21,7 @@ import motiv from '../assets/broderie/motiv-teracota.png';
       <aside>
         <div class="fir" aria-hidden="true"><i></i></div>
         <nav aria-label="Capitole">
-          {capitole.map((c, i) => <a href={`#${c.id}`} style={`--loc:${i / capitole.length}`}><span>{c.nume}</span></a>)}
+          {capitole.map((c, i) => <a href={`#${c.id}`} style={`--loc:${i / capitole.length}`}><span class="cusut">{c.nume}</span></a>)}
         </nav>
       </aside>
 
@@ -52,7 +53,7 @@ import motiv from '../assets/broderie/motiv-teracota.png';
             </div>
           </article>
         ))}
-        <a class="btn plin" href="/#despre">Înapoi la pagina principală</a>
+        <a class="btn plin" href="/#despre"><Icon nume="left" />Înapoi la pagina principală</a>
       </div>
     </div>
   </main>
@@ -79,9 +80,8 @@ import motiv from '../assets/broderie/motiv-teracota.png';
   .fir::before { opacity: 0.16; }
   :global(.js) .fir i { mask-image: linear-gradient(180deg, #000 calc(var(--citit, 0) * 106% - 6%), transparent calc(var(--citit, 0) * 106%)); }
   aside nav { position: relative; }
-  aside a { position: absolute; top: calc(var(--loc) * 100%); left: 0; padding: 4px 0; font-size: var(--text-3); font-weight: 800; line-height: var(--rand-2); text-decoration: none; transition: transform var(--rapid) var(--ease-out); }
-  aside a span { color: transparent; background: linear-gradient(90deg, var(--teracota) calc(var(--c, 0) * 100%), var(--sters) 0); background-clip: text; -webkit-background-clip: text; }
-  @media (hover: hover) and (pointer: fine) { aside a:hover { transform: translateX(6px); } }
+  aside a { position: absolute; top: calc(var(--loc) * 100%); left: 0; padding: 4px 0; font-size: var(--text-3); font-weight: 800; line-height: var(--rand-2); text-decoration: none; }
+  aside a span { display: inline-block; color: transparent; background: linear-gradient(90deg, var(--teracota) calc(var(--c, 0) * 100%), var(--sters) 0); background-clip: text; -webkit-background-clip: text; }
 
   article { scroll-margin-top: 24px; }
   article + article { margin-top: clamp(80px, 9vw, 128px); }
@@ -127,7 +127,6 @@ import motiv from '../assets/broderie/motiv-teracota.png';
   }
   @media (prefers-reduced-motion: reduce) {
     :global(.js) .intreaga :global(img), :global(.js) .intreaga:not(.vazut) :global(img) { clip-path: none; scale: 1; transition: none; }
-    aside a { transition: none; }
   }
 </style>
 

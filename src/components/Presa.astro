@@ -10,8 +10,8 @@ const nume = { podcast: 'Podcast', tv: 'TV', radio: 'Radio', articol: 'Articol' 
     <div class="presa" data-apare>
       {aparitii.map((a, i) => (
         <a href={a.link} target="_blank" rel="noopener" style={`--i:${i % 3}`}>
-          <div class="foto"><Image src={a.foto} alt="" widths={[420, 800]} sizes="(max-width: 700px) 100vw, 420px" /></div>
-          <h3><Icon nume={a.fel} /><span><span class="sr">{nume[a.fel]}: </span>{a.sursa}</span><Icon nume="ext" marime={20} /></h3>
+          <div class="foto poza"><Image src={a.foto} alt="" widths={[420, 800]} sizes="(max-width: 700px) 100vw, 420px" /></div>
+          <h3><Icon nume={a.fel} /><span class="cusut"><span class="sr">{nume[a.fel]}: </span>{a.sursa}</span><Icon nume="ext" marime={20} /></h3>
           <p>{a.titlu}</p>
         </a>
       ))}
@@ -21,18 +21,16 @@ const nume = { podcast: 'Podcast', tv: 'TV', radio: 'Radio', articol: 'Articol' 
 
 <style>
   .presa { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spatiu-5) var(--spatiu-4); margin-top: var(--spatiu-5); }
-  a { text-decoration: none; display: block; }
-  .foto { aspect-ratio: 16 / 9; border-radius: var(--raza-mare); overflow: hidden; }
-  .foto :global(img) { transition: transform var(--lent) var(--ease-out); }
+  a { text-decoration: none; display: block; --apasat: 0.985; }
+  .foto { aspect-ratio: 16 / 9; border-radius: var(--raza-mare); }
   h3 { display: flex; align-items: center; gap: var(--spatiu-2); font-size: var(--text-3); font-weight: 800; line-height: var(--rand-2); margin: 16px 0 6px; }
   h3 :global(.icon) { color: var(--teracota); }
   h3 :global(.icon:last-child) { margin-left: auto; transition: transform var(--rapid) var(--ease-out); }
   p { color: var(--soft); font-size: var(--text-2); line-height: var(--rand-3); }
   @media (hover: hover) and (pointer: fine) {
-    a:hover .foto :global(img) { transform: scale(1.05); }
     a:hover h3 :global(.icon:last-child) { transform: translate(3px, -3px); }
   }
   @media (max-width: 1100px) { .presa { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 700px) { .presa { grid-template-columns: 1fr; gap: var(--spatiu-4); margin-top: var(--spatiu-4); } }
-  @media (prefers-reduced-motion: reduce) { .foto :global(img) { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { h3 :global(.icon:last-child) { transition: none; transform: none !important; } }
 </style>

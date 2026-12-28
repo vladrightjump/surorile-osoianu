@@ -8,7 +8,7 @@ import Icon from './Icon.astro';
     <h2>Video</h2>
     <div class="video">
       <div>
-        <div class="ecran">
+        <div class="ecran poza">
           <div class="cadru"></div>
           {clipuri.map((c, i) => <div class:list={['poster', { activ: i === 0 }]}><Image src={c.poster} alt="" widths={[640, 1280]} sizes="(max-width: 1100px) 100vw, 910px" /></div>)}
           <button class="reda" aria-label={`Redă: ${clipuri[0].titlu}`}><span><Icon nume="play" marime={38} /></span></button>
@@ -18,7 +18,7 @@ import Icon from './Icon.astro';
       <div class="clipuri">
         {clipuri.map((c, i) => (
           <button class="clip" aria-pressed={i === 0 ? 'true' : 'false'} data-id={c.id} data-start={c.start}>
-            <span class="mica"><Image src={c.poster} alt="" width={300} height={169} /><i><Icon nume="play" marime={18} /></i></span><span class="nume-clip">{c.titlu}</span>
+            <span class="mica poza"><Image src={c.poster} alt="" width={300} height={169} /><i><Icon nume="play" marime={18} /></i></span><span class="nume-clip">{c.titlu}</span>
           </button>
         ))}
         <a class="btn calm" href="https://www.youtube.com/@SurorileOsoianuOfficial" target="_blank" rel="noopener"><Icon nume="youtube" />Canalul de YouTube</a>
@@ -29,31 +29,30 @@ import Icon from './Icon.astro';
 
 <style>
   .video { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--spatiu-4); margin-top: var(--spatiu-5); }
-  .ecran { position: relative; aspect-ratio: 16 / 9; border-radius: var(--raza-mare); overflow: hidden; background: var(--ink); }
+  .ecran { position: relative; aspect-ratio: 16 / 9; border-radius: var(--raza-mare); background: var(--ink); }
   .cadru, .cadru :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .poster { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity var(--mediu) ease, visibility 0s var(--mediu); }
   .poster.activ { opacity: 1; visibility: visible; transition: opacity var(--mediu) ease; }
-  .poster :global(img) { transition: transform var(--aparitie) var(--ease-out); }
   .ecran:global(.merge) .poster { opacity: 0; visibility: hidden; transition: opacity var(--lent) ease, visibility 0s var(--lent); }
-  .reda { position: absolute; inset: 0; width: 100%; display: grid; place-items: center; outline-offset: -6px; }
-  .reda span { width: 92px; height: 92px; border-radius: 50%; background: var(--teracota); color: var(--alb); display: grid; place-items: center; transition: transform var(--mediu) var(--ease-out); }
+  .reda { position: absolute; inset: 0; width: 100%; display: grid; place-items: center; outline-offset: -6px; --apasat: 1; }
+  .reda span { width: 92px; height: 92px; border-radius: 50%; background: var(--teracota); color: var(--alb); display: grid; place-items: center; transition: transform var(--mediu) var(--ease-out), scale var(--rapid) var(--ease-out), background-color var(--rapid) ease; }
   /* În timpul previzualizării butonul se dă la o parte, ca să se vadă clipul. */
   .ecran:global(.merge) .reda span { transform: translate(calc(var(--lat, 400px) * -1), var(--inalt, 200px)) scale(0.62); }
   .reda:active span { scale: 0.95; }
   .ecran:global(.canta) .reda { display: none; }
   .titlu { font-weight: 700; font-size: var(--text-4); line-height: var(--rand-2); margin-top: var(--spatiu-3); }
   .clipuri { display: flex; flex-direction: column; gap: var(--spatiu-2); }
-  .clip { display: grid; grid-template-columns: 150px 1fr; gap: var(--spatiu-3); align-items: center; padding: var(--spatiu-2); border-radius: var(--raza-mare); font-weight: 700; line-height: var(--rand-2); transition: background-color var(--rapid) ease; }
+  .clip { display: grid; grid-template-columns: 150px 1fr; gap: var(--spatiu-3); align-items: center; padding: var(--spatiu-2); border-radius: var(--raza-mare); font-weight: 700; line-height: var(--rand-2); transition: scale var(--rapid) var(--ease-out), background-color var(--rapid) ease; }
   .clip[aria-pressed='true'] { background: var(--alb); }
-  .mica { position: relative; display: block; border-radius: var(--raza-mica); overflow: hidden; aspect-ratio: 16 / 9; }
-  .mica :global(img) { transition: transform var(--lent) var(--ease-out); }
-  .mica i { position: absolute; left: 8px; bottom: 8px; width: 34px; height: 34px; border-radius: 50%; background: var(--alb); color: var(--teracota); display: grid; place-items: center; transition: transform var(--rapid) var(--ease-out), background-color var(--rapid) ease, color var(--rapid) ease; }
+  .mica { position: relative; display: block; border-radius: var(--raza-mica); aspect-ratio: 16 / 9; }
+  .mica i { position: absolute; left: 8px; bottom: 8px; width: 34px; height: 34px; border-radius: 50%; background: var(--alb); color: var(--teracota); display: grid; place-items: center; transition: background-color var(--rapid) ease, color var(--rapid) ease; }
   .clip[aria-pressed='true'] .mica i { background: var(--teracota); color: var(--alb); }
   .clipuri .btn { align-self: flex-start; margin: var(--spatiu-2) 0 0 var(--spatiu-2); }
   @media (hover: hover) and (pointer: fine) {
-    .ecran:hover .poster :global(img) { transform: scale(1.04); }
+    .ecran:hover .reda span { background: var(--teracota-inchis); }
     .ecran:not(:global(.merge)):hover .reda span { transform: scale(1.08); }
-    .clip:hover .mica :global(img) { transform: scale(1.06); }
+    .clip:hover { background: var(--alb); }
+    .clip:hover .mica i { background: var(--teracota); color: var(--alb); }
   }
   @media (max-width: 1100px) {
     .video { grid-template-columns: minmax(0, 1fr); }
@@ -68,7 +67,7 @@ import Icon from './Icon.astro';
     .clip { grid-template-columns: 130px 1fr; align-items: center; font-size: var(--text-2); }
     .reda span { width: 72px; height: 72px; }
   }
-  @media (prefers-reduced-motion: reduce) { .poster :global(img), .mica :global(img), .reda span { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .reda span { transition: none; } }
 </style>
 
 <script>

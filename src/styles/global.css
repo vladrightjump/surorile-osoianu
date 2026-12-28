@@ -40,6 +40,9 @@
   --mediu: 260ms;
   --lent: 520ms;
   --aparitie: 900ms;
+  /* O cruciuliță, folosită ca șablon: culoarea vine de la elementul care o poartă. */
+  --cruce: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Cpath d='M1 1l5 5M6 1 1 6' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
@@ -60,6 +63,7 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; background:
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
 button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; }
 a { color: inherit; }
+a, button { transition: scale var(--rapid) var(--ease-out); }
 h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 60px); line-height: var(--rand-1); letter-spacing: -0.01em; text-wrap: balance; }
 .icon { flex: none; fill: currentColor; display: block; }
 .w { max-width: 1440px; margin: auto; padding-inline: var(--margine); }
@@ -71,21 +75,45 @@ h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 60px); line-height: var(--r
   display: inline-flex; align-items: center; justify-content: center; gap: var(--spatiu-2);
   min-height: 52px; padding: 0 22px; border-radius: var(--raza);
   font-weight: 700; font-size: var(--text-2); text-decoration: none; white-space: nowrap;
-  transition: transform var(--rapid) var(--ease-out), background-color var(--rapid) ease;
+  position: relative; transition: scale var(--rapid) var(--ease-out), background-color var(--rapid) ease;
 }
-.btn:active { transform: scale(0.97); }
-.btn.plin { background: var(--teracota); color: var(--alb); }
+.btn.plin { background: var(--teracota); color: var(--alb); --fir: var(--sofran); }
 .btn.calm { background: var(--nisip); }
+.cald .btn.calm { background: var(--nisip-inchis); }
+
+/* Butonul pătrat, doar cu iconiță. */
 .patrat {
-  width: 52px; height: 52px; border-radius: var(--raza); background: var(--alb); color: var(--teracota);
-  display: grid; place-items: center; flex: none;
-  transition: transform var(--rapid) var(--ease-out), background-color var(--rapid) ease;
+  width: var(--latura, 52px); height: var(--latura, 52px); border-radius: var(--raza);
+  background: var(--fond, var(--alb)); color: var(--teracota); display: grid; place-items: center; flex: none;
+  transition: scale var(--rapid) var(--ease-out), background-color var(--rapid) ease, color var(--rapid) ease;
 }
-.patrat:active { transform: scale(0.95); }
+
+/* O fotografie în ramă: rama stă pe loc, fotografia se apropie puțin. */
+.poza { overflow: hidden; }
+.poza img { transition: transform var(--lent) var(--ease-out); }
+.btn .icon, .patrat .icon { transition: transform var(--mediu) var(--ease-out); }
+
+/* Cusătura: un rând de cruciulițe care se coase de la stânga la dreapta sub ce atingi. */
+.cusut { position: relative; }
+.cusut::after, .btn::after {
+  content: ''; position: absolute; inset: auto 0 -7px; height: 7px; pointer-events: none;
+  background: var(--fir, var(--teracota)); mask: var(--cruce) 0 0 / 7px 7px round;
+  clip-path: inset(0 100% 0 0); transition: clip-path var(--mediu) steps(12);
+}
+.btn::after { inset: auto 22px 5px; }
+.cusut[aria-current]::after, [aria-current] .cusut::after { clip-path: inset(0); }
 
 @media (hover: hover) and (pointer: fine) {
   .btn.plin:hover { background: var(--teracota-inchis); }
-  .btn.calm:hover { background: var(--nisip-inchis); }
+  .btn.calm:hover { background: var(--sofran); }
+  .btn:hover .icon { transform: rotate(-8deg) scale(1.12); }
+  .patrat:hover, button:hover .patrat { background: var(--teracota); color: var(--alb); }
+  .patrat:hover .icon, button:hover .patrat .icon { transform: scale(1.12); }
+  .poza:hover img, a:hover .poza img, button:hover .poza img { transform: scale(1.05); }
+  .btn:hover::after, .cusut:hover::after, a:hover .cusut::after { clip-path: inset(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button):active { scale: var(--apasat, 0.97); }
 }
 
 /* Apariții la derulare. Fără JavaScript totul rămâne vizibil. */
@@ -101,5 +129,7 @@ h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 60px); line-height: var(--r
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .poza img, .btn .icon, .patrat .icon { transition: none; transform: none !important; }
+  .cusut::after, .btn::after { transition: none; }
   .js [data-apare] > *, .js [data-apare]:not(.vazut) > * { opacity: 1; transform: none; transition: none; }
 }

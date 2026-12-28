@@ -9,9 +9,9 @@ const mari = await Promise.all(galerie.map((g) => getImage({ src: g.foto, width:
     <h2>Galerie foto</h2>
     <div class="galerie">
       {galerie.map((g, i) => (
-        <button class="foto adanc" data-mare={mari[i].src} data-alt={g.alt} aria-label={`Mărește: ${g.alt}`}>
+        <button class="foto poza adanc" data-mare={mari[i].src} data-alt={g.alt} aria-label={`Mărește: ${g.alt}`}>
           <Image src={g.foto} alt={g.alt} widths={[400, 800, 1100]} sizes="(max-width: 700px) 100vw, 780px" />
-          <span class="lupa"><Icon nume="zoom" /></span>
+          <span class="lupa patrat"><Icon nume="zoom" /></span>
         </button>
       ))}
     </div>
@@ -25,14 +25,14 @@ const mari = await Promise.all(galerie.map((g) => getImage({ src: g.foto, width:
 
 <style>
   .galerie { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--spatiu-3); margin-top: var(--spatiu-5); }
-  .foto { position: relative; height: clamp(240px, 29vw, 420px); border-radius: var(--raza-mare); overflow: hidden; }
+  .foto { position: relative; height: clamp(240px, 29vw, 420px); border-radius: var(--raza-mare); --apasat: 0.985; }
   .foto:nth-child(4n + 1), .foto:nth-child(4n) { grid-column: span 7; }
   .foto:nth-child(4n + 2), .foto:nth-child(4n + 3) { grid-column: span 5; }
-  .foto :global(img) { transition: transform var(--lent) var(--ease-out); }
-  .lupa { position: absolute; right: 14px; bottom: 14px; width: 48px; height: 48px; border-radius: var(--raza); background: var(--alb); color: var(--teracota); display: grid; place-items: center; transition: transform var(--rapid) var(--ease-out), background-color var(--rapid) ease, color var(--rapid) ease; }
+  .lupa { position: absolute; right: 14px; bottom: 14px; }
   @media (hover: hover) and (pointer: fine) {
-    .foto:hover :global(img) { transform: scale(1.06); }
-    .foto:hover .lupa { background: var(--teracota); color: var(--alb); transform: scale(1.08); }
+    [data-pas='-1']:hover :global(.icon) { transform: translateX(-4px); }
+    [data-pas='1']:hover :global(.icon) { transform: translateX(4px); }
+    [data-inchide]:hover :global(.icon) { transform: rotate(90deg); }
   }
   dialog { border: 0; padding: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: var(--cald); color: var(--ink); opacity: 0; transition: opacity var(--rapid) ease, overlay var(--rapid) allow-discrete, display var(--rapid) allow-discrete; }
   dialog[open] { display: grid; grid-template-rows: 76px 1fr 92px; opacity: 1; }
@@ -46,9 +46,8 @@ const mari = await Promise.all(galerie.map((g) => getImage({ src: g.foto, width:
     .foto { height: 180px; }
     .foto:nth-child(n) { grid-column: span 6; }
     .foto:nth-child(3n + 1) { grid-column: span 12; height: 236px; }
-    .lupa { width: 44px; height: 44px; right: 10px; bottom: 10px; }
+    .lupa { --latura: 44px; right: 10px; bottom: 10px; }
   }
-  @media (prefers-reduced-motion: reduce) { .foto :global(img), .lupa { transition: none; } }
 </style>
 
 <script>

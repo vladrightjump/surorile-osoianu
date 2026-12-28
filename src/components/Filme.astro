@@ -39,6 +39,7 @@ import { filme } from '../data/continut';
   small { padding-inline: 4px; font-size: var(--text-1); line-height: var(--rand-2); margin-top: var(--spatiu-2); color: var(--nisip); opacity: 0.72; }
   .cadru[data-lumina='true'] .fereastra :global(img) { opacity: 1; transform: scale(1.06); }
   .capat { width: var(--cadru); flex: none; align-self: flex-start; aspect-ratio: 4 / 3; margin-top: calc(var(--text-4) * var(--rand-1) + var(--spatiu-2)); border-radius: var(--raza-mica); background: var(--ink-2); }
+  @media (hover: hover) and (pointer: fine) { .cadru:hover .fereastra :global(img) { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .cadru[data-lumina='true'] .fereastra :global(img) { transform: none; } }
 
   @media (min-width: 1101px) and (prefers-reduced-motion: no-preference) {
