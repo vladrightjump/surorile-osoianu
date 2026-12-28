@@ -1,0 +1,114 @@
+---
+import { Image } from 'astro:assets';
+import { albume } from '../data/continut';
+import Icon from './Icon.astro';
+const ales = 3;
+---
+<section class="sectiune" id="albume">
+  <div class="w">
+    <h2>Albume</h2>
+    <div class="albume">
+      <div class="scena" data-vazut>
+        <div class="disc" aria-hidden="true">
+          <div class="platan">
+            {albume.map((a, i) => <div class:list={['centru', { activ: i === ales }]}><Image src={a.coperta} alt="" width={220} height={220} /></div>)}
+          </div>
+        </div>
+        <div class="coperti">
+          {albume.map((a, i) => <div class:list={['coperta', { activ: i === ales }]}><Image src={a.coperta} alt={`Coperta albumului ${a.titlu}`} widths={[400, 800]} sizes="(max-width: 700px) 80vw, 520px" /></div>)}
+        </div>
+      </div>
+      <div>
+        <div class="lista">
+          {albume.map((a, i) => (
+            <button class="rand" aria-pressed={i === ales ? 'true' : 'false'} data-spotify={a.spotify} data-apple={a.apple}>
+              <Image src={a.coperta} alt="" width={144} height={144} /><b>{a.titlu}</b><Icon nume="check" marime={28} />
+            </button>
+          ))}
+        </div>
+        <div class="asculta">
+          <a class="btn plin" id="spotify" href={albume[ales].spotify} target="_blank" rel="noopener"><Icon nume="spotify" />Spotify</a>
+          <a class="btn calm" id="apple" href={albume[ales].apple} target="_blank" rel="noopener"><Icon nume="apple" />Apple Music</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .albume { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 72px; align-items: center; margin-top: 44px; }
+  .scena { position: relative; padding-right: 26%; }
+  .coperti { position: relative; z-index: 1; aspect-ratio: 1; border-radius: 14px; box-shadow: 0 18px 40px rgb(42 28 20 / 0.22); transition: transform 420ms var(--ease-out); }
+  .coperta { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity 240ms ease, visibility 0s 240ms; }
+  .coperta.activ { opacity: 1; visibility: visible; transition: opacity 240ms ease; }
+
+  /* Discul iese din copertă, se învârte cât stai deasupra și intră la loc când schimbi albumul. */
+  .disc { position: absolute; z-index: 0; top: 4%; right: 0; width: 68%; aspect-ratio: 1; transition: transform 700ms var(--ease-out); }
+  :global(.js) .scena:not(:global(.vazut)) .disc, .scena:global(.schimba) .disc { transform: translateX(-46%); }
+  .scena:global(.schimba) .disc { transition: transform 220ms var(--ease-in-out); }
+  .platan {
+    position: relative; width: 100%; height: 100%; border-radius: 50%;
+    background:
+      conic-gradient(from 20deg, transparent 0 8%, rgb(255 255 255 / 0.13) 14%, transparent 21% 52%, rgb(255 255 255 / 0.1) 62%, transparent 71%),
+      repeating-radial-gradient(circle, #2a1c14 0 3px, #35251b 3px 4px);
+    animation: invarte 3.2s linear infinite paused;
+  }
+  .centru { position: absolute; inset: 32%; border-radius: 50%; overflow: hidden; opacity: 0; transition: opacity 200ms ease; }
+  .centru.activ { opacity: 1; }
+  .platan::after { content: ''; position: absolute; inset: 48.6%; border-radius: 50%; background: #fff; }
+  @keyframes invarte { to { transform: rotate(1turn); } }
+
+  .rand { display: grid; grid-template-columns: 72px 1fr 28px; gap: 18px; align-items: center; width: 100%; padding: 12px; border-radius: 14px; transition: background-color 160ms ease; }
+  .rand :global(img) { border-radius: 8px; aspect-ratio: 1; height: auto; }
+  .rand b { font-size: 23px; line-height: 1.15; font-weight: 700; }
+  .rand :global(.icon) { opacity: 0; color: var(--teracota); transform: scale(0.8); transition: opacity 160ms ease, transform 200ms var(--ease-out); }
+  .rand[aria-pressed='true'] { background: var(--cald); }
+  .rand[aria-pressed='true'] :global(.icon) { opacity: 1; transform: none; }
+  .asculta { display: flex; gap: 12px; margin-top: 22px; padding-left: 12px; flex-wrap: wrap; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .scena:hover .platan { animation-play-state: running; }
+    .scena:global(.vazut):not(:global(.schimba)):hover .disc { transform: translateX(7%); }
+    .scena:hover .coperti { transform: translateX(-2%) rotate(-1deg); }
+  }
+  .scena:global(.canta) .platan { animation-play-state: running; }
+  @media (max-width: 1100px) {
+    .albume { gap: 32px; }
+    .rand { grid-template-columns: 60px 1fr 24px; gap: 14px; padding: 10px; }
+    .rand b { font-size: 20px; }
+    .asculta .btn { padding: 0 16px; }
+  }
+  @media (max-width: 700px) {
+    .albume { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
+    .asculta { padding-left: 0; }
+    .asculta .btn { flex: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .platan { animation: none; }
+    .disc, .coperti { transition: none !important; transform: none !important; }
+  }
+</style>
+
+<script>
+  import { alege } from '../scripts/alege';
+  import { cuMouse } from '../scripts/miscare';
+
+  const scena = document.querySelector<HTMLElement>('.scena')!;
+  const randuri = [...document.querySelectorAll<HTMLElement>('.lista .rand')];
+  let ceas = 0, oprire = 0;
+  alege(randuri, 'aria-pressed', (i) => {
+    document.querySelector<HTMLAnchorElement>('#spotify')!.href = randuri[i].dataset.spotify!;
+    document.querySelector<HTMLAnchorElement>('#apple')!.href = randuri[i].dataset.apple!;
+    scena.classList.add('schimba');
+    clearTimeout(ceas);
+    clearTimeout(oprire);
+    ceas = window.setTimeout(() => {
+      for (const nume of ['.coperta', '.centru']) scena.querySelectorAll(nume).forEach((c, j) => c.classList.toggle('activ', j === i));
+      scena.classList.remove('schimba');
+      scena.classList.add('canta');
+      oprire = window.setTimeout(() => scena.classList.remove('canta'), 4000);
+    }, 230);
+  });
+  // Pe telefon, o atingere pe copertă învârte discul.
+  scena.addEventListener('click', () => !cuMouse.matches && scena.classList.toggle('canta'));
+</script>

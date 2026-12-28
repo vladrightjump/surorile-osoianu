@@ -1,0 +1,66 @@
+---
+import { filme } from '../data/continut';
+---
+<section class="filme" id="filme">
+  <div class="w"><h2>Filme</h2></div>
+  <div class="pelicula">
+    <ol class="derulare">
+      <li class="start" aria-hidden="true"></li>
+      {filme.map((f, i) => (
+        <li class="cadru" data-lumina={i === 0 ? 'true' : 'false'}>
+          <span class="an">{f.an}</span>
+          <b>{f.titlu}</b>
+          <span class="regia">{f.detaliu}</span>
+        </li>
+      ))}
+      <li class="start" aria-hidden="true"></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .filme { padding-top: clamp(64px, 8vw, 112px); }
+  /* O bandă de peliculă: cadrul de sub mouse este cel „proiectat”. */
+  .pelicula {
+    --gaura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18'%3E%3Crect x='10' width='16' height='18' rx='4' fill='%23fff'/%3E%3C/svg%3E");
+    margin-top: 44px; background: var(--ink); overflow: hidden;
+  }
+  .derulare { list-style: none; display: flex; justify-content: center; gap: 14px; padding: 50px 0; position: relative; width: max-content; margin-left: 50%; translate: -50% 0; background: var(--gaura) 0 16px / 36px 18px repeat-x, var(--gaura) 0 calc(100% - 16px) / 36px 18px repeat-x; }
+  .cadru, .start { width: clamp(280px, 22.4vw, 330px); aspect-ratio: 4 / 3.3; border-radius: 10px; background: var(--ink-2); flex: none; }
+  .cadru { color: var(--cald); padding: 22px 24px; display: flex; flex-direction: column; transition: background-color 380ms ease, color 380ms ease; }
+  .an { font-weight: 800; font-size: 76px; line-height: 0.95; letter-spacing: -0.02em; color: var(--sofran); transition: color 380ms ease; }
+  b { margin-top: auto; font-size: 29px; font-weight: 800; line-height: 1.08; }
+  .regia { font-size: 19px; line-height: 1.3; margin-top: 6px; opacity: 0.86; }
+  .cadru[data-lumina='true'] { background: var(--cald); color: var(--ink); }
+  .cadru[data-lumina='true'] .an { color: var(--teracota); }
+  /* Startul de peliculă, ca la începutul rolei. */
+  .start { background: radial-gradient(circle, transparent 0 31%, #6b5443 31.4% 32.4%, transparent 32.8% 40%, #6b5443 40.4% 41.4%, transparent 41.8%), linear-gradient(#6b5443, #6b5443) center / 100% 2px no-repeat, linear-gradient(#6b5443, #6b5443) center / 2px 100% no-repeat, var(--ink-2); }
+  @media (min-width: 1101px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .derulare { animation: ruleaza linear both; animation-timeline: view(); }
+      @keyframes ruleaza { from { transform: translateX(150px); } to { transform: translateX(-150px); } }
+    }
+  }
+  @media (max-width: 1400px) {
+    .pelicula { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .derulare { margin-left: 0; translate: none; padding-inline: var(--margine); animation: none; }
+    .cadru { scroll-snap-align: center; }
+    .start { display: none; }
+  }
+  @media (max-width: 700px) { .pelicula { margin-top: 28px; } .cadru { width: 76vw; } }
+</style>
+
+<script>
+  import { alege } from '../scripts/alege';
+  import { cuMouse } from '../scripts/miscare';
+
+  const cadre = [...document.querySelectorAll<HTMLElement>('.cadru')];
+  const lumina = alege(cadre, 'data-lumina', undefined, 60);
+  // Pe ecrane tactile se aprinde cadrul din mijloc.
+  const banda = document.querySelector<HTMLElement>('.pelicula')!;
+  banda.addEventListener('scroll', () => {
+    if (cuMouse.matches) return;
+    const max = banda.scrollWidth - banda.clientWidth;
+    if (max > 0) lumina(Math.round((banda.scrollLeft / max) * (cadre.length - 1)));
+  }, { passive: true });
+</script>

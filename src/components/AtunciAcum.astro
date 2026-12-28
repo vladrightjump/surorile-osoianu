@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import atunci from '../assets/foto/familia-alb-negru.jpg';
+import acum from '../assets/foto/cerdac.jpg';
+import Icon from './Icon.astro';
+const marimi = '(max-width: 700px) 100vw, 1150px';
+---
+<div class="cmp" id="cmp">
+  <Image src={atunci} widths={[480, 700]} sizes={marimi} alt="Familia Osoianu într-o fotografie veche, alb-negru" draggable="false" />
+  <div class="acum"><Image src={acum} widths={[480, 800, 1124]} sizes={marimi} alt="Surorile Osoianu astăzi, pe treptele cerdacului" draggable="false" /></div>
+  <span class="eticheta a">Atunci</span>
+  <span class="eticheta b">Acum</span>
+  <div class="maner"><span><Icon nume="arrows" marime={30} /></span></div>
+  <input type="range" min="0" max="100" value="50" aria-label="Compară fotografia de atunci cu cea de acum" />
+</div>
+
+<style>
+  .cmp { --v: 50; position: relative; aspect-ratio: 16 / 9.6; border-radius: var(--raza); overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+  .cmp:active { cursor: grabbing; }
+  .cmp :global(img) { position: absolute; inset: 0; pointer-events: none; object-position: 50% 35%; }
+  .acum { position: absolute; inset: 0; clip-path: inset(0 0 0 calc(var(--v) * 1%)); }
+  .maner { position: absolute; inset: 0; transform: translateX(calc(var(--v) * 1%)); pointer-events: none; }
+  .maner::before { content: ''; position: absolute; inset: 0 auto 0 -2px; width: 4px; background: #fff; }
+  .maner span {
+    position: absolute; left: -36px; top: calc(50% - 36px); width: 72px; height: 72px; border-radius: 50%;
+    background: #fff; color: var(--teracota); display: grid; place-items: center; box-shadow: 0 8px 24px rgb(42 28 20 / 0.28);
+    transition: transform 200ms var(--ease-out);
+  }
+  .cmp:active .maner span { transform: scale(0.9); }
+  .eticheta { position: absolute; bottom: 20px; background: #fff; border-radius: 10px; padding: 6px 16px; font-weight: 700; transition: opacity 200ms ease; }
+  .a { left: 20px; }
+  .b { right: 20px; }
+  .cmp:global(.fara-atunci) .a, .cmp:global(.fara-acum) .b { opacity: 0; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+  .cmp:has(input:focus-visible) { outline: 3px solid var(--teracota); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) { .cmp:hover .maner span { transform: scale(1.08); } .cmp:active .maner span { transform: scale(0.9); } }
+  @media (max-width: 700px) {
+    .cmp { aspect-ratio: 1 / 1.12; margin-inline: calc(var(--margine) * -1); border-radius: 0; }
+    .maner span { left: -30px; top: calc(50% - 30px); width: 60px; height: 60px; }
+  }
+</style>
+
+<script>
+  import { putinaMiscare } from '../scripts/miscare';
+
+  const cmp = document.querySelector<HTMLElement>('#cmp')!;
+  const glisor = cmp.querySelector('input')!;
+  let v = 50, tinta = 50, viteza = 0, ultimX = 0, ultimT = 0, cadru = 0;
+
+  const arata = () => {
+    cmp.style.setProperty('--v', v.toFixed(2));
+    glisor.value = String(Math.round(v));
+    cmp.classList.toggle('fara-atunci', v < 14);
+    cmp.classList.toggle('fara-acum', v > 86);
+  };
+  const strange = (x: number) => Math.max(0, Math.min(100, x));
+  const pas = () => {
+    v += (tinta - v) * 0.11;
+    if (Math.abs(tinta - v) < 0.05) { v = tinta; cadru = 0; } else cadru = requestAnimationFrame(pas);
+    arata();
+  };
+  const mergiLa = (x: number) => {
+    tinta = strange(x);
+    if (putinaMiscare.matches) { v = tinta; return arata(); }
+    cadru ||= requestAnimationFrame(pas);
+  };
+  const opreste = () => { cancelAnimationFrame(cadru); cadru = 0; };
+  const loc = (e: PointerEvent) => { const r = cmp.getBoundingClientRect(); return ((e.clientX - r.left) / r.width) * 100; };
+
+  // Degetul apucă linia de unde se află; restul urmează mișcarea 1 la 1, iar la final alunecă puțin.
+  let decalaj = 0;
+  cmp.addEventListener('pointerdown', (e) => {
+    cmp.setPointerCapture(e.pointerId);
+    clearTimeout(indiciu);
+    opreste();
+    const x = loc(e);
+    decalaj = Math.abs(x - v) < 8 ? v - x : 0;
+    viteza = 0; ultimX = x; ultimT = e.timeStamp;
+    if (!decalaj) mergiLa(x);
+  });
+  cmp.addEventListener('pointermove', (e) => {
+    if (!cmp.hasPointerCapture(e.pointerId)) return;
+    opreste();
+    const x = loc(e), dt = Math.max(1, e.timeStamp - ultimT);
+    viteza = 0.7 * ((x - ultimX) / dt) + 0.3 * viteza;
+    ultimX = x; ultimT = e.timeStamp;
+    decalaj *= 0.9;
+    // Ajunge linia din urmă la deget dacă apăsarea a fost departe de ea.
+    v += (strange(x + decalaj) - v) * (Math.abs(x + decalaj - v) > 6 ? 0.45 : 1);
+    tinta = strange(x + decalaj);
+    arata();
+  });
+  cmp.addEventListener('pointerup', (e) => {
+    if (e.timeStamp - ultimT > 80) viteza = 0;
+    mergiLa(tinta + viteza * 140);
+  });
+  glisor.addEventListener('input', () => mergiLa(+glisor.value));
+
+  // La prima vedere linia se mișcă singură o dată, ca să se vadă că poate fi trasă.
+  let indiciu = 0;
+  const prima = new IntersectionObserver(([i]) => {
+    if (!i.isIntersecting) return;
+    prima.disconnect();
+    if (putinaMiscare.matches) return;
+    const drum = [70, 32, 50];
+    const urmatorul = () => { const x = drum.shift(); if (x === undefined) return; mergiLa(x); indiciu = window.setTimeout(urmatorul, 750); };
+    indiciu = window.setTimeout(urmatorul, 300);
+  }, { threshold: 0.6 });
+  prima.observe(cmp);
+</script>

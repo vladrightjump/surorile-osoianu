@@ -2,29 +2,39 @@
 
 Landing page for the folk group Surorile Osoianu. Live at https://surorile-osoianu.vercel.app
 
-Plain HTML, CSS and JavaScript modules. No build step and no dependencies.
-
-```
-index.html          markup, in page order
-css/base.css        type, colour, layout
-css/sections.css    about, story pop-up, albums, video, films, contact, footer
-css/motion.css      all animation, off when the visitor prefers reduced motion
-js/data.js          albums, videos, gallery photos and books: edit content here
-js/main.js          starts everything; each feature has its own file next to it
-assets/             photos, fonts, icon sprite (icoane.svg)
-vercel.json         headers (the site is currently hidden from search engines: X-Robots-Tag noindex)
-```
+Built with [Astro](https://astro.build). The output is a static page; photos are resized and converted at build time.
 
 ## Run locally
 
+Needs Node 22.23.4 or newer.
+
 ```bash
-python3 -m http.server 4173
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # type check + production build in dist/
+npm run preview   # serve dist/
 ```
 
-Then open http://localhost:4173. Opening `index.html` directly from disk will not work, because browsers block JavaScript modules there.
+## Where things are
+
+```
+src/data/continut.ts     sisters, albums, videos, gallery, press, films, books, contacts
+src/data/poveste.ts      the full "Despre noi" story, in five chapters
+src/components/          one file per section, with its markup, styles and script
+src/scripts/miscare.ts   scroll reveals and the embroidery that sews itself in
+src/scripts/alege.ts     choosing an item by click, keyboard or hover
+src/assets/              original photos, covers, embroidery
+src/pages/index.astro    the order of the sections
+```
+
+To change text, dates or links, edit the two files in `src/data`.
+
+All movement is reduced when the visitor asks their device for less motion.
 
 ## Publish
 
 ```bash
 vercel deploy --prod
 ```
+
+`vercel.json` currently hides the page from search engines (`X-Robots-Tag: noindex`). Remove that header when this becomes the main site.

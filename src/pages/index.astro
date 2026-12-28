@@ -1,0 +1,34 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import Antet from '../components/Antet.astro';
+import Intro from '../components/Intro.astro';
+import Despre from '../components/Despre.astro';
+import Surori from '../components/Surori.astro';
+import Albume from '../components/Albume.astro';
+import Broderie from '../components/Broderie.astro';
+import Video from '../components/Video.astro';
+import Galerie from '../components/Galerie.astro';
+import Presa from '../components/Presa.astro';
+import Filme from '../components/Filme.astro';
+import Carti from '../components/Carti.astro';
+import Subsol from '../components/Subsol.astro';
+---
+<Pagina>
+  <Antet />
+  <main id="sus">
+    <Intro />
+    <Despre />
+    <Surori />
+    <Albume />
+    <Broderie />
+    <Video />
+    <Galerie />
+    <Presa />
+    <Filme />
+    <Carti />
+  </main>
+  <Subsol />
+</Pagina>
+<script>
+  import '../scripts/miscare';
+</script>

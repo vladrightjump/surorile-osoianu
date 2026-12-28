@@ -1,0 +1,125 @@
+---
+import { Image } from 'astro:assets';
+import { capitole } from '../data/poveste';
+import rau from '../assets/broderie/rau-teracota.png';
+import Icon from './Icon.astro';
+---
+<dialog id="poveste" aria-labelledby="poveste-titlu" style={`--rau:url(${rau.src})`}>
+  <div class="poze" aria-hidden="true">
+    {capitole.map((c, i) => <div class:list={['poza', { activa: i === 0 }]}><Image src={c.foto} alt="" widths={[400, 700]} sizes="480px" /></div>)}
+  </div>
+  <div class="fir" aria-hidden="true"><i></i></div>
+  <div class="dreapta">
+    <div class="bara">
+      <nav aria-label="Capitole">
+        {capitole.map((c, i) => <button data-capitol={c.id} aria-current={i === 0 ? 'true' : undefined}>{c.nume}</button>)}
+      </nav>
+      <button class="inchide" aria-label="Închide povestea"><Icon nume="x" /></button>
+    </div>
+    <div class="citire" tabindex="0" role="region" aria-label="Povestea Surorilor Osoianu">
+      <h2 id="poveste-titlu">Povestea Surorilor Osoianu din Horești</h2>
+      {capitole.map((c) => (
+        <article id={`cap-${c.id}`}>
+          <h3>{c.titlu}</h3>
+          <div class="poza-mica"><Image src={c.foto} alt={c.alt} widths={[400, 700]} sizes="100vw" /></div>
+          {c.text.map((p) => <p>{p}</p>)}
+          {c.citat && <blockquote><p>„{c.citat.text}”</p><cite>{c.citat.autor}</cite></blockquote>}
+        </article>
+      ))}
+    </div>
+  </div>
+</dialog>
+
+<style>
+  dialog {
+    border: 0; padding: 0; margin: auto; color: var(--ink); background: #fff; overflow: hidden;
+    width: min(1240px, calc(100vw - 48px)); height: min(860px, calc(100dvh - 48px)); max-width: none; max-height: none; border-radius: 24px;
+    opacity: 0; transform: translateY(40px) scale(0.98);
+    transition: opacity 200ms ease, transform 200ms var(--ease-out), overlay 200ms allow-discrete, display 200ms allow-discrete;
+  }
+  dialog[open] { display: grid; grid-template-columns: 40% 44px 1fr; opacity: 1; transform: none; transition-duration: 300ms, 420ms, 420ms, 420ms; }
+  @starting-style { dialog[open] { opacity: 0; transform: translateY(40px) scale(0.98); } }
+  dialog::backdrop { background: rgb(42 28 20 / 0); transition: background-color 250ms ease, overlay 250ms allow-discrete, display 250ms allow-discrete; }
+  dialog[open]::backdrop { background: rgb(42 28 20 / 0.62); }
+  @starting-style { dialog[open]::backdrop { background: rgb(42 28 20 / 0); } }
+
+  .poze { position: relative; overflow: hidden; background: var(--nisip); }
+  .poza { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); z-index: 0; }
+  .poza.trecuta { clip-path: inset(0); z-index: 1; }
+  .poza.activa { clip-path: inset(0); z-index: 2; transition: clip-path 700ms var(--ease-in-out); }
+  .poza :global(img) { transform: scale(1.12); transition: transform 1400ms var(--ease-out); }
+  .poza.activa :global(img) { transform: none; }
+
+  /* Firul se coase pe măsură ce citești. */
+  .fir { background: var(--cald); position: relative; overflow: hidden; }
+  .fir i { position: absolute; inset: 0; background: var(--rau) top center / 28px auto repeat-y; mask-image: linear-gradient(180deg, #000 calc(var(--citit, 0) * 112% - 6%), transparent calc(var(--citit, 0) * 112%)); }
+
+  .dreapta { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); min-height: 0; min-width: 0; }
+  .bara { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 16px 12px 40px; }
+  nav { display: flex; gap: 4px; min-width: 0; margin-left: -14px; overflow-x: auto; scrollbar-width: none; }
+  nav button { padding: 8px 14px; min-height: 44px; border-radius: 10px; font-weight: 700; white-space: nowrap; color: var(--soft); transition: background-color 160ms ease, color 160ms ease; }
+  nav button[aria-current] { background: var(--teracota); color: #fff; }
+  .inchide { width: 48px; height: 48px; flex: none; border-radius: 12px; background: var(--cald); color: var(--teracota); display: grid; place-items: center; transition: transform 160ms var(--ease-out); }
+  .inchide:active { transform: scale(0.95); }
+  .citire { overflow-y: auto; overscroll-behavior: contain; padding: 20px 56px 64px 40px; scrollbar-width: thin; scrollbar-color: var(--nisip) transparent; outline-offset: -3px; }
+  h2 { font-size: clamp(34px, 3.4vw, 48px); }
+  article { padding-top: 44px; }
+  h3 { font-size: 30px; font-weight: 800; line-height: 1.1; color: var(--teracota); margin-bottom: 16px; }
+  p { line-height: 1.55; max-width: 34em; }
+  p + p { margin-top: 18px; }
+  blockquote { margin: 32px 0 0; background: var(--cald); border-radius: 16px; padding: 26px 28px; }
+  blockquote p { font-size: 22px; font-weight: 500; line-height: 1.45; }
+  cite { display: block; margin-top: 14px; font-style: normal; font-weight: 700; color: var(--teracota); }
+  .poza-mica { display: none; }
+  @media (hover: hover) and (pointer: fine) { nav button:not([aria-current]):hover { background: var(--cald); color: var(--ink); } }
+
+  @media (max-width: 900px) {
+    dialog { width: 100vw; height: 100dvh; border-radius: 0; }
+    dialog[open] { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+    .poze, .fir { display: none; }
+    .bara { padding: 12px 12px 8px 20px; }
+    nav { margin-left: -8px; }
+    .citire { padding: 12px 20px 56px; }
+    .poza-mica { display: block; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; margin-bottom: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    dialog, dialog[open] { transform: none; }
+    .poza.activa, .poza :global(img) { transition: none; }
+  }
+</style>
+
+<script>
+  import { putinaMiscare } from '../scripts/miscare';
+
+  const d = document.querySelector<HTMLDialogElement>('#poveste')!;
+  const citire = d.querySelector<HTMLElement>('.citire')!;
+  const butoane = [...d.querySelectorAll<HTMLButtonElement>('[data-capitol]')];
+  const capitole = [...d.querySelectorAll<HTMLElement>('article')];
+  const poze = [...d.querySelectorAll<HTMLElement>('.poza')];
+  let acum = 0;
+
+  const capitol = (i: number) => {
+    if (i === acum) return;
+    poze.forEach((p, j) => { p.classList.toggle('trecuta', j === acum); p.classList.toggle('activa', j === i); });
+    butoane.forEach((b, j) => (j === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+    // Doar bara de capitole se mișcă lateral, nu și pagina.
+    const bara = butoane[i].parentElement!;
+    bara.scrollTo({ left: butoane[i].offsetLeft - bara.offsetLeft - 40, behavior: 'smooth' });
+    acum = i;
+  };
+  const laDerulare = () => {
+    const max = citire.scrollHeight - citire.clientHeight;
+    d.style.setProperty('--citit', String(max > 0 ? citire.scrollTop / max : 1));
+    const prag = citire.getBoundingClientRect().top + citire.clientHeight * 0.35;
+    let i = capitole.findLastIndex((c) => c.getBoundingClientRect().top <= prag);
+    if (citire.scrollTop >= max - 2) i = capitole.length - 1;
+    capitol(Math.max(0, i));
+  };
+  citire.addEventListener('scroll', laDerulare, { passive: true });
+  butoane.forEach((b, i) => b.addEventListener('click', () => {
+    citire.scrollTo({ top: citire.scrollTop + capitole[i].getBoundingClientRect().top - citire.getBoundingClientRect().top - 12, behavior: putinaMiscare.matches ? 'auto' : 'smooth' });
+  }));
+  document.querySelector('[data-poveste]')!.addEventListener('click', () => { d.showModal(); citire.scrollTop = 0; laDerulare(); citire.focus({ preventScroll: true }); });
+  d.querySelector('.inchide')!.addEventListener('click', () => d.close());
+  d.addEventListener('click', (e) => e.target === d && d.close());
+</script>

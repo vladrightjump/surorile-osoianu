@@ -1,0 +1,16 @@
+---
+import motiv from '../assets/broderie/motiv-teracota.png';
+---
+<div class="broderie" data-cusut="lat" style={`--motiv:url(${motiv.src})`} aria-hidden="true"></div>
+
+<style>
+  .broderie {
+    --x: calc(var(--p, 0) * 64%);
+    height: 66px;
+    background: var(--motiv) center / auto 66px repeat-x;
+  }
+  :global(.js) .broderie {
+    mask-image: linear-gradient(90deg, transparent calc(50% - var(--x)), #000 calc(50% - var(--x) + 14%), #000 calc(50% + var(--x) - 14%), transparent calc(50% + var(--x)));
+  }
+  @media (max-width: 700px) { .broderie { height: 44px; background-size: auto 44px; } }
+</style>

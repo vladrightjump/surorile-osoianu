@@ -1,0 +1,64 @@
+---
+import { carti } from '../data/continut';
+import motiv from '../assets/broderie/motiv-teracota.png';
+import Icon from './Icon.astro';
+const cotoare = [
+  ['#b8431a', '#fff', '#fff', 94], ['#f1e1c8', '#2a1c14', '#b8431a', 84], ['#f2a93b', '#2a1c14', '#fff', 90],
+  ['#2a1c14', '#fff', '#f2a93b', 80], ['#e3c79c', '#2a1c14', '#96330f', 92], ['#96330f', '#fff', '#fff', 86],
+] as const;
+---
+<section class="sectiune" id="carti" style={`--motiv:url(${motiv.src})`}>
+  <div class="w carti">
+    <div>
+      <h2>Cărți</h2>
+      <div class="raft" data-vazut>
+        {carti.map((c, i) => {
+          const [fond, text, fir, h] = cotoare[i % cotoare.length];
+          return (
+            <button class="carte" aria-pressed={i === 0 ? 'true' : 'false'} data-detaliu={c.detaliu} style={`--fond:${fond};--text:${text};--fir:${fir};--h:${h}%;--i:${i}`}>
+              <span class="cotor"><i></i><b>{c.titlu.replace(' – ', '–')}</b></span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+    <div class="despre-carte" aria-live="polite">
+      <Icon nume="book" marime={40} />
+      <b>{carti[0].titlu}</b><span>{carti[0].detaliu}</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .carti { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 72px; align-items: end; }
+  .raft { display: flex; gap: 6px; align-items: flex-end; height: 400px; border-bottom: 10px solid var(--nisip); margin-top: 36px; overflow: hidden; }
+  .carte { flex: 1; min-width: 0; height: var(--h); transition: transform 800ms var(--ease-out); transition-delay: calc(var(--i) * 70ms); outline-offset: -4px; }
+  :global(.js) .raft:not(:global(.vazut)) .carte { transform: translateY(105%); }
+  .cotor { height: 100%; border-radius: 6px 6px 0 0; background: var(--fond); color: var(--text); display: flex; flex-direction: column; align-items: center; padding: 16px 0 14px; gap: 12px; transform: translateY(26px); transition: transform 260ms var(--ease-out); }
+  .carte[aria-pressed='true'] .cotor { transform: none; }
+  .cotor i { width: 100%; height: 18px; background: var(--fir); mask: var(--motiv) center / auto 18px repeat-x; }
+  .cotor b { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 23px; font-weight: 700; line-height: 1; white-space: nowrap; flex: 1; text-align: right; padding-top: 26px; }
+  .despre-carte { min-height: 170px; padding-bottom: 20px; }
+  .despre-carte :global(.icon) { color: var(--teracota); }
+  .despre-carte b { display: block; font-size: 40px; font-weight: 800; line-height: 1.05; margin: 10px 0 8px; }
+  .despre-carte span { font-size: 22px; color: var(--soft); }
+  @media (max-width: 1100px) { .carti { gap: 36px; } .cotor b { font-size: 20px; } }
+  @media (max-width: 700px) {
+    .carti { grid-template-columns: 1fr; gap: 24px; }
+    .raft { height: 350px; gap: 4px; }
+    .cotor b { font-size: 18px; }
+    .despre-carte { min-height: 150px; }
+    .despre-carte b { font-size: 34px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .carte, .cotor { transition: none; } :global(.js) .raft .carte { transform: none !important; } }
+</style>
+
+<script>
+  import { alege } from '../scripts/alege';
+  const carti = [...document.querySelectorAll<HTMLElement>('.carte')];
+  const info = document.querySelector<HTMLElement>('.despre-carte')!;
+  alege(carti, 'aria-pressed', (i) => {
+    info.querySelector('b')!.textContent = carti[i].querySelector('b')!.textContent!.replace('–', ' – ');
+    info.querySelector('span')!.textContent = carti[i].dataset.detaliu!;
+  }, 90);
+</script>

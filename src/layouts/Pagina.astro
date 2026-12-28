@@ -1,0 +1,33 @@
+---
+import '@fontsource/alegreya-sans/latin-400.css';
+import '@fontsource/alegreya-sans/latin-ext-400.css';
+import '@fontsource/alegreya-sans/latin-500.css';
+import '@fontsource/alegreya-sans/latin-ext-500.css';
+import '@fontsource/alegreya-sans/latin-700.css';
+import '@fontsource/alegreya-sans/latin-ext-700.css';
+import '@fontsource/alegreya-sans/latin-800.css';
+import '@fontsource/alegreya-sans/latin-ext-800.css';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import capita from '../assets/foto/capita-de-fan.jpg';
+
+const titlu = 'Surorile Osoianu';
+const descriere = 'Surorile Osoianu din Horești: albume, video, galerie foto, apariții media, filme, cărți și contacte.';
+const og = await getImage({ src: capita, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+---
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titlu}</title>
+    <meta name="description" content={descriere} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta property="og:title" content={titlu} />
+    <meta property="og:description" content={descriere} />
+    <meta property="og:image" content={new URL(og.src, Astro.site)} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body><slot /></body>
+</html>

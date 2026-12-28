@@ -1,0 +1,43 @@
+---
+import rau from '../assets/broderie/rau-teracota.png';
+import motiv from '../assets/broderie/motiv-teracota.png';
+import AtunciAcum from './AtunciAcum.astro';
+import Icon from './Icon.astro';
+import Poveste from './Poveste.astro';
+---
+<section class="despre" id="despre" style={`--rau:url(${rau.src});--motiv:url(${motiv.src})`}>
+  <div class="w">
+    <div class="text">
+      <h2>Despre noi</h2>
+      <div>
+        <p>Când spui surorile Osoianu, spui folclor, tradiții, o școală foarte bună, pe care au transmis-o atâtor generații de copii. Tatăl lor era foarte mândru că fetele lui nu s-au îndepărtat de arta populară, de tradiții și de obiceiuri.</p>
+        <p>Locul cel mai drag pentru joacă era un deal, căruia i se spunea „la muchie”, în fața casei părintești. De acolo se vedeau satele de peste Prut. Aceasta a fost prima lor scenă și rămâne până astăzi cea mai dragă.</p>
+        <button class="btn plin" data-poveste aria-haspopup="dialog"><Icon nume="book" />Citește povestea întreagă</button>
+      </div>
+    </div>
+    <AtunciAcum />
+  </div>
+  <div class="rau" data-cusut="jos" aria-hidden="true"></div>
+</section>
+<Poveste />
+
+<style>
+  .despre { position: relative; padding-block: clamp(64px, 8vw, 112px); }
+  .w { padding-right: calc(var(--margine) + 104px); }
+  .text { display: grid; grid-template-columns: 1fr 1.6fr; gap: 24px 64px; margin-bottom: 56px; }
+  p + p { margin-top: 18px; }
+  .btn { margin-top: 28px; }
+  .rau { position: absolute; top: 0; bottom: 0; right: max(40px, calc(50vw - 680px)); width: 64px; background: var(--rau) top / 64px auto repeat-y; }
+  :global(.js) .rau { mask-image: linear-gradient(180deg, #000 calc(var(--p, 0) * 118% - 18%), transparent calc(var(--p, 0) * 118%)); }
+  @media (max-width: 1100px) {
+    .w { padding-right: calc(var(--margine) + 64px); }
+    .text { grid-template-columns: 1fr; margin-bottom: 40px; }
+    .rau { right: 24px; width: 44px; background-size: 44px auto; }
+  }
+  @media (max-width: 700px) {
+    .despre { padding-bottom: 0; }
+    .w { padding-right: var(--margine); }
+    .rau { position: static; width: auto; height: 44px; margin-top: 64px; background: var(--motiv) center / auto 44px repeat-x; }
+    :global(.js) .rau { mask-image: linear-gradient(90deg, #000 calc(var(--p, 0) * 118% - 18%), transparent calc(var(--p, 0) * 118%)); }
+  }
+</style>

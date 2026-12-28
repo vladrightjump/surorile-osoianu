@@ -1,0 +1,83 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { galerie } from '../data/continut';
+import Icon from './Icon.astro';
+const mari = await Promise.all(galerie.map((g) => getImage({ src: g.foto, width: Math.min(1500, g.foto.width), format: 'webp' })));
+---
+<section class="sectiune" id="galerie">
+  <div class="w">
+    <h2>Galerie foto</h2>
+    <div class="galerie">
+      {galerie.map((g, i) => (
+        <button class="foto adanc" data-mare={mari[i].src} data-alt={g.alt} aria-label={`Mărește: ${g.alt}`}>
+          <Image src={g.foto} alt={g.alt} widths={[400, 800, 1100]} sizes="(max-width: 700px) 100vw, 780px" />
+          <span class="lupa"><Icon nume="zoom" /></span>
+        </button>
+      ))}
+    </div>
+  </div>
+  <dialog id="album-foto" aria-label="Galerie foto">
+    <div class="sus"><span id="numar" aria-live="polite"></span><button class="patrat" data-inchide aria-label="Închide"><Icon nume="x" /></button></div>
+    <div class="mare"><img alt="" /></div>
+    <div class="jos"><button class="patrat" data-pas="-1" aria-label="Fotografia anterioară"><Icon nume="left" /></button><button class="patrat" data-pas="1" aria-label="Fotografia următoare"><Icon nume="right" /></button></div>
+  </dialog>
+</section>
+
+<style>
+  .galerie { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-top: 44px; }
+  .foto { position: relative; height: clamp(240px, 29vw, 420px); border-radius: var(--raza); overflow: hidden; }
+  .foto:nth-child(4n + 1), .foto:nth-child(4n) { grid-column: span 7; }
+  .foto:nth-child(4n + 2), .foto:nth-child(4n + 3) { grid-column: span 5; }
+  .foto :global(img) { transition: transform 700ms var(--ease-out); }
+  .lupa { position: absolute; right: 14px; bottom: 14px; width: 48px; height: 48px; border-radius: 12px; background: #fff; color: var(--teracota); display: grid; place-items: center; transition: transform 200ms var(--ease-out), background-color 160ms ease, color 160ms ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .foto:hover :global(img) { transform: scale(1.06); }
+    .foto:hover .lupa { background: var(--teracota); color: #fff; transform: scale(1.08); }
+  }
+  dialog { border: 0; padding: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: var(--cald); color: var(--ink); opacity: 0; transition: opacity 180ms ease, overlay 180ms allow-discrete, display 180ms allow-discrete; }
+  dialog[open] { display: grid; grid-template-rows: 76px 1fr 92px; opacity: 1; }
+  @starting-style { dialog[open] { opacity: 0; } }
+  .sus { display: flex; justify-content: space-between; align-items: center; padding: 0 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .mare { min-height: 0; padding: 0 24px; touch-action: pan-y pinch-zoom; }
+  .mare img { object-fit: contain; }
+  .jos { display: flex; gap: 12px; justify-content: center; align-items: center; }
+  @media (max-width: 700px) {
+    .galerie { gap: 10px; margin-top: 28px; }
+    .foto { height: 180px; }
+    .foto:nth-child(n) { grid-column: span 6; }
+    .foto:nth-child(3n + 1) { grid-column: span 12; height: 236px; }
+    .lupa { width: 44px; height: 44px; right: 10px; bottom: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .foto :global(img), .lupa { transition: none; } }
+</style>
+
+<script>
+  import { putinaMiscare } from '../scripts/miscare';
+
+  const d = document.querySelector<HTMLDialogElement>('#album-foto')!;
+  const img = d.querySelector('img')!;
+  const poze = [...document.querySelectorAll<HTMLElement>('.galerie .foto')];
+  let i = 0;
+  const arata = (n: number, sens = 0) => {
+    i = (n + poze.length) % poze.length;
+    img.src = poze[i].dataset.mare!;
+    img.alt = poze[i].dataset.alt!;
+    d.querySelector('#numar')!.textContent = `${i + 1} din ${poze.length}`;
+    if (putinaMiscare.matches) return;
+    img.animate([{ opacity: 0, transform: sens ? `translateX(${sens * 48}px)` : 'scale(0.96)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+  };
+  poze.forEach((p, n) => p.addEventListener('click', () => { d.showModal(); arata(n); }));
+  d.querySelector('[data-inchide]')!.addEventListener('click', () => d.close());
+  d.querySelectorAll<HTMLElement>('[data-pas]').forEach((b) => b.addEventListener('click', () => arata(i + +b.dataset.pas!, +b.dataset.pas!)));
+  d.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') arata(i - 1, -1); if (e.key === 'ArrowRight') arata(i + 1, 1); });
+  // Pe telefon se trece cu degetul de la o fotografie la alta.
+  const mare = d.querySelector<HTMLElement>('.mare')!;
+  let x0: number | null = null;
+  mare.addEventListener('touchstart', (e) => (x0 = e.touches.length === 1 ? e.touches[0].clientX : null), { passive: true });
+  mare.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 45) arata(i - Math.sign(dx), -Math.sign(dx));
+    x0 = null;
+  });
+</script>

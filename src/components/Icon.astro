@@ -1,0 +1,61 @@
+---
+// Un singur set de iconițe pentru toată pagina: Phosphor.
+import list from '@phosphor-icons/core/assets/regular/list.svg?raw';
+import x from '@phosphor-icons/core/assets/regular/x.svg?raw';
+import spotify from '@phosphor-icons/core/assets/fill/spotify-logo-fill.svg?raw';
+import apple from '@phosphor-icons/core/assets/fill/apple-logo-fill.svg?raw';
+import phone from '@phosphor-icons/core/assets/regular/phone.svg?raw';
+import arrows from '@phosphor-icons/core/assets/regular/arrows-horizontal.svg?raw';
+import book from '@phosphor-icons/core/assets/regular/book-open-text.svg?raw';
+import play from '@phosphor-icons/core/assets/fill/play-fill.svg?raw';
+import mail from '@phosphor-icons/core/assets/regular/envelope-simple.svg?raw';
+import copy from '@phosphor-icons/core/assets/regular/copy-simple.svg?raw';
+import check from '@phosphor-icons/core/assets/regular/check.svg?raw';
+import left from '@phosphor-icons/core/assets/regular/caret-left.svg?raw';
+import right from '@phosphor-icons/core/assets/regular/caret-right.svg?raw';
+import zoom from '@phosphor-icons/core/assets/regular/arrows-out-simple.svg?raw';
+import ext from '@phosphor-icons/core/assets/regular/arrow-up-right.svg?raw';
+import cake from '@phosphor-icons/core/assets/regular/cake.svg?raw';
+import note from '@phosphor-icons/core/assets/regular/music-notes.svg?raw';
+import podcast from '@phosphor-icons/core/assets/regular/microphone-stage.svg?raw';
+import tv from '@phosphor-icons/core/assets/regular/television-simple.svg?raw';
+import radio from '@phosphor-icons/core/assets/regular/radio.svg?raw';
+import articol from '@phosphor-icons/core/assets/regular/newspaper.svg?raw';
+import youtube from '@phosphor-icons/core/assets/fill/youtube-logo-fill.svg?raw';
+import facebook_logo from '@phosphor-icons/core/assets/regular/facebook-logo.svg?raw';
+import instagram_logo from '@phosphor-icons/core/assets/regular/instagram-logo.svg?raw';
+import youtube_logo from '@phosphor-icons/core/assets/regular/youtube-logo.svg?raw';
+
+const iconite = {
+  'list': list,
+  'x': x,
+  'spotify': spotify,
+  'apple': apple,
+  'phone': phone,
+  'arrows': arrows,
+  'book': book,
+  'play': play,
+  'mail': mail,
+  'copy': copy,
+  'check': check,
+  'left': left,
+  'right': right,
+  'zoom': zoom,
+  'ext': ext,
+  'cake': cake,
+  'note': note,
+  'podcast': podcast,
+  'tv': tv,
+  'radio': radio,
+  'articol': articol,
+  'youtube': youtube,
+  'facebook-logo': facebook_logo,
+  'instagram-logo': instagram_logo,
+  'youtube-logo': youtube_logo,
+};
+
+interface Props { nume: keyof typeof iconite; marime?: number }
+const { nume, marime = 24 } = Astro.props;
+const svg = iconite[nume].replace('<svg ', `<svg class="icon" aria-hidden="true" width="${marime}" height="${marime}" `);
+---
+<Fragment set:html={svg} />
