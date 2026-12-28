@@ -8,7 +8,7 @@ import Icon from './Icon.astro';
     <h2>Video</h2>
     <div class="video">
       <div>
-        <div class="ecran poza">
+        <div class="ecran poza" data-apare="dezveleste">
           <div class="cadru"></div>
           {clipuri.map((c, i) => <div class:list={['poster', { activ: i === 0 }]}><Image src={c.poster} alt="" widths={[640, 1280]} sizes="(max-width: 1100px) 100vw, 910px" /></div>)}
           <button class="reda" aria-label={`Redă: ${clipuri[0].titlu}`}><span><Icon nume="play" marime={38} /></span></button>
@@ -17,7 +17,7 @@ import Icon from './Icon.astro';
       </div>
       <div class="clipuri">
         {clipuri.map((c, i) => (
-          <button class="clip" aria-pressed={i === 0 ? 'true' : 'false'} data-id={c.id} data-start={c.start}>
+          <button class="clip" data-apare style={`--i:${i}`} aria-pressed={i === 0 ? 'true' : 'false'} data-id={c.id} data-start={c.start}>
             <span class="mica poza"><Image src={c.poster} alt="" width={300} height={169} /><i><Icon nume="play" marime={18} /></i></span><span class="nume-clip">{c.titlu}</span>
           </button>
         ))}

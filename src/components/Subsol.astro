@@ -5,21 +5,23 @@ import { contact } from '../data/continut';
 import Emblema from './Emblema.astro';
 import Icon from './Icon.astro';
 import Retele from './Retele.astro';
+
+const [nume, domeniu] = contact.email.split('@');
 ---
 <footer id="contacte" class="cald">
   <div class="w contact">
     <div>
       <h2>Contacte</h2>
       <div class="linii">
-        <div class="linie">
+        <div class="linie" data-apare>
           <span class="semn"><Icon nume="mail" /></span>
-          <a href={`mailto:${contact.email}`}><small>Email</small><span class="cusut">{contact.email}</span></a>
+          <a href={`mailto:${contact.email}`}><small>Email</small><span class="cusut">{nume}<wbr />@{domeniu}</span></a>
           <button id="copiaza" data-email={contact.email} aria-label="Copiază adresa de email">
             <span class="stare"><Icon nume="copy" /></span><span class="stare gata"><Icon nume="check" /></span><span class="cuvant" aria-live="polite">Copiază</span>
           </button>
         </div>
-        {contact.telefoane.map((t) => (
-          <a class="linie" href={`tel:${t.tel}`}><span class="semn"><Icon nume="phone" /></span><span><small>{t.tara}</small><span class="cusut">{t.numar}</span></span></a>
+        {contact.telefoane.map((t, i) => (
+          <a class="linie" data-apare style={`--i:${i + 1}`} href={`tel:${t.tel}`}><span class="semn"><Icon nume="phone" /></span><span><small>{t.tara}</small><span class="cusut">{t.numar}</span></span></a>
         ))}
       </div>
     </div>
@@ -35,7 +37,7 @@ import Retele from './Retele.astro';
   footer { overflow: clip; }
   .contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--spatiu-5); align-items: center; padding-block: var(--sectiune); }
   .linii { display: grid; gap: var(--spatiu-2); margin-top: var(--spatiu-5); max-width: 620px; }
-  .linie { display: grid; grid-template-columns: 52px 1fr auto; gap: var(--spatiu-3); align-items: center; background: var(--alb); border-radius: var(--raza-mare); padding: 14px 18px 14px 14px; font-weight: 700; font-size: var(--text-3); line-height: var(--rand-2); text-decoration: none; }
+  .linie { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--spatiu-3); align-items: center; background: var(--alb); border-radius: var(--raza-mare); padding: 14px 18px 14px 14px; font-weight: 700; font-size: var(--text-3); line-height: var(--rand-2); text-decoration: none; }
   .cusut { display: inline-block; }
   .cusut::after { bottom: -5px; }
   .linie a { text-decoration: none; }
@@ -84,7 +86,9 @@ import Retele from './Retele.astro';
   @media (prefers-reduced-motion: reduce) { .semn :global(.icon), .sigla :global(.motiv) { transition: none; transform: none !important; rotate: none !important; } }
   @media (max-width: 700px) {
     .contact { grid-template-columns: minmax(0, 1fr); }
-    .linie { padding-right: var(--spatiu-1); }
+    .linie { gap: var(--spatiu-2); padding: var(--spatiu-2); font-size: var(--text-1); }
+    .semn { width: 44px; height: 44px; }
+    #copiaza { padding: 0 10px; margin-right: calc(-1 * var(--spatiu-1)); }
     .sigla { justify-self: center; width: min(320px, 84vw); }
   }
 </style>

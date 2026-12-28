@@ -9,9 +9,9 @@ import Icon from './Icon.astro';
       <h2>Surorile Osoianu din&nbsp;Horești</h2>
       <p>Au dus faima satului Horești, raionul Fălești, în toată țara și în toată lumea, dar le place mereu să revină la acea muchie de unde au pornit în viață.</p>
     </div>
-    <div class="surori" data-apare>
+    <div class="surori">
       {surori.map((s, i) => (
-        <button class="sora poza" style={`--i:${i};--x:${s.x}%`} aria-expanded={i === 0 ? 'true' : 'false'}>
+        <button class="sora poza" data-apare style={`--i:${i};--x:${s.x}%`} aria-expanded={i === 0 ? 'true' : 'false'}>
           <Image src={s.foto} alt={s.nume} widths={[400, 800]} sizes="(max-width: 700px) 100vw, 640px" />
           <span class="nume">{s.nume}</span>
           <span class="fisa">
@@ -29,8 +29,7 @@ import Icon from './Icon.astro';
   .cap { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spatiu-4) var(--spatiu-6); align-items: end; margin-bottom: var(--spatiu-5); }
   .cap p { font-size: var(--text-2); color: var(--soft); }
   .surori { display: flex; gap: var(--spatiu-2); height: 600px; }
-  .sora { position: relative; flex: 1 1 0; min-width: 0; border-radius: var(--raza-mare); --apasat: 0.985; }
-  .surori > .sora { transition: flex-grow var(--lent) var(--ease-in-out), scale var(--rapid) var(--ease-out), opacity var(--lent) ease, transform var(--lent) var(--ease-out); transition-delay: 0s, 0s, calc(var(--i) * 70ms), calc(var(--i) * 70ms); }
+  .sora { position: relative; flex: 1 1 0; min-width: 0; border-radius: var(--raza-mare); --apasat: 0.985; transition: flex-grow var(--lent) var(--ease-in-out), scale var(--rapid) var(--ease-out); }
   .sora[aria-expanded='true'] { flex-grow: 3.4; cursor: default; }
   .sora :global(img) { position: absolute; inset: 0; object-position: var(--x) 30%; }
   .nume { position: absolute; left: 12px; bottom: 12px; background: var(--alb); border-radius: var(--raza-mica); padding: 5px 14px; font-weight: 800; font-size: var(--text-2); transition: opacity var(--rapid) ease, background-color var(--rapid) ease, color var(--rapid) ease; }
@@ -50,13 +49,12 @@ import Icon from './Icon.astro';
   @media (max-width: 700px) {
     .cap { grid-template-columns: 1fr; margin-bottom: var(--spatiu-4); }
     .surori { flex-direction: column; height: auto; gap: var(--spatiu-2); }
-    .sora { flex: none; width: 100%; height: 88px; }
-    .surori > .sora { transition-property: height, scale, opacity, transform; }
+    .sora { flex: none; width: 100%; height: 88px; transition-property: height, scale; }
     .sora[aria-expanded='true'] { height: 528px; }
     .sora :global(img) { object-position: 50% 27%; }
     .nume { left: 12px; bottom: 12px; padding: 5px 14px; font-size: var(--text-2); }
   }
-  @media (prefers-reduced-motion: reduce) { .surori > .sora, .fisa, .sora[aria-expanded='true'] .fisa { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .sora, .fisa, .sora[aria-expanded='true'] .fisa { transition: none; } }
 </style>
 
 <script>

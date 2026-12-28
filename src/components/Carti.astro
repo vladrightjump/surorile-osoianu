@@ -32,8 +32,10 @@ const cotoare = [
 <style>
   .carti { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--spatiu-6); align-items: end; }
   .raft { display: flex; gap: var(--spatiu-1); align-items: flex-end; height: 400px; border-bottom: 10px solid var(--nisip); margin-top: var(--spatiu-5); overflow: hidden; }
-  .carte { flex: 1; min-width: 0; height: var(--h); transition: transform var(--aparitie) var(--ease-out); transition-delay: calc(var(--i) * 70ms); outline-offset: -4px; --apasat: 1; }
+  .carte { flex: 1; min-width: 0; height: var(--h); outline-offset: -4px; --apasat: 1; }
   :global(.js) .raft:not(:global(.vazut)) .carte { transform: translateY(105%); }
+  :global(.js) .raft:global(.vazut) .carte { animation: ridica var(--aparitie) var(--ease-out) calc(var(--i) * (70ms - var(--i) * 5ms)) backwards; }
+  @keyframes ridica { from { transform: translateY(105%); } }
   .cotor { height: 100%; border-radius: var(--raza-mica) var(--raza-mica) 0 0; background: var(--fond); color: var(--text); display: flex; flex-direction: column; align-items: center; padding: var(--spatiu-3) 0; gap: var(--spatiu-2); transform: translateY(26px); transition: transform var(--mediu) var(--ease-out); }
   .carte[aria-pressed='true'] .cotor { transform: none; }
   .carte:active .cotor { transform: translateY(4px); }
@@ -51,7 +53,7 @@ const cotoare = [
     .cotor b { font-size: var(--text-1); }
     .despre-carte { min-height: 150px; }
   }
-  @media (prefers-reduced-motion: reduce) { .carte, .cotor { transition: none; } :global(.js) .raft .carte { transform: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .cotor { transition: none; } :global(.js) .raft .carte { transform: none !important; animation: none !important; } }
 </style>
 
 <script>

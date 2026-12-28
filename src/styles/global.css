@@ -43,6 +43,9 @@
   /* O cruciuliță, folosită ca șablon: culoarea vine de la elementul care o poartă. */
   --cruce: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Cpath d='M1 1l5 5M6 1 1 6' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
 
+  /* O margine cusută: zigzag teracotă, cu puncte de șofran. Un model are 20 pe 15 pixeli. */
+  --cusatura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='15' stroke-width='1.6'%3E%3Cpath stroke='%23b8431a' d='M1 1l3 3m0-3L1 4M6 6l3 3m0-3L6 9M11 11l3 3m0-3l-3 3M16 6l3 3m0-3l-3 3'/%3E%3Cpath stroke='%23f2a93b' d='M11 1l3 3m0-3l-3 3M1 11l3 3m0-3l-3 3'/%3E%3C/svg%3E");
+
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
@@ -64,7 +67,8 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; }
 a { color: inherit; }
 a, button { transition: scale var(--rapid) var(--ease-out); }
-h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 60px); line-height: var(--rand-1); letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 60px); line-height: var(--rand-1); letter-spacing: -0.01em; text-wrap: balance; width: fit-content; }
+h2::after { content: ''; display: block; width: 160px; height: 15px; margin-top: var(--spatiu-3); background: var(--cusatura) repeat-x; }
 .icon { flex: none; fill: currentColor; display: block; }
 .w { max-width: 1440px; margin: auto; padding-inline: var(--margine); }
 .sectiune { padding-block: var(--sectiune); }
@@ -117,8 +121,26 @@ h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 60px); line-height: var(--r
 }
 
 /* Apariții la derulare. Fără JavaScript totul rămâne vizibil. */
-.js [data-apare] > * { transition: opacity var(--lent) ease, transform var(--lent) var(--ease-out); transition-delay: calc(var(--i, 0) * 60ms); }
-.js [data-apare]:not(.vazut) > * { opacity: 0; transform: translateY(36px); }
+/* Titlurile se scriu și se cos, fotografiile se dezvelesc de jos în sus, cardurile urcă la loc. */
+.js :is(h2, [data-apare]):not(.vazut, :focus-within) { opacity: 0; }
+.js h2.vazut { animation: scrie var(--aparitie) var(--ease-out) backwards; }
+.js h2.vazut::after { animation: coase-rand var(--aparitie) steps(32) var(--mediu) backwards; }
+/* Pauza dintre vecini scade puțin de la unul la altul, ca un val. */
+.js [data-apare].vazut { animation: urca var(--lent) var(--ease-out) calc(var(--i, 0) * (70ms - var(--i, 0) * 5ms)) backwards; }
+.js [data-apare='dezveleste'].vazut { animation-name: dezveleste; animation-duration: var(--aparitie); }
+/* La trecerea dintre pagini, ce se vede de la început vine odată cu pagina. */
+.js .direct, .js .direct::after { animation: none !important; }
+@keyframes scrie { from { clip-path: inset(-10% 100% -20% 0); } to { clip-path: inset(-10% -5% -20% 0); } }
+@keyframes coase-rand { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes urca { from { opacity: 0; transform: translateY(28px); } }
+@keyframes dezveleste { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+@keyframes apare { from { opacity: 0; } }
+
+/* Trecerea dintre cele două pagini (pornită în Pagina.astro): antetul stă pe loc, iar pagina nouă se întinde de la stânga. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: coase-rand var(--lent) var(--ease-in-out) both; mix-blend-mode: normal; }
+}
 
 /* Fotografia se mișcă ușor în rama ei cât timp derulezi. */
 @media (prefers-reduced-motion: no-preference) {
@@ -131,5 +153,6 @@ h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 60px); line-height: var(--r
   html { scroll-behavior: auto; }
   .poza img, .btn .icon, .patrat .icon { transition: none; transform: none !important; }
   .cusut::after, .btn::after { transition: none; }
-  .js [data-apare] > *, .js [data-apare]:not(.vazut) > * { opacity: 1; transform: none; transition: none; }
+  .js :is(h2, [data-apare]).vazut { animation: apare var(--mediu) ease backwards; }
+  .js h2.vazut::after { animation: none; }
 }

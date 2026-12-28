@@ -21,7 +21,7 @@ const ales = 3;
       <div>
         <div class="lista">
           {albume.map((a, i) => (
-            <button class="rand" aria-pressed={i === ales ? 'true' : 'false'} data-spotify={a.spotify} data-apple={a.apple}>
+            <button class="rand" data-apare style={`--i:${i}`} aria-pressed={i === ales ? 'true' : 'false'} data-spotify={a.spotify} data-apple={a.apple}>
               <Image src={a.coperta} alt="" width={144} height={144} /><b>{a.titlu}</b><Icon nume="check" marime={28} />
             </button>
           ))}

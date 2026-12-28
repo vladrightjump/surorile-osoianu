@@ -9,7 +9,7 @@ const mari = await Promise.all(galerie.map((g) => getImage({ src: g.foto, width:
     <h2>Galerie foto</h2>
     <div class="galerie">
       {galerie.map((g, i) => (
-        <button class="foto poza adanc" data-mare={mari[i].src} data-alt={g.alt} aria-label={`Mărește: ${g.alt}`}>
+        <button class="foto poza adanc" data-apare="dezveleste" style={`--i:${i % 2 * 2}`} data-mare={mari[i].src} data-alt={g.alt} aria-label={`Mărește: ${g.alt}`}>
           <Image src={g.foto} alt={g.alt} widths={[400, 800, 1100]} sizes="(max-width: 700px) 100vw, 780px" />
           <span class="lupa patrat"><Icon nume="zoom" /></span>
         </button>

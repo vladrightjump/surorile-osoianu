@@ -14,7 +14,7 @@ import motiv from '../assets/broderie/motiv-teracota.png';
   <main id="sus">
     <div class="w deschidere">
       <h1>Povestea Surorilor Osoianu din Horești</h1>
-      <figure class="intreaga" data-vazut><Image src={muchia} alt="Surorile Osoianu pe deal, toamna" widths={[480, 800, 1200, 1500]} sizes="(max-width: 900px) 100vw, 780px" loading="eager" /></figure>
+      <figure class="intreaga" data-apare="dezveleste"><Image src={muchia} alt="Surorile Osoianu pe deal, toamna" widths={[480, 800, 1200, 1500]} sizes="(max-width: 900px) 100vw, 780px" loading="eager" /></figure>
     </div>
 
     <div class="w corp" style={`--rau:url(${rau.src});--motiv:url(${motiv.src})`}>
@@ -32,7 +32,7 @@ import motiv from '../assets/broderie/motiv-teracota.png';
             <div class="poze">
               {c.poze.map((p) => (
                 <div class="loc">
-                  <figure class="intreaga" data-vazut>
+                  <figure class="intreaga" data-apare="dezveleste">
                     <Image src={p.foto} alt={p.alt} widths={[400, 700, 1040]} sizes={c.asezare === 'lat' ? '(max-width: 1100px) 100vw, 1000px' : '(max-width: 1100px) 100vw, 400px'} />
                     {p.explicatie && <figcaption>{p.explicatie}</figcaption>}
                   </figure>
@@ -63,13 +63,10 @@ import motiv from '../assets/broderie/motiv-teracota.png';
 <style>
   .deschidere { display: grid; grid-template-columns: 5fr 7fr; gap: var(--spatiu-6); align-items: center; padding-block: clamp(24px, 4vw, 56px) var(--sectiune); }
   h1 { font-weight: 800; font-size: clamp(44px, 5.6vw, 84px); line-height: var(--rand-1); letter-spacing: -0.02em; text-wrap: balance; }
+  @media (prefers-reduced-motion: no-preference) { h1 { animation: scrie var(--aparitie) var(--ease-in-out) 150ms backwards; } :global(.trecere) h1 { animation: none; } }
 
-  /* Fotografia se dezvelește de jos în sus, întreagă, fără tăieturi. */
   .intreaga :global(img) { height: auto; border-radius: var(--raza-mare); }
   figcaption { margin-top: var(--spatiu-2); font-size: var(--text-1); line-height: var(--rand-3); color: var(--soft); }
-  :global(.js) .intreaga :global(img) { transition: clip-path var(--aparitie) var(--ease-in-out), scale var(--aparitie) var(--ease-out); }
-  :global(.js) .intreaga:not(.vazut) :global(img) { clip-path: inset(100% 0 0 0 round var(--raza-mare)); scale: 1.05; }
-  :global(.js) .intreaga.vazut :global(img) { clip-path: inset(0 round var(--raza-mare)); }
 
   .corp { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: var(--spatiu-6); padding-bottom: var(--sectiune); }
 
@@ -96,7 +93,7 @@ import motiv from '../assets/broderie/motiv-teracota.png';
   .lat .poze { margin-bottom: var(--spatiu-5); }
 
   blockquote { margin-top: var(--spatiu-5); max-width: 735px; background: var(--cald); border-radius: var(--raza-mare); padding: var(--spatiu-4); }
-  .text blockquote p { font-size: var(--text-4); font-weight: 500; line-height: var(--rand-3); }
+  .text blockquote p { font-size: var(--text-3); font-weight: 500; line-height: var(--rand-3); }
   blockquote footer { display: flex; align-items: center; gap: var(--spatiu-3); margin-top: var(--spatiu-4); }
   blockquote footer :global(img) { width: 133px; height: auto; border-radius: var(--raza-mica); }
   cite { font-style: normal; font-weight: 800; color: var(--teracota); }
@@ -123,10 +120,6 @@ import motiv from '../assets/broderie/motiv-teracota.png';
   @media (max-width: 700px) {
     aside { top: 72px; }
     article h2 { margin-bottom: var(--spatiu-4); }
-    .text blockquote p { font-size: var(--text-3); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    :global(.js) .intreaga :global(img), :global(.js) .intreaga:not(.vazut) :global(img) { clip-path: none; scale: 1; transition: none; }
   }
 </style>
 

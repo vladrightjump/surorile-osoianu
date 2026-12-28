@@ -29,10 +29,10 @@ import Nume from './Nume.astro';
   .actiuni { display: flex; gap: var(--spatiu-2); flex: none; }
 
   @media (prefers-reduced-motion: no-preference) {
+    :global(.trecere) .foto, :global(.trecere) .nume { animation: none; }
     .foto { animation: aseaza 1600ms var(--ease-out) both; }
     .nume { animation: scrie 1100ms var(--ease-in-out) 150ms both; }
     @keyframes aseaza { from { transform: scale(1.1); } }
-    @keyframes scrie { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% 0 -10% 0); } }
     @supports (animation-timeline: scroll()) {
       .foto :global(img) { animation: pleaca linear both; animation-timeline: scroll(); animation-range: 0 100vh; }
       @keyframes pleaca { to { transform: translateY(9%) scale(1.05); } }

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import emblema from '../assets/broderie/emblema-maro.png';
+import motiv from '../assets/broderie/motiv-teracota.png';
 import Icon from './Icon.astro';
 import Retele from './Retele.astro';
 
@@ -14,7 +15,7 @@ const legaturi = [
 <header>
   <div class="w">
     <a href={baza || '#sus'} class="emblema-mica" aria-label="Surorile Osoianu, început"><Image src={emblema} alt="" width={116} /></a>
-    <nav id="nav" aria-label="Meniu principal">
+    <nav id="nav" aria-label="Meniu principal" style={`--motiv:url(${motiv.src})`}>
       {legaturi.map(([id, nume]) => <a class="cusut" href={`${baza}#${id}`}>{nume}</a>)}
     </nav>
     <div class="retele-antet"><Retele /></div>
@@ -23,7 +24,7 @@ const legaturi = [
 </header>
 
 <style>
-  header { position: sticky; top: 0; z-index: 20; background: var(--alb); }
+  header { position: sticky; top: 0; z-index: 20; background: var(--alb); view-transition-name: antet; }
   .w { display: flex; align-items: center; justify-content: space-between; height: 84px; }
   .emblema-mica { width: 58px; height: 58px; }
   .emblema-mica :global(img) { transition: transform var(--lent) var(--ease-out); }
@@ -46,10 +47,13 @@ const legaturi = [
       visibility: hidden; opacity: 0; transition: opacity var(--rapid) ease, visibility var(--rapid);
     }
     nav.deschis { visibility: visible; opacity: 1; }
+    /* Meniul deschis își coase broderia la bază. */
+    nav::after { content: ''; height: 44px; margin: auto -20px 0; background: var(--motiv) center / auto 44px repeat-x; clip-path: inset(0 50%); transition: clip-path 0s var(--rapid); }
+    nav.deschis::after { clip-path: inset(0); transition: clip-path var(--aparitie) var(--ease-out); }
     :global(html:has(nav.deschis)) { overflow: hidden; }
     nav a { padding: 14px 0; align-self: flex-start; }
   }
-  @media (prefers-reduced-motion: reduce) { .emblema-mica :global(img) { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .emblema-mica :global(img), nav::after, nav.deschis::after { transition: none; } }
 </style>
 
 <script>
