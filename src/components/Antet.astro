@@ -26,28 +26,28 @@ const legaturi = [
   header { position: sticky; top: 0; z-index: 20; background: var(--alb); }
   .w { display: flex; align-items: center; justify-content: space-between; height: 84px; }
   .emblema-mica { width: 58px; height: 58px; }
-  .emblema-mica :global(img) { transition: transform 700ms var(--ease-out); }
-  nav { display: flex; gap: 30px; }
+  .emblema-mica :global(img) { transition: transform var(--lent) var(--ease-out); }
+  nav { display: flex; gap: var(--spatiu-4); }
   nav a { font-weight: 700; text-decoration: none; padding: 8px 0; position: relative; }
   nav a::after {
     content: ''; position: absolute; inset: auto 0 2px; height: 3px; border-radius: 2px; background: var(--teracota);
-    transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease-out);
+    transform: scaleX(0); transform-origin: left; transition: transform var(--rapid) var(--ease-out);
   }
   nav a[aria-current]::after { transform: none; }
-  .meniu { display: none; align-items: center; gap: 8px; font-weight: 700; min-height: 44px; }
+  .meniu { display: none; align-items: center; gap: var(--spatiu-1); font-weight: 700; min-height: 44px; }
   .meniu[aria-expanded='false'] :global(.icon:last-child), .meniu[aria-expanded='true'] :global(.icon:nth-child(2)) { display: none; }
   @media (hover: hover) and (pointer: fine) {
     nav a:hover::after { transform: none; }
     .emblema-mica:hover :global(img) { transform: rotate(90deg); }
   }
-  @media (max-width: 1100px) { nav { gap: 22px; } .retele-antet { display: none; } }
+  @media (max-width: 1100px) { nav { gap: var(--spatiu-4); } .retele-antet { display: none; } }
   @media (max-width: 700px) {
     .w { height: 72px; }
     .emblema-mica { width: 48px; height: 48px; }
     .meniu { display: flex; }
     nav {
-      position: fixed; inset: 72px 0 0; background: #fff; flex-direction: column; gap: 0; padding: 12px 20px; font-size: 30px;
-      visibility: hidden; opacity: 0; transition: opacity 200ms ease, visibility 200ms;
+      position: fixed; inset: 72px 0 0; background: var(--alb); flex-direction: column; gap: 0; padding: 12px 20px; font-size: var(--text-5);
+      visibility: hidden; opacity: 0; transition: opacity var(--rapid) ease, visibility var(--rapid);
     }
     nav.deschis { visibility: visible; opacity: 1; }
     :global(html:has(nav.deschis)) { overflow: hidden; }

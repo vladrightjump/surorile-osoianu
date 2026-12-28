@@ -20,19 +20,19 @@ const nume = { podcast: 'Podcast', tv: 'TV', radio: 'Radio', articol: 'Articol' 
 </section>
 
 <style>
-  .presa { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 28px; margin-top: 44px; }
+  .presa { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spatiu-5) var(--spatiu-4); margin-top: var(--spatiu-5); }
   a { text-decoration: none; display: block; }
-  .foto { aspect-ratio: 16 / 9; border-radius: var(--raza); overflow: hidden; }
-  .foto :global(img) { transition: transform 600ms var(--ease-out); }
-  h3 { display: flex; align-items: center; gap: 10px; font-size: 25px; font-weight: 800; line-height: 1.15; margin: 16px 0 6px; }
+  .foto { aspect-ratio: 16 / 9; border-radius: var(--raza-mare); overflow: hidden; }
+  .foto :global(img) { transition: transform var(--lent) var(--ease-out); }
+  h3 { display: flex; align-items: center; gap: var(--spatiu-2); font-size: var(--text-3); font-weight: 800; line-height: var(--rand-2); margin: 16px 0 6px; }
   h3 :global(.icon) { color: var(--teracota); }
-  h3 :global(.icon:last-child) { margin-left: auto; transition: transform 200ms var(--ease-out); }
-  p { color: var(--soft); font-size: 19px; line-height: 1.38; }
+  h3 :global(.icon:last-child) { margin-left: auto; transition: transform var(--rapid) var(--ease-out); }
+  p { color: var(--soft); font-size: var(--text-2); line-height: var(--rand-3); }
   @media (hover: hover) and (pointer: fine) {
     a:hover .foto :global(img) { transform: scale(1.05); }
     a:hover h3 :global(.icon:last-child) { transform: translate(3px, -3px); }
   }
   @media (max-width: 1100px) { .presa { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 700px) { .presa { grid-template-columns: 1fr; gap: 32px; margin-top: 28px; } }
+  @media (max-width: 700px) { .presa { grid-template-columns: 1fr; gap: var(--spatiu-4); margin-top: var(--spatiu-4); } }
   @media (prefers-reduced-motion: reduce) { .foto :global(img) { transition: none; } }
 </style>

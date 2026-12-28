@@ -24,25 +24,25 @@ const mari = await Promise.all(galerie.map((g) => getImage({ src: g.foto, width:
 </section>
 
 <style>
-  .galerie { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-top: 44px; }
-  .foto { position: relative; height: clamp(240px, 29vw, 420px); border-radius: var(--raza); overflow: hidden; }
+  .galerie { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--spatiu-3); margin-top: var(--spatiu-5); }
+  .foto { position: relative; height: clamp(240px, 29vw, 420px); border-radius: var(--raza-mare); overflow: hidden; }
   .foto:nth-child(4n + 1), .foto:nth-child(4n) { grid-column: span 7; }
   .foto:nth-child(4n + 2), .foto:nth-child(4n + 3) { grid-column: span 5; }
-  .foto :global(img) { transition: transform 700ms var(--ease-out); }
-  .lupa { position: absolute; right: 14px; bottom: 14px; width: 48px; height: 48px; border-radius: 12px; background: #fff; color: var(--teracota); display: grid; place-items: center; transition: transform 200ms var(--ease-out), background-color 160ms ease, color 160ms ease; }
+  .foto :global(img) { transition: transform var(--lent) var(--ease-out); }
+  .lupa { position: absolute; right: 14px; bottom: 14px; width: 48px; height: 48px; border-radius: var(--raza); background: var(--alb); color: var(--teracota); display: grid; place-items: center; transition: transform var(--rapid) var(--ease-out), background-color var(--rapid) ease, color var(--rapid) ease; }
   @media (hover: hover) and (pointer: fine) {
     .foto:hover :global(img) { transform: scale(1.06); }
-    .foto:hover .lupa { background: var(--teracota); color: #fff; transform: scale(1.08); }
+    .foto:hover .lupa { background: var(--teracota); color: var(--alb); transform: scale(1.08); }
   }
-  dialog { border: 0; padding: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: var(--cald); color: var(--ink); opacity: 0; transition: opacity 180ms ease, overlay 180ms allow-discrete, display 180ms allow-discrete; }
+  dialog { border: 0; padding: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: var(--cald); color: var(--ink); opacity: 0; transition: opacity var(--rapid) ease, overlay var(--rapid) allow-discrete, display var(--rapid) allow-discrete; }
   dialog[open] { display: grid; grid-template-rows: 76px 1fr 92px; opacity: 1; }
   @starting-style { dialog[open] { opacity: 0; } }
   .sus { display: flex; justify-content: space-between; align-items: center; padding: 0 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .mare { min-height: 0; padding: 0 24px; touch-action: pan-y pinch-zoom; }
   .mare img { object-fit: contain; }
-  .jos { display: flex; gap: 12px; justify-content: center; align-items: center; }
+  .jos { display: flex; gap: var(--spatiu-2); justify-content: center; align-items: center; }
   @media (max-width: 700px) {
-    .galerie { gap: 10px; margin-top: 28px; }
+    .galerie { gap: var(--spatiu-2); margin-top: var(--spatiu-4); }
     .foto { height: 180px; }
     .foto:nth-child(n) { grid-column: span 6; }
     .foto:nth-child(3n + 1) { grid-column: span 12; height: 236px; }

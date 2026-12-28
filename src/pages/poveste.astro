@@ -60,72 +60,70 @@ import motiv from '../assets/broderie/motiv-teracota.png';
 </Pagina>
 
 <style>
-  .deschidere { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; padding-block: clamp(24px, 4vw, 56px) clamp(64px, 8vw, 112px); }
-  h1 { font-weight: 800; font-size: clamp(44px, 5.6vw, 84px); line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
+  .deschidere { display: grid; grid-template-columns: 5fr 7fr; gap: var(--spatiu-6); align-items: center; padding-block: clamp(24px, 4vw, 56px) var(--sectiune); }
+  h1 { font-weight: 800; font-size: clamp(44px, 5.6vw, 84px); line-height: var(--rand-1); letter-spacing: -0.02em; text-wrap: balance; }
 
   /* Fotografia se dezvelește de jos în sus, întreagă, fără tăieturi. */
-  .intreaga :global(img) { height: auto; border-radius: 16px; }
-  figcaption { margin-top: 10px; font-size: 17px; line-height: 1.35; color: var(--soft); }
-  :global(.js) .intreaga :global(img) { transition: clip-path 1000ms var(--ease-in-out), scale 1500ms var(--ease-out); }
-  :global(.js) .intreaga:not(.vazut) :global(img) { clip-path: inset(100% 0 0 0 round 16px); scale: 1.05; }
-  :global(.js) .intreaga.vazut :global(img) { clip-path: inset(0 round 16px); }
+  .intreaga :global(img) { height: auto; border-radius: var(--raza-mare); }
+  figcaption { margin-top: var(--spatiu-2); font-size: var(--text-1); line-height: var(--rand-3); color: var(--soft); }
+  :global(.js) .intreaga :global(img) { transition: clip-path var(--aparitie) var(--ease-in-out), scale var(--aparitie) var(--ease-out); }
+  :global(.js) .intreaga:not(.vazut) :global(img) { clip-path: inset(100% 0 0 0 round var(--raza-mare)); scale: 1.05; }
+  :global(.js) .intreaga.vazut :global(img) { clip-path: inset(0 round var(--raza-mare)); }
 
-  .corp { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 72px; padding-bottom: clamp(64px, 8vw, 112px); }
+  .corp { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: var(--spatiu-6); padding-bottom: var(--sectiune); }
 
   /* Broderia se coase pe măsură ce citești, iar numele capitolelor se umplu odată cu ea. */
-  aside { position: sticky; top: 108px; align-self: start; height: calc(100svh - 140px); min-height: 380px; display: grid; grid-template-columns: 64px 1fr; gap: 20px; }
+  aside { position: sticky; top: 108px; align-self: start; height: calc(100svh - 140px); min-height: 380px; display: grid; grid-template-columns: 64px 1fr; gap: var(--spatiu-3); }
   .fir { position: relative; background: var(--cald); }
   .fir::before, .fir i { content: ''; position: absolute; inset: 0; background: var(--rau) top / 44px auto repeat-y; }
   .fir::before { opacity: 0.16; }
   :global(.js) .fir i { mask-image: linear-gradient(180deg, #000 calc(var(--citit, 0) * 106% - 6%), transparent calc(var(--citit, 0) * 106%)); }
   aside nav { position: relative; }
-  aside a { position: absolute; top: calc(var(--loc) * 100%); left: 0; padding: 4px 0; font-size: 24px; font-weight: 800; line-height: 1.2; text-decoration: none; transition: transform 200ms var(--ease-out); }
-  aside a span { color: transparent; background: linear-gradient(90deg, var(--teracota) calc(var(--c, 0) * 100%), #857060 0); background-clip: text; -webkit-background-clip: text; }
+  aside a { position: absolute; top: calc(var(--loc) * 100%); left: 0; padding: 4px 0; font-size: var(--text-3); font-weight: 800; line-height: var(--rand-2); text-decoration: none; transition: transform var(--rapid) var(--ease-out); }
+  aside a span { color: transparent; background: linear-gradient(90deg, var(--teracota) calc(var(--c, 0) * 100%), var(--sters) 0); background-clip: text; -webkit-background-clip: text; }
   @media (hover: hover) and (pointer: fine) { aside a:hover { transform: translateX(6px); } }
 
   article { scroll-margin-top: 24px; }
   article + article { margin-top: clamp(80px, 9vw, 128px); }
-  article h2 { margin-bottom: 36px; }
-  .text p { font-size: 21px; line-height: 1.6; max-width: 35em; }
-  .text > p + p { margin-top: 22px; }
-  .lateral { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 400px); column-gap: 64px; }
+  article h2 { margin-bottom: var(--spatiu-5); }
+  .text p { font-size: var(--text-2); line-height: 1.6; max-width: 35em; }
+  .text > p + p { margin-top: var(--spatiu-4); }
+  .lateral { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 400px); column-gap: var(--spatiu-6); }
   .lateral h2 { grid-column: 1 / -1; }
   .lateral .text { grid-area: 2 / 1; }
-  .lateral .poze { grid-area: 2 / 2; display: grid; grid-auto-rows: 1fr; gap: 48px; }
+  .lateral .poze { grid-area: 2 / 2; display: grid; grid-auto-rows: 1fr; gap: var(--spatiu-5); }
   .lateral figure { position: sticky; top: 116px; }
-  .lat .poze { margin-bottom: 44px; }
+  .lat .poze { margin-bottom: var(--spatiu-5); }
 
-  blockquote { margin-top: 44px; max-width: 735px; background: var(--cald); border-radius: 20px; padding: 32px 36px; }
-  .text blockquote p { font-size: 26px; font-weight: 500; line-height: 1.42; }
-  blockquote footer { display: flex; align-items: center; gap: 16px; margin-top: 22px; }
-  blockquote footer :global(img) { width: 133px; height: auto; border-radius: 10px; }
+  blockquote { margin-top: var(--spatiu-5); max-width: 735px; background: var(--cald); border-radius: var(--raza-mare); padding: var(--spatiu-4); }
+  .text blockquote p { font-size: var(--text-4); font-weight: 500; line-height: var(--rand-3); }
+  blockquote footer { display: flex; align-items: center; gap: var(--spatiu-3); margin-top: var(--spatiu-4); }
+  blockquote footer :global(img) { width: 133px; height: auto; border-radius: var(--raza-mica); }
   cite { font-style: normal; font-weight: 800; color: var(--teracota); }
-  .btn { margin-top: 64px; }
+  .btn { margin-top: var(--spatiu-6); }
 
   @media (max-width: 1100px) {
     .corp { display: block; }
     /* Pe ecrane mici capitolele stau sus, iar broderia se coase de la stânga la dreapta. */
-    aside { top: 84px; z-index: 10; height: auto; min-height: 0; display: block; background: #fff; margin: 0 calc(var(--margine) * -1) 48px; }
-    aside nav { display: flex; gap: 26px; overflow-x: auto; scrollbar-width: none; padding: 4px var(--margine); }
-    aside a { position: static; font-size: 20px; padding: 10px 0; white-space: nowrap; }
+    aside { top: 84px; z-index: 10; height: auto; min-height: 0; display: block; background: var(--alb); margin: 0 calc(var(--margine) * -1) 48px; }
+    aside nav { display: flex; gap: var(--spatiu-4); overflow-x: auto; scrollbar-width: none; padding: 4px var(--margine); }
+    aside a { position: static; font-size: var(--text-2); padding: 10px 0; white-space: nowrap; }
     .fir { height: 30px; }
     .fir::before, .fir i { background: var(--motiv) left center / auto 22px repeat-x; }
     :global(.js) .fir i { mask-image: linear-gradient(90deg, #000 calc(var(--citit, 0) * 106% - 6%), transparent calc(var(--citit, 0) * 106%)); }
     article { scroll-margin-top: 104px; }
   }
   @media (max-width: 900px) {
-    .deschidere { grid-template-columns: 1fr; gap: 32px; }
+    .deschidere { grid-template-columns: 1fr; gap: var(--spatiu-4); }
     .lateral { display: block; }
-    .lateral .poze { margin-bottom: 32px; gap: 20px; grid-auto-flow: column; grid-auto-columns: 1fr; grid-auto-rows: auto; align-items: start; }
+    .lateral .poze { margin-bottom: var(--spatiu-4); gap: var(--spatiu-3); grid-auto-flow: column; grid-auto-columns: 1fr; grid-auto-rows: auto; align-items: start; }
     .lateral figure { position: static; }
     .lateral .loc:only-child { max-width: 440px; }
   }
   @media (max-width: 700px) {
     aside { top: 72px; }
-    article h2 { margin-bottom: 24px; }
-    .text p { font-size: 20px; }
-    .text blockquote p { font-size: 22px; }
-    blockquote { padding: 24px; }
+    article h2 { margin-bottom: var(--spatiu-4); }
+    .text blockquote p { font-size: var(--text-3); }
   }
   @media (prefers-reduced-motion: reduce) {
     :global(.js) .intreaga :global(img), :global(.js) .intreaga:not(.vazut) :global(img) { clip-path: none; scale: 1; transition: none; }
