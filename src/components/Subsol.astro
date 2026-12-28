@@ -40,7 +40,7 @@ const [nume, domeniu] = contact.email.split('@');
   .linie { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--spatiu-3); align-items: center; background: var(--alb); border-radius: var(--raza-mare); padding: 14px 18px 14px 14px; font-weight: 700; font-size: var(--text-3); line-height: var(--rand-2); text-decoration: none; }
   .cusut { display: inline-block; }
   .cusut::after { bottom: -5px; }
-  .linie a { text-decoration: none; }
+  .linie a { text-decoration: none; padding-block: 4px; margin-block: -4px; }
   small { display: block; font-size: var(--text-1); font-weight: 500; color: var(--soft); }
   .semn { width: 52px; height: 52px; border-radius: var(--raza); background: var(--teracota); color: var(--alb); display: grid; place-items: center; transition: background-color var(--rapid) ease; }
   .semn :global(.icon) { transition: transform var(--mediu) var(--ease-out); }
@@ -49,7 +49,7 @@ const [nume, domeniu] = contact.email.split('@');
   .stare.gata, #copiaza:global(.gata) .stare:not(.gata) { opacity: 0; transform: scale(0.8); }
   #copiaza:global(.gata) .stare.gata { opacity: 1; transform: none; }
   .cuvant { grid-column: 2; min-width: 4em; }
-  .final { background: var(--nisip); padding-block: 28px; --fond-retele: #fff; }
+  .final { background: var(--nisip); padding-block: 28px; --fond-retele: var(--alb); }
   .final .w { display: flex; justify-content: space-between; align-items: center; }
   .simplike { width: 66px; }
   .simplike :global(img) { height: auto; }
@@ -65,7 +65,7 @@ const [nume, domeniu] = contact.email.split('@');
   .sigla :global(.litera), .sigla :global(.romb) { transform-box: fill-box; transform-origin: center; }
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .sigla :global(.inel), :global(.js) .sigla :global(.litera), :global(.js) .sigla :global(.romb) { opacity: 0; }
-    .sigla:global(.vazut) :global(.inel) { animation: coase 900ms var(--ease-out) both; }
+    .sigla:global(.vazut) :global(.inel) { animation: coase var(--aparitie) var(--ease-out) both; }
     .sigla:global(.vazut) :global(.inel-1) { animation-delay: 220ms; }
     .sigla:global(.vazut) :global(.inel-2) { animation-delay: 440ms; }
     .sigla:global(.vazut) :global(.romb) { animation: litera 600ms var(--ease-out) 700ms both; }
