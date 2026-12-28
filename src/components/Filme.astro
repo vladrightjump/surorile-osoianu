@@ -60,7 +60,7 @@ import { filme } from '../data/continut';
   import { alege } from '../scripts/alege';
   import { cuMouse } from '../scripts/miscare';
 
-  const cadre = [...document.querySelectorAll<HTMLElement>('.cadru')];
+  const cadre = [...document.querySelectorAll<HTMLElement>('.derulare .cadru')];
   const lumina = alege(cadre, 'data-lumina', undefined, 60);
   // Pe ecrane tactile se aprinde cadrul din mijloc.
   const banda = document.querySelector<HTMLElement>('.pelicula')!;

@@ -18,7 +18,7 @@ const legaturi = [
       {legaturi.map(([id, nume]) => <a href={`${baza}#${id}`}>{nume}</a>)}
     </nav>
     <div class="retele-antet"><Retele /></div>
-    <button class="meniu" aria-expanded="false" aria-controls="nav"><span>Meniu</span><Icon nume="list" /></button>
+    <button class="meniu" aria-expanded="false" aria-controls="nav"><span>Meniu</span><Icon nume="list" /><Icon nume="x" /></button>
   </div>
 </header>
 
@@ -35,6 +35,7 @@ const legaturi = [
   }
   nav a[aria-current]::after { transform: none; }
   .meniu { display: none; align-items: center; gap: 8px; font-weight: 700; min-height: 44px; }
+  .meniu[aria-expanded='false'] :global(.icon:last-child), .meniu[aria-expanded='true'] :global(.icon:nth-child(2)) { display: none; }
   @media (hover: hover) and (pointer: fine) {
     nav a:hover::after { transform: none; }
     .emblema-mica:hover :global(img) { transform: rotate(90deg); }
@@ -49,6 +50,7 @@ const legaturi = [
       visibility: hidden; opacity: 0; transition: opacity 200ms ease, visibility 200ms;
     }
     nav.deschis { visibility: visible; opacity: 1; }
+    :global(html:has(nav.deschis)) { overflow: hidden; }
     nav a { padding: 14px 0; }
     nav a::after { display: none; }
   }
