@@ -12,9 +12,9 @@ All values are in `src/styles/global.css`. Use a token before you write a number
 | `--nisip-inchis` | The calm button on a `--cald` background. |
 | `--ink`, `--ink-2` | Text and dark surfaces. |
 | `--soft` | Secondary text. |
-| `--sters` | Text that is not active yet, such as unread chapters. White background only (contrast 4.68). |
+| `--sters` | Text that is not active yet, such as unread chapters. White background only (contrast 4.68). Also darkens the calm button on hover. |
 | `--teracota`, `--teracota-inchis` | Things you can touch, and their hover. |
-| `--sofran` | The second thread. Calm button hover, stitch on a terracotta button, text selection. |
+| `--sofran` | The second thread. Stitch on a terracotta button, text selection. Not a hover background, because dark text on it is too loud. |
 
 ## Scale
 
@@ -30,7 +30,7 @@ Things that enter or answer use `--ease-out`. Things that move across the screen
 
 ## Shared pieces
 
-- `.btn` with `.plin` (main action) or `.calm` (everything else). One `.plin` in a group.
+- `.btn` with `.plin` (main action) or `.calm` (everything else). One `.plin` in a group. On hover a button keeps its colour and gets one step darker.
 - `.patrat` is a square button with only an icon. Set its size with `--latura` and its colour with `--fond`.
 - `.poza` is a photo in a frame. The frame stays still and the photo zooms to 1.05.
 - `.cusut` is text that gets a stitched row below it. Put it on the text, not on the whole link.

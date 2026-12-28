@@ -82,8 +82,8 @@ h2::after { content: ''; display: block; width: 160px; height: 15px; margin-top:
   position: relative; transition: scale var(--rapid) var(--ease-out), background-color var(--rapid) ease;
 }
 .btn.plin { background: var(--teracota); color: var(--alb); --fir: var(--sofran); }
-.btn.calm { background: var(--nisip); }
-.cald .btn.calm { background: var(--nisip-inchis); }
+.btn.calm { --fond: var(--nisip); background: var(--fond); }
+.cald .btn.calm { --fond: var(--nisip-inchis); }
 
 /* Butonul pătrat, doar cu iconiță. */
 .patrat {
@@ -109,7 +109,7 @@ h2::after { content: ''; display: block; width: 160px; height: 15px; margin-top:
 
 @media (hover: hover) and (pointer: fine) {
   .btn.plin:hover { background: var(--teracota-inchis); }
-  .btn.calm:hover { background: var(--sofran); }
+  .btn.calm:hover { background: color-mix(in srgb, var(--fond) 88%, var(--sters)); }
   .btn:hover .icon { transform: rotate(-8deg) scale(1.12); }
   .patrat:hover, button:hover .patrat { background: var(--teracota); color: var(--alb); }
   .patrat:hover .icon, button:hover .patrat .icon { transform: scale(1.12); }
