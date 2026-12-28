@@ -1,4 +1,5 @@
 // Tot conținutul paginii stă aici: schimbi un text sau un link într-un singur loc.
+import type { Cusatura } from './cusaturi';
 import type { ImageMetadata } from 'astro';
 import ileana from '../assets/surori/ileana.jpg';
 import iulia from '../assets/surori/iulia.jpg';
@@ -71,11 +72,11 @@ export const aparitii: { sursa: string; titlu: string; fel: FelAparitie; link: s
   { sursa: 'VIP Magazin', titlu: '„Mama cocea pe vatră colăcei și Crăciunei”. Generații în povești de Crăciun', fel: 'articol', link: 'https://vipmagazin.md/surorile-osoianumama-cocea-pe-vatra-colacei-si-craciunei-generatii-in-povesti-de-craciun/', foto: presaVipMagazin },
 ];
 
-export const filme = [
-  { an: '1984', titlu: 'Tălăncuța', detaliu: 'regia Constantin Croitoru' },
-  { an: '1986', titlu: 'Tălăncuțe', detaliu: 'film muzical, regia Anatol Codru' },
-  { an: '1986', titlu: 'Salbe, salbe', detaliu: 'film muzical, regia Vladimir Plămădeală' },
-  { an: '1990', titlu: 'Lerui ler, pânzele dalbe', detaliu: 'regia Tudor Tătar' },
+export const filme: { an: string; titlu: string; semn: Cusatura; detaliu: string }[] = [
+  { an: '1984', titlu: 'Tălăncuța', semn: 'talanca', detaliu: 'regia Constantin Croitoru' },
+  { an: '1986', titlu: 'Tălăncuțe', semn: 'talancute', detaliu: 'film muzical, regia Anatol Codru' },
+  { an: '1986', titlu: 'Salbe, salbe', semn: 'salba', detaliu: 'film muzical, regia Vladimir Plămădeală' },
+  { an: '1990', titlu: 'Lerui ler, pânzele dalbe', semn: 'steaua', detaliu: 'regia Tudor Tătar' },
 ];
 
 export const carti = [

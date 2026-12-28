@@ -1,0 +1,21 @@
+---
+import { cusaturi, type Cusatura } from '../data/cusaturi';
+interface Props { model: Cusatura }
+const { model } = Astro.props;
+const { lat, inalt, parti } = cusaturi[model];
+const culori = { K: 'contur', N: 'nisip', R: 'rosu', G: 'galben' };
+
+// Punctele vecine de aceeași culoare devin un singur dreptunghi, ca să nu se vadă rosturi între ele.
+const drum = (puncte: string[], culoare: string, x0: number, y0: number) =>
+  puncte.flatMap((rand, y) => [...rand.matchAll(new RegExp(`${culoare}+`, 'g'))].map((m) => `M${x0 + m.index} ${y0 + y}h${m[0].length}v1h-${m[0].length}z`)).join('');
+---
+<svg class={`cusatura ${model}`} viewBox={`0 0 ${lat} ${inalt}`} aria-hidden="true" shape-rendering="crispEdges">
+  {parti.map((p) => (
+    <g class={p.nume}>
+      {Object.entries(culori).map(([litera, nume]) => {
+        const d = drum(p.puncte, litera, p.x, p.y);
+        return d && <path class={nume} d={d} />;
+      })}
+    </g>
+  ))}
+</svg>
