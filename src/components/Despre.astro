@@ -3,7 +3,6 @@ import rau from '../assets/broderie/rau-teracota.png';
 import motiv from '../assets/broderie/motiv-teracota.png';
 import AtunciAcum from './AtunciAcum.astro';
 import Icon from './Icon.astro';
-import Poveste from './Poveste.astro';
 ---
 <section class="despre" id="despre" style={`--rau:url(${rau.src});--motiv:url(${motiv.src})`}>
   <div class="w">
@@ -12,14 +11,13 @@ import Poveste from './Poveste.astro';
       <div>
         <p>Când spui surorile Osoianu, spui folclor, tradiții, o școală foarte bună, pe care au transmis-o atâtor generații de copii. Tatăl lor era foarte mândru că fetele lui nu s-au îndepărtat de arta populară, de tradiții și de obiceiuri.</p>
         <p>Locul cel mai drag pentru joacă era un deal, căruia i se spunea „la muchie”, în fața casei părintești. De acolo se vedeau satele de peste Prut. Aceasta a fost prima lor scenă și rămâne până astăzi cea mai dragă.</p>
-        <button class="btn plin" data-poveste aria-haspopup="dialog"><Icon nume="book" />Citește povestea întreagă</button>
+        <a class="btn plin" href="/poveste"><Icon nume="book" />Citește povestea întreagă</a>
       </div>
     </div>
     <AtunciAcum />
   </div>
   <div class="rau" data-cusut="jos" aria-hidden="true"></div>
 </section>
-<Poveste />
 
 <style>
   .despre { position: relative; padding-block: clamp(64px, 8vw, 112px); }

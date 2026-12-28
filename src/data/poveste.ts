@@ -2,18 +2,24 @@
 import type { ImageMetadata } from 'astro';
 import copii from '../assets/foto/copile-1.jpg';
 import instrumente from '../assets/foto/familia-instrumente.jpg';
+import copiiGard from '../assets/foto/copile-2.jpg';
 import eleve from '../assets/foto/eleve.jpg';
 import familia from '../assets/foto/familia-alb-negru.jpg';
 import casaMare from '../assets/foto/casa-mare.jpg';
+import fantana from '../assets/filme/cantece-fantana.jpg';
+import alexCalancea from '../assets/foto/alex-calancea.jpg';
+
+export interface Poza { foto: ImageMetadata; alt: string; explicatie?: string }
 
 export interface Capitol {
   id: string;
   nume: string;
   titlu: string;
-  foto: ImageMetadata;
-  alt: string;
+  /** Fotografiile se arată întregi. „lat” stă deasupra textului, „lateral” îl însoțește la derulare. */
+  asezare: 'lat' | 'lateral';
+  poze: Poza[];
   text: string[];
-  citat?: { text: string; autor: string };
+  citat?: { text: string; autor: string; foto?: ImageMetadata };
 }
 
 export const capitole: Capitol[] = [
@@ -21,8 +27,8 @@ export const capitole: Capitol[] = [
     id: 'satul',
     nume: 'Satul',
     titlu: 'Aripile satului',
-    foto: copii,
-    alt: 'Patru dintre surori în copilărie, fotografie veche',
+    asezare: 'lateral',
+    poze: [{ foto: copii, alt: 'Patru dintre surori în copilărie, fotografie veche' }, { foto: copiiGard, alt: 'Surorile mici, lângă gardul casei, fotografie veche' }],
     text: [
       'Surorile Osoianu își amintesc și astăzi cu drag clipele când mama le tăia din aceeași pâinică rotundă și mâncau toate la o masă. În special momentul când scotea pâinea din cuptor și o savurau împreună cu o mână de agude. Sunt momente care le emoționează până la lacrimi, ori de câte ori pășesc pragul casei părintești. Atunci când vin acasă, înainte de a intra pe poartă, le întâmpină răstignirea făcută de mama lor și gândul le zboară la părinți, acei îngeri păzitori care le dau aripi să meargă mai departe.',
       'Cele cinci fiice ale neamului s-au ținut mereu împreună și această impresie au lăsat-o inclusiv în rândul admiratorilor. Primele trei fete, Elena, Iulia și Valentina, sunt născute la distanță de doi ani și patru luni. Romela și Maria au venit pe lume la distanță de trei ani. Toate au făcut școala de muzică din satul Horești, Fălești. Era o filială a școlii de muzică din raion. Elena și Romela au studiat baianul, Iulia și Valentina acordeonul, Maria a studiat vioara. După ce au început să cânte la instrumente, ascultau programele muzicale de la Radio Iași și se acompaniau singure. Ieșeau la muchie și cântau, creându-le tuturor vecinilor o adevărată feerie.',
@@ -36,8 +42,8 @@ export const capitole: Capitol[] = [
     id: 'familia',
     nume: 'Familia',
     titlu: 'Note de familie',
-    foto: instrumente,
-    alt: 'Fotografie înrămată cu surorile cântând la acordeon',
+    asezare: 'lat',
+    poze: [{ foto: instrumente, alt: 'Fotografie înrămată cu surorile cântând la acordeon' }],
     text: [
       'Cuvântul care ar caracteriza cel mai bine relația dintre cele cinci surori este prietenie. Una sau două, de obicei, făceau în casă curat, altele două se duceau după frunze, pentru că mama creștea viermi de mătase. Dar dacă aveau de învățat, mama le scutea de lucru. Pe prim plan erau studiile, ocupația la instrumente. Cu toate acestea, nu erau leneșe. Cel mai interesant era când ele, cântând la instrumente, mai greșeau, iar mama, care n-avea studii muzicale, zicea: „Încă o dată cântă, că n-ai cântat corect”.',
       'Mama lor a avut un mare vis: de a se face dansatoare, balerină. Îi plăcea dansul, dar tata i-a spus că, mai întâi de toate, trebuie să se căsătorească și după asta va merge la balet. N-a fost să fie, pentru că de îndată au apărut grijile, au construit casa, au apărut copiii și și-a luat gândul de la marea ei pasiune. Tatăl fetelor a fost ales să facă școala de teologie la Iași. S-a urcat într-o căruță să meargă la Iași la școală, dar, pe drum, a sărit din căruță și a venit înapoi acasă. Băieții erau aleși după voce, aspect și ținută. El avea o voce foarte sonoră, se auzea de la marginea muchiei.',
@@ -50,8 +56,8 @@ export const capitole: Capitol[] = [
     id: 'drumul',
     nume: 'Drumul',
     titlu: 'Cântul drumului',
-    foto: eleve,
-    alt: 'Trei dintre surori, eleve, fotografie veche',
+    asezare: 'lateral',
+    poze: [{ foto: eleve, alt: 'Trei dintre surori, eleve, fotografie veche' }],
     text: [
       'Prima apariție în formulă de familie a fost la „Festivalul dinastiilor de familie”, organizat la Palatul Național de către Tudor Colac. Mama, tata, fratele cântau cu vocea și fetele cu instrumentele i-au acompaniat. Ileana era în clasa a 8-a și dorea să fie artistă. Se gândea în sinea ei că, dacă tata se va duce cu diplomele ei la Chișinău, va fi primită. Zis și făcut. Tata i-a luat diplomele și a fost la Filarmonică să-l caute pe Nicolae Sulac. Sigur că nu l-a mai găsit, dar cel puțin a încercat.',
       '„Noi cântăm folclorul în stare pură”, spun surorile Osoianu, este secretul care le recomandă în fața publicului. Din dorința de a scoate din anonimat dinastiile din întreaga republică, au inițiat Festivalul Național „La izvorul Osoiencelor”, un eveniment care o dată la doi ani ne scoate din cotidian și ne apropie de tradiții. Este un prilej de a stimula familiile în care se cântă să se pregătească și să vină în fața publicului. În vara anului 2023 s-a desfășurat cea de-a VI-a ediție a festivalului, care a avut loc chiar în fața casei părintești.',
@@ -64,8 +70,8 @@ export const capitole: Capitol[] = [
     id: 'talancuta',
     nume: 'Tălăncuța',
     titlu: 'Inima „Tălăncuței”',
-    foto: familia,
-    alt: 'Surorile Osoianu în ii, cu familia, fotografie alb-negru',
+    asezare: 'lateral',
+    poze: [{ foto: familia, alt: 'Surorile Osoianu în ii, cu familia, fotografie alb-negru' }, { foto: fantana, alt: 'Cântărețe din „Tălăncuța” la fântână, în ii', explicatie: '„Tălăncuța” în „Cântece folclorice”, Telefilm-Chișinău, 1983' }],
     text: [
       'Surorile Osoianu din Horești sunt „inima Tălăncuței”, spunea Andrei Tamazlâcaru. Încă din perioada sovietică, ele au fost primele care au îndrăznit să aducă în scenă cântecele pascale și colindele, primele care au adus în fața publicului acest tezaur național.',
       'Au făcut niște sacrificii ca să ajungă la „Tălăncuța”, sacrificii pe care și le-au asumat cu toată responsabilitatea și curajul. La început ele au riscat mult, pentru că la Chișinău nu aveau nimic: nici locuri de muncă, nici locuri de trai. Au trăit la gazdă și le-a fost foarte dificil. Au avut noroc de Tamara Ciobanu, care le-a oferit recomandări și au fost primite la lucru. Au început să activeze la niște studiouri muzicale prin școli, care aparțineau Uniunii Muzicienilor. Altfel, nu le-ar fi primit nimeni la muncă, pentru că nu aveau viză de reședință. Primeau câte 47 de ruble, 25 le dădeau pe chirie, iar cu restul banilor încercau să supraviețuiască. Nu le place să-și amintească de acea perioadă, pentru că a fost foarte grea, dar rămâne amintirea spectacolelor și înregistrărilor.',
@@ -84,8 +90,8 @@ export const capitole: Capitol[] = [
     id: 'astazi',
     nume: 'Astăzi',
     titlu: 'Folclorul, mai departe',
-    foto: casaMare,
-    alt: 'Surorile Osoianu astăzi, în fața scoarței din casa mare',
+    asezare: 'lat',
+    poze: [{ foto: casaMare, alt: 'Surorile Osoianu astăzi, în fața scoarței din casa mare' }],
     text: [
       'Cu entuziasmul de altădată s-au menținut până astăzi. Dacă ai responsabilitatea aceasta în sânge, nu te mai schimbă nimeni, spun surorile Osoianu. În anul 1984 a fost pus începutul unei mișcări folclorice pentru reevaluarea tradițiilor și a obiceiurilor strămoșești. Studioul folcloric „Iedera” a promovat și continuă să promoveze valoarea și autenticitatea folclorului românesc atât în Republica Moldova, cât și peste hotarele ei.',
       'Surorile Osoianu, cele care și-au pus mari speranțe în crearea acestui studio, și-au dedicat anii copiilor, care învață poezia și cântecul popular cu multă inspirație. Rodul acestei munci neîntrerupte se oglindește în cunoașterea unui amplu repertoriu folcloric, care cuprinde cântece de jucat copilul, colinde, cântece păstorești, plugușoare, cântece pascale, doine și cântece de glumă. Spun că este bine pentru că au avut ocupație cu grupele de copii, dar vocile lor au avut de suferit, le-au exploatat la maxim.',
@@ -96,6 +102,7 @@ export const capitole: Capitol[] = [
     citat: {
       text: 'Mie îmi place forma folclorică mai arhaică, așa cum o interpretează Surorile Osoianu. Ele au o istorie importantă de fuziuni muzicale în spate și din acest motiv eu mi-am dorit cu ele nu doar o melodie, dar un album care să aibă un fir roșu, să ilustrăm prin muzică o viață de om. Cei din generația tânără care abia le descoperă sunt uimiți și în mod sigur acest nume va fi povestit încă mulți ani înainte.',
       autor: 'Alex Calancea',
+      foto: alexCalancea,
     },
   },
 ];

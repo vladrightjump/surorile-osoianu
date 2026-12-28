@@ -11,8 +11,11 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import capita from '../assets/foto/capita-de-fan.jpg';
 
-const titlu = 'Surorile Osoianu';
-const descriere = 'Surorile Osoianu din Horești: albume, video, galerie foto, apariții media, filme, cărți și contacte.';
+interface Props { titlu?: string; descriere?: string }
+const {
+  titlu = 'Surorile Osoianu',
+  descriere = 'Surorile Osoianu din Horești: albume, video, galerie foto, apariții media, filme, cărți și contacte.',
+} = Astro.props;
 const og = await getImage({ src: capita, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 ---
 <!doctype html>

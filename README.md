@@ -19,12 +19,13 @@ npm run preview   # serve dist/
 
 ```
 src/data/continut.ts     sisters, albums, videos, gallery, press, films, books, contacts
-src/data/poveste.ts      the full "Despre noi" story, in five chapters
+src/data/poveste.ts      the full "Despre noi" story, in five chapters, shown at /poveste
 src/components/          one file per section, with its markup, styles and script
 src/scripts/miscare.ts   scroll reveals and the embroidery that sews itself in
 src/scripts/alege.ts     choosing an item by click, keyboard or hover
 src/assets/              original photos, covers, embroidery
 src/pages/index.astro    the order of the sections
+src/pages/poveste.astro  the story page
 ```
 
 To change text, dates or links, edit the two files in `src/data`.

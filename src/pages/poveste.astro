@@ -1,0 +1,179 @@
+---
+import { Image } from 'astro:assets';
+import Pagina from '../layouts/Pagina.astro';
+import Antet from '../components/Antet.astro';
+import Subsol from '../components/Subsol.astro';
+import { capitole } from '../data/poveste';
+import muchia from '../assets/foto/muchia.jpg';
+import rau from '../assets/broderie/rau-teracota.png';
+import motiv from '../assets/broderie/motiv-teracota.png';
+---
+<Pagina titlu="Povestea Surorilor Osoianu" descriere="Povestea celor cinci surori din Horești: satul, familia, drumul spre scenă, „Tălăncuța” și folclorul de astăzi.">
+  <Antet />
+  <main id="sus">
+    <div class="w deschidere">
+      <h1>Povestea Surorilor Osoianu din Horești</h1>
+      <figure class="intreaga" data-vazut><Image src={muchia} alt="Surorile Osoianu pe deal, toamna" widths={[480, 800, 1200, 1500]} sizes="(max-width: 900px) 100vw, 780px" loading="eager" /></figure>
+    </div>
+
+    <div class="w corp" style={`--rau:url(${rau.src});--motiv:url(${motiv.src})`}>
+      <aside>
+        <div class="fir" aria-hidden="true"><i></i></div>
+        <nav aria-label="Capitole">
+          {capitole.map((c, i) => <a href={`#${c.id}`} style={`--loc:${i / capitole.length}`}><span>{c.nume}</span></a>)}
+        </nav>
+      </aside>
+
+      <div class="capitole">
+        {capitole.map((c) => (
+          <article id={c.id} class={c.asezare}>
+            <h2>{c.titlu}</h2>
+            <div class="poze">
+              {c.poze.map((p) => (
+                <div class="loc">
+                  <figure class="intreaga" data-vazut>
+                    <Image src={p.foto} alt={p.alt} widths={[400, 700, 1040]} sizes={c.asezare === 'lat' ? '(max-width: 1100px) 100vw, 1000px' : '(max-width: 1100px) 100vw, 400px'} />
+                    {p.explicatie && <figcaption>{p.explicatie}</figcaption>}
+                  </figure>
+                </div>
+              ))}
+            </div>
+            <div class="text">
+              {c.text.map((p) => <p>{p}</p>)}
+              {c.citat && (
+                <blockquote>
+                  <p>„{c.citat.text}”</p>
+                  <footer>
+                    {c.citat.foto && <Image src={c.citat.foto} alt="" width={266} />}
+                    <cite>{c.citat.autor}</cite>
+                  </footer>
+                </blockquote>
+              )}
+            </div>
+          </article>
+        ))}
+        <a class="btn plin" href="/#despre">Înapoi la pagina principală</a>
+      </div>
+    </div>
+  </main>
+  <Subsol />
+</Pagina>
+
+<style>
+  .deschidere { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; padding-block: clamp(24px, 4vw, 56px) clamp(64px, 8vw, 112px); }
+  h1 { font-weight: 800; font-size: clamp(44px, 5.6vw, 84px); line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
+
+  /* Fotografia se dezvelește de jos în sus, întreagă, fără tăieturi. */
+  .intreaga :global(img) { height: auto; border-radius: 16px; }
+  figcaption { margin-top: 10px; font-size: 17px; line-height: 1.35; color: var(--soft); }
+  :global(.js) .intreaga :global(img) { transition: clip-path 1000ms var(--ease-in-out), scale 1500ms var(--ease-out); }
+  :global(.js) .intreaga:not(.vazut) :global(img) { clip-path: inset(100% 0 0 0 round 16px); scale: 1.05; }
+  :global(.js) .intreaga.vazut :global(img) { clip-path: inset(0 round 16px); }
+
+  .corp { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 72px; padding-bottom: clamp(64px, 8vw, 112px); }
+
+  /* Broderia se coase pe măsură ce citești, iar numele capitolelor se umplu odată cu ea. */
+  aside { position: sticky; top: 108px; align-self: start; height: calc(100svh - 140px); min-height: 380px; display: grid; grid-template-columns: 64px 1fr; gap: 20px; }
+  .fir { position: relative; background: var(--cald); }
+  .fir::before, .fir i { content: ''; position: absolute; inset: 0; background: var(--rau) top / 44px auto repeat-y; }
+  .fir::before { opacity: 0.16; }
+  :global(.js) .fir i { mask-image: linear-gradient(180deg, #000 calc(var(--citit, 0) * 106% - 6%), transparent calc(var(--citit, 0) * 106%)); }
+  aside nav { position: relative; }
+  aside a { position: absolute; top: calc(var(--loc) * 100%); left: 0; padding: 4px 0; font-size: 24px; font-weight: 800; line-height: 1.2; text-decoration: none; transition: transform 200ms var(--ease-out); }
+  aside a span { color: transparent; background: linear-gradient(90deg, var(--teracota) calc(var(--c, 0) * 100%), #857060 0); background-clip: text; -webkit-background-clip: text; }
+  @media (hover: hover) and (pointer: fine) { aside a:hover { transform: translateX(6px); } }
+
+  article { scroll-margin-top: 24px; }
+  article + article { margin-top: clamp(80px, 9vw, 128px); }
+  article h2 { margin-bottom: 36px; }
+  .text p { font-size: 21px; line-height: 1.6; max-width: 35em; }
+  .text > p + p { margin-top: 22px; }
+  .lateral { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 400px); column-gap: 64px; }
+  .lateral h2 { grid-column: 1 / -1; }
+  .lateral .text { grid-area: 2 / 1; }
+  .lateral .poze { grid-area: 2 / 2; display: grid; grid-auto-rows: 1fr; gap: 48px; }
+  .lateral figure { position: sticky; top: 116px; }
+  .lat .poze { margin-bottom: 44px; }
+
+  blockquote { margin-top: 44px; max-width: 735px; background: var(--cald); border-radius: 20px; padding: 32px 36px; }
+  .text blockquote p { font-size: 26px; font-weight: 500; line-height: 1.42; }
+  blockquote footer { display: flex; align-items: center; gap: 16px; margin-top: 22px; }
+  blockquote footer :global(img) { width: 133px; height: auto; border-radius: 10px; }
+  cite { font-style: normal; font-weight: 800; color: var(--teracota); }
+  .btn { margin-top: 64px; }
+
+  @media (max-width: 1100px) {
+    .corp { display: block; }
+    /* Pe ecrane mici capitolele stau sus, iar broderia se coase de la stânga la dreapta. */
+    aside { top: 84px; z-index: 10; height: auto; min-height: 0; display: block; background: #fff; margin: 0 calc(var(--margine) * -1) 48px; }
+    aside nav { display: flex; gap: 26px; overflow-x: auto; scrollbar-width: none; padding: 4px var(--margine); }
+    aside a { position: static; font-size: 20px; padding: 10px 0; white-space: nowrap; }
+    .fir { height: 30px; }
+    .fir::before, .fir i { background: var(--motiv) left center / auto 22px repeat-x; }
+    :global(.js) .fir i { mask-image: linear-gradient(90deg, #000 calc(var(--citit, 0) * 106% - 6%), transparent calc(var(--citit, 0) * 106%)); }
+    article { scroll-margin-top: 104px; }
+  }
+  @media (max-width: 900px) {
+    .deschidere { grid-template-columns: 1fr; gap: 32px; }
+    .lateral { display: block; }
+    .lateral .poze { margin-bottom: 32px; gap: 20px; grid-auto-flow: column; grid-auto-columns: 1fr; grid-auto-rows: auto; align-items: start; }
+    .lateral figure { position: static; }
+    .lateral .loc:only-child { max-width: 440px; }
+  }
+  @media (max-width: 700px) {
+    aside { top: 72px; }
+    article h2 { margin-bottom: 24px; }
+    .text p { font-size: 20px; }
+    .text blockquote p { font-size: 22px; }
+    blockquote { padding: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .intreaga :global(img), :global(.js) .intreaga:not(.vazut) :global(img) { clip-path: none; scale: 1; transition: none; }
+    aside a { transition: none; }
+  }
+</style>
+
+<script>
+  import { putinaMiscare } from '../scripts/miscare';
+
+  const zona = document.querySelector<HTMLElement>('.capitole')!;
+  const aside = document.querySelector<HTMLElement>('aside')!;
+  const meniu = aside.querySelector<HTMLElement>('nav')!;
+  const nume = [...meniu.querySelectorAll('a')];
+  const articole = [...zona.querySelectorAll('article')];
+  let acum = -1, cadru = 0, activ = -1;
+
+  const intre = (x: number) => Math.min(1, Math.max(0, x));
+  // Locul din text, de la 0 la 1, aflat în dreptul liniei de citire.
+  const tinta = () => { const r = zona.getBoundingClientRect(); return intre((innerHeight * 0.6 - r.top) / r.height); };
+  let inceputuri: number[] = [];
+
+  function aseaza() {
+    const r = zona.getBoundingClientRect();
+    inceputuri = articole.map((a) => (a.getBoundingClientRect().top - r.top) / r.height);
+    nume.forEach((n, i) => n.style.setProperty('--loc', String(inceputuri[i])));
+    urmeaza();
+  }
+  function arata() {
+    aside.style.setProperty('--citit', acum.toFixed(4));
+    nume.forEach((n, i) => n.style.setProperty('--c', intre((acum - inceputuri[i]) / ((inceputuri[i + 1] ?? 1) - inceputuri[i])).toFixed(3)));
+    const i = Math.max(0, inceputuri.findLastIndex((x) => x <= acum));
+    if (i === activ) return;
+    activ = i;
+    nume.forEach((n, j) => (j === i ? n.setAttribute('aria-current', 'true') : n.removeAttribute('aria-current')));
+    meniu.scrollTo({ left: nume[i].offsetLeft - meniu.offsetLeft - 24, behavior: putinaMiscare.matches ? 'auto' : 'smooth' });
+  }
+  function pas() {
+    const t = tinta();
+    acum += (t - acum) * 0.12;
+    if (Math.abs(t - acum) < 0.0004) { acum = t; cadru = 0; } else cadru = requestAnimationFrame(pas);
+    arata();
+  }
+  function urmeaza() {
+    if (acum < 0 || putinaMiscare.matches) { acum = tinta(); return arata(); }
+    cadru ||= requestAnimationFrame(pas);
+  }
+  addEventListener('scroll', urmeaza, { passive: true });
+  // Fotografiile și fonturile pot schimba înălțimea textului după încărcare.
+  new ResizeObserver(aseaza).observe(zona);
+</script>

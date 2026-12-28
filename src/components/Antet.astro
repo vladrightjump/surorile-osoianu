@@ -4,6 +4,8 @@ import emblema from '../assets/broderie/emblema-maro.png';
 import Icon from './Icon.astro';
 import Retele from './Retele.astro';
 
+// Pe celelalte pagini legăturile duc înapoi la secțiunile de pe prima pagină.
+const baza = Astro.url.pathname === '/' ? '' : '/';
 const legaturi = [
   ['despre', 'Despre'], ['albume', 'Albume'], ['video', 'Video'],
   ['galerie', 'Galerie foto'], ['presa', 'Apariții media'], ['contacte', 'Contacte'],
@@ -11,9 +13,9 @@ const legaturi = [
 ---
 <header>
   <div class="w">
-    <a href="#sus" class="emblema-mica" aria-label="Surorile Osoianu, început"><Image src={emblema} alt="" width={116} /></a>
+    <a href={baza || '#sus'} class="emblema-mica" aria-label="Surorile Osoianu, început"><Image src={emblema} alt="" width={116} /></a>
     <nav id="nav" aria-label="Meniu principal">
-      {legaturi.map(([id, nume]) => <a href={`#${id}`}>{nume}</a>)}
+      {legaturi.map(([id, nume]) => <a href={`${baza}#${id}`}>{nume}</a>)}
     </nav>
     <div class="retele-antet"><Retele /></div>
     <button class="meniu" aria-expanded="false" aria-controls="nav"><span>Meniu</span><Icon nume="list" /></button>
