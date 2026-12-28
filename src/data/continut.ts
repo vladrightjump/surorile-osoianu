@@ -1,5 +1,8 @@
 // Tot conținutul paginii stă aici: schimbi un text sau un link într-un singur loc.
-import type { Cusatura } from './cusaturi';
+import filmFantana from '../assets/filme/cantece-fantana.jpg';
+import filmPalarii from '../assets/filme/talancute-codru.jpg';
+import filmSurori from '../assets/filme/cantece-surori.jpg';
+import filmPodet from '../assets/filme/cantece-podet.jpg';
 import type { ImageMetadata } from 'astro';
 import ileana from '../assets/surori/ileana.jpg';
 import iulia from '../assets/surori/iulia.jpg';
@@ -72,11 +75,14 @@ export const aparitii: { sursa: string; titlu: string; fel: FelAparitie; link: s
   { sursa: 'VIP Magazin', titlu: '„Mama cocea pe vatră colăcei și Crăciunei”. Generații în povești de Crăciun', fel: 'articol', link: 'https://vipmagazin.md/surorile-osoianumama-cocea-pe-vatra-colacei-si-craciunei-generatii-in-povesti-de-craciun/', foto: presaVipMagazin },
 ];
 
-export const filme: { an: string; titlu: string; semn: Cusatura; detaliu: string }[] = [
-  { an: '1984', titlu: 'Tălăncuța', semn: 'talanca', detaliu: 'regia Constantin Croitoru' },
-  { an: '1986', titlu: 'Tălăncuțe', semn: 'talancute', detaliu: 'film muzical, regia Anatol Codru' },
-  { an: '1986', titlu: 'Salbe, salbe', semn: 'salba', detaliu: 'film muzical, regia Vladimir Plămădeală' },
-  { an: '1990', titlu: 'Lerui ler, pânzele dalbe', semn: 'steaua', detaliu: 'regia Tudor Tătar' },
+// „imagine” spune de unde vine cadrul. Doar pentru filmul lui Anatol Codru s-au găsit imagini chiar din film
+// (Agenția Națională a Arhivelor); celelalte sunt din „Cântece folclorice”, Telefilm-Chișinău, 1983.
+const din1983 = 'Imagine: „Cântece folclorice”, 1983';
+export const filme: { an: string; titlu: string; detaliu: string; foto: ImageMetadata; alt: string; imagine: string }[] = [
+  { an: '1984', titlu: 'Tălăncuța', detaliu: 'regia Constantin Croitoru', foto: filmFantana, alt: 'Cântărețe din „Tălăncuța” la fântână, în ii', imagine: din1983 },
+  { an: '1986', titlu: 'Tălăncuțe', detaliu: 'film muzical, regia Anatol Codru', foto: filmPalarii, alt: 'Două dintre surori cântând, cu pălării de paie', imagine: 'Imagine din film' },
+  { an: '1986', titlu: 'Salbe, salbe', detaliu: 'film muzical, regia Vladimir Plămădeală', foto: filmSurori, alt: 'Cântărețe din „Tălăncuța” la un cântec de leagăn', imagine: din1983 },
+  { an: '1990', titlu: 'Lerui ler, pânzele dalbe', detaliu: 'regia Tudor Tătar', foto: filmPodet, alt: 'Cântărețe din „Tălăncuța” pe un podeț de lemn, lângă o mamă cu copilul în brațe', imagine: din1983 },
 ];
 
 export const carti = [
