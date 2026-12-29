@@ -2,6 +2,8 @@
 import { carti } from '../data/continut';
 import motiv from '../assets/broderie/motiv-teracota.png';
 import Icon from './Icon.astro';
+import { limbaDin } from '../limba';
+const limba = limbaDin(Astro.url);
 const cotoare = [
   ['#b8431a', '#fff', '#fff', 94], ['#f1e1c8', '#2a1c14', '#b8431a', 84], ['#f2a93b', '#2a1c14', '#fff', 90],
   ['#2a1c14', '#fff', '#f2a93b', 80], ['#e3c79c', '#2a1c14', '#96330f', 92], ['#96330f', '#fff', '#fff', 86],
@@ -10,13 +12,13 @@ const cotoare = [
 <section class="sectiune" id="carti" style={`--motiv:url(${motiv.src})`}>
   <div class="w carti">
     <div>
-      <h2>Cărți</h2>
+      <h2>{{ ro: 'Cărți', en: 'Books' }[limba]}</h2>
       <div class="raft" data-vazut>
         {carti.map((c, i) => {
           const [fond, text, fir, h] = cotoare[i % cotoare.length];
           return (
-            <button class="carte" aria-pressed={i === 0 ? 'true' : 'false'} data-detaliu={c.detaliu} style={`--fond:${fond};--text:${text};--fir:${fir};--h:${h}%;--i:${i}`}>
-              <span class="cotor"><i></i><b>{c.titlu.replace(' – ', '–')}</b></span>
+            <button class="carte" aria-pressed={i === 0 ? 'true' : 'false'} data-detaliu={c.detaliu[limba]} style={`--fond:${fond};--text:${text};--fir:${fir};--h:${h}%;--i:${i}`}>
+              <span class="cotor"><i></i><b lang="ro">{c.titlu.replace(' – ', '–')}</b></span>
             </button>
           );
         })}
@@ -24,7 +26,7 @@ const cotoare = [
     </div>
     <div class="despre-carte" aria-live="polite">
       <Icon nume="book" marime={40} />
-      <b>{carti[0].titlu}</b><span>{carti[0].detaliu}</span>
+      <b lang="ro">{carti[0].titlu}</b><span>{carti[0].detaliu[limba]}</span>
     </div>
   </div>
 </section>

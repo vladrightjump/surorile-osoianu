@@ -10,27 +10,58 @@ import '@fontsource/alegreya-sans/latin-ext-800.css';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import capita from '../assets/foto/capita-de-fan.jpg';
+import { cale, limbaDin, paginaDin } from '../limba';
 
 interface Props { titlu?: string; descriere?: string }
+const limba = limbaDin(Astro.url);
+const adresa = (l: 'ro' | 'en') => new URL(cale(l, paginaDin(Astro.url)), Astro.site);
 const {
   titlu = 'Surorile Osoianu',
-  descriere = 'Surorile Osoianu din Horești: albume, video, galerie foto, apariții media, filme, cărți și contacte.',
+  descriere = {
+    ro: 'Surorile Osoianu din Horești: albume, video, galerie foto, apariții media, filme, cărți și contacte.',
+    en: 'Surorile Osoianu, the Osoianu Sisters from Horești: albums, videos, photo gallery, media appearances, films, books and contact details.',
+  }[limba],
 } = Astro.props;
+const cealalta = cale(limba === 'ro' ? 'en' : 'ro', paginaDin(Astro.url)).replace(/\/$/, '');
 const og = await getImage({ src: capita, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 ---
 <!doctype html>
-<html lang="ro">
+<html lang={limba}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titlu}</title>
     <meta name="description" content={descriere} />
+    <link rel="alternate" hreflang="ro" href={adresa('ro')} />
+    <link rel="alternate" hreflang="en" href={adresa('en')} />
+    <link rel="alternate" hreflang="x-default" href={adresa('ro')} />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta property="og:title" content={titlu} />
     <meta property="og:description" content={descriere} />
     <meta property="og:image" content={new URL(og.src, Astro.site)} />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    {/* Trecerea lină de la o pagină la alta. Stă aici, nu în global.css, fiindcă browserul o caută înainte să sosească fișierul de stil. */}
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <script is:inline define:vars={{ cealalta }}>
+      document.documentElement.classList.add('js');
+      // Venit din cealaltă limbă: animațiile de deschidere nu se mai joacă o dată și pagina se deschide direct
+      // la locul unde citeai, așa că se schimbă doar textul.
+      if (document.referrer.replace(/\/$/, '') === location.origin + cealalta) {
+        document.documentElement.classList.add('tradus');
+        document.documentElement.style.scrollBehavior = 'auto';
+        // Pagina se arată abia când e citită până la capăt; altfel s-ar vedea o clipă începutul ei.
+        document.head.append(Object.assign(document.createElement('link'), { rel: 'expect', href: '#gata', blocking: 'render' }));
+        addEventListener('load', () => setTimeout(() => (document.documentElement.style.scrollBehavior = '')));
+      }
+    </script>
   </head>
-  <body><slot /></body>
+  <body>
+    <slot />
+    <script is:inline id="gata">
+      if (document.documentElement.classList.contains('tradus')) {
+        document.querySelectorAll('[data-apare], [data-vazut]').forEach((e) => e.classList.add('vazut'));
+        document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      }
+    </script>
+  </body>
 </html>

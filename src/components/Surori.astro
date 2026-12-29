@@ -2,12 +2,18 @@
 import { Image } from 'astro:assets';
 import { surori } from '../data/continut';
 import Icon from './Icon.astro';
+import { limbaDin } from '../limba';
+const limba = limbaDin(Astro.url);
+const t = {
+  ro: { titlu: 'Surorile Osoianu din\u00a0Horești', text: 'Au dus faima satului Horești, raionul Fălești, în toată țara și în toată lumea, dar le place mereu să revină la acea muchie de unde au pornit în viață.' },
+  en: { titlu: 'The Osoianu Sisters from\u00a0Horești', text: 'They have carried the name of Horești, a village in the Fălești district, all over the country and all over the world, but they always love to return to the ridge where they set out in life.' },
+}[limba];
 ---
 <section class="sectiune cald" id="surori">
   <div class="w">
     <div class="cap">
-      <h2>Surorile Osoianu din&nbsp;Horești</h2>
-      <p>Au dus faima satului Horești, raionul Fălești, în toată țara și în toată lumea, dar le place mereu să revină la acea muchie de unde au pornit în viață.</p>
+      <h2>{t.titlu}</h2>
+      <p>{t.text}</p>
     </div>
     <div class="surori" data-apare>
       {surori.map((s, i) => (
@@ -16,8 +22,8 @@ import Icon from './Icon.astro';
           <span class="nume">{s.nume}</span>
           <span class="fisa">
             <b>{s.nume}</b>
-            <span class="date"><span><Icon nume="note" />{s.instrument}</span><span><Icon nume="cake" />{s.zi}</span></span>
-            <span class="citat">{s.citat}</span>
+            <span class="date"><span><Icon nume="note" />{s.instrument[limba]}</span><span><Icon nume="cake" />{s.zi[limba]}</span></span>
+            <span class="citat">{s.citat[limba]}</span>
           </span>
         </button>
       ))}

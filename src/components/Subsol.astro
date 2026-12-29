@@ -5,25 +5,31 @@ import { contact } from '../data/continut';
 import Emblema from './Emblema.astro';
 import Icon from './Icon.astro';
 import Retele from './Retele.astro';
+import { limbaDin } from '../limba';
+const limba = limbaDin(Astro.url);
+const t = {
+  ro: { titlu: 'Contacte', copiazaAdresa: 'Copiază adresa de email', copiaza: 'Copiază', copiat: 'Copiat', esec: 'Nu s-a copiat', anima: 'Animează emblema' },
+  en: { titlu: 'Contact', copiazaAdresa: 'Copy the email address', copiaza: 'Copy', copiat: 'Copied', esec: 'Not copied', anima: 'Animate the emblem' },
+}[limba];
 ---
 <footer id="contacte" class="cald">
   <div class="w contact">
     <div>
-      <h2>Contacte</h2>
+      <h2>{t.titlu}</h2>
       <div class="linii">
         <div class="linie">
           <span class="semn"><Icon nume="mail" /></span>
           <a href={`mailto:${contact.email}`}><small>Email</small>{contact.email}</a>
-          <button id="copiaza" data-email={contact.email} aria-label="Copiază adresa de email">
-            <span class="stare"><Icon nume="copy" /></span><span class="stare gata"><Icon nume="check" /></span><span class="cuvant" aria-live="polite">Copiază</span>
+          <button id="copiaza" data-email={contact.email} data-copiaza={t.copiaza} data-copiat={t.copiat} data-esec={t.esec} aria-label={t.copiazaAdresa}>
+            <span class="stare"><Icon nume="copy" /></span><span class="stare gata"><Icon nume="check" /></span><span class="cuvant" aria-live="polite">{t.copiaza}</span>
           </button>
         </div>
-        {contact.telefoane.map((t) => (
-          <a class="linie" href={`tel:${t.tel}`}><span class="semn"><Icon nume="phone" /></span><span><small>{t.tara}</small>{t.numar}</span></a>
+        {contact.telefoane.map((f) => (
+          <a class="linie" href={`tel:${f.tel}`}><span class="semn"><Icon nume="phone" /></span><span><small>{f.tara[limba]}</small>{f.numar}</span></a>
         ))}
       </div>
     </div>
-    <button class="sigla" data-vazut aria-label="Animează emblema"><Emblema /></button>
+    <button class="sigla" data-vazut aria-label={t.anima}><Emblema /></button>
   </div>
   <div class="final"><div class="w">
     <Retele />
@@ -102,11 +108,11 @@ import Retele from './Retele.astro';
     try {
       await navigator.clipboard.writeText(buton.dataset.email!);
       buton.classList.add('gata');
-      cuvant.textContent = 'Copiat';
+      cuvant.textContent = buton.dataset.copiat!;
     } catch {
-      cuvant.textContent = 'Nu s-a copiat';
+      cuvant.textContent = buton.dataset.esec!;
     }
     clearTimeout(ceas);
-    ceas = window.setTimeout(() => { buton.classList.remove('gata'); cuvant.textContent = 'Copiază'; }, 1800);
+    ceas = window.setTimeout(() => { buton.classList.remove('gata'); cuvant.textContent = buton.dataset.copiaza!; }, 1800);
   });
 </script>

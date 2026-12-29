@@ -1,0 +1,28 @@
+---
+import { cale, limbaDin, limbi, paginaDin, type Limba } from '../limba';
+const limba = limbaDin(Astro.url);
+const pagina = paginaDin(Astro.url);
+---
+<div class="limba" role="group" aria-label={{ ro: 'Limba', en: 'Language' }[limba]}>
+  {(Object.keys(limbi) as Limba[]).map((l) => (
+    <a href={cale(l, pagina)} lang={l} hreflang={l} aria-current={l === limba ? 'true' : undefined}>{l.toUpperCase()}<span class="sr">, {limbi[l]}</span></a>
+  ))}
+</div>
+
+<style>
+  .limba { display: flex; gap: 2px; padding: 4px; border-radius: 12px; background: var(--cald); }
+  a { position: relative; min-width: 42px; height: 36px; border-radius: 9px; display: grid; place-items: center; font-size: 18px; font-weight: 700; line-height: 1; text-decoration: none; color: var(--soft); transition: color 160ms ease; }
+  /* Zona de atingere are 44px, chiar dacă pastila este mai mică. */
+  a::after { content: ''; position: absolute; inset: -4px 0; }
+  /* Pastila alunecă de la o limbă la alta când se schimbă pagina. */
+  a[aria-current] { background: var(--teracota); color: #fff; view-transition-name: limba; }
+  @media (hover: hover) and (pointer: fine) { a:not([aria-current]):hover { color: var(--teracota); } }
+</style>
+
+<script>
+  // Cealaltă limbă se deschide în același loc: la paragraful sau la secțiunea pe care o citești.
+  const repere = [...document.querySelectorAll('section[id], article[id], article p[id], footer[id]')];
+  document.querySelectorAll<HTMLAnchorElement>('.limba a').forEach((a) => a.addEventListener('click', () => {
+    a.hash = repere.findLast((r) => r.getBoundingClientRect().top < innerHeight * 0.4)?.id ?? '';
+  }));
+</script>

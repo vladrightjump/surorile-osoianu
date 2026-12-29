@@ -2,11 +2,16 @@
 import { Image } from 'astro:assets';
 import { albume } from '../data/continut';
 import Icon from './Icon.astro';
+import { limbaDin } from '../limba';
+const t = {
+  ro: { titlu: 'Albume', coperta: 'Coperta albumului' },
+  en: { titlu: 'Albums', coperta: 'Cover of the album' },
+}[limbaDin(Astro.url)];
 const ales = 3;
 ---
 <section class="sectiune" id="albume">
   <div class="w">
-    <h2>Albume</h2>
+    <h2>{t.titlu}</h2>
     <div class="albume">
       <div class="scena" data-vazut>
         <div class="disc" aria-hidden="true">
@@ -15,14 +20,14 @@ const ales = 3;
           </div>
         </div>
         <div class="coperti">
-          {albume.map((a, i) => <div class:list={['coperta', { activ: i === ales }]}><Image src={a.coperta} alt={`Coperta albumului ${a.titlu}`} widths={[400, 800]} sizes="(max-width: 700px) 80vw, 520px" /></div>)}
+          {albume.map((a, i) => <div class:list={['coperta', { activ: i === ales }]}><Image src={a.coperta} alt={`${t.coperta} ${a.titlu}`} widths={[400, 800]} sizes="(max-width: 700px) 80vw, 520px" /></div>)}
         </div>
       </div>
       <div>
         <div class="lista">
           {albume.map((a, i) => (
             <button class="rand" aria-pressed={i === ales ? 'true' : 'false'} data-spotify={a.spotify} data-apple={a.apple}>
-              <Image src={a.coperta} alt="" width={144} height={144} /><b>{a.titlu}</b><Icon nume="check" marime={28} />
+              <Image src={a.coperta} alt="" width={144} height={144} /><b lang="ro">{a.titlu}</b><Icon nume="check" marime={28} />
             </button>
           ))}
         </div>

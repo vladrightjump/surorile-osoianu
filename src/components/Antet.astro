@@ -2,23 +2,30 @@
 import { Image } from 'astro:assets';
 import emblema from '../assets/broderie/emblema-maro.png';
 import Icon from './Icon.astro';
+import Limba from './Limba.astro';
 import Retele from './Retele.astro';
+import { cale, limbaDin, paginaDin } from '../limba';
 
 // Pe celelalte pagini legăturile duc înapoi la secțiunile de pe prima pagină.
-const baza = Astro.url.pathname === '/' ? '' : '/';
-const legaturi = [
-  ['despre', 'Despre'], ['albume', 'Albume'], ['video', 'Video'],
-  ['galerie', 'Galerie foto'], ['presa', 'Apariții media'], ['contacte', 'Contacte'],
-];
+const limba = limbaDin(Astro.url);
+const baza = paginaDin(Astro.url) === '/' ? '' : cale(limba, '/');
+const t = {
+  ro: { inceput: 'început', principal: 'Meniu principal', meniu: 'Meniu', inchide: 'Închide', despre: 'Despre', albume: 'Albume', video: 'Video', galerie: 'Galerie foto', presa: 'Apariții media', contacte: 'Contacte' },
+  en: { inceput: 'home', principal: 'Main menu', meniu: 'Menu', inchide: 'Close', despre: 'About', albume: 'Albums', video: 'Videos', galerie: 'Photos', presa: 'In the media', contacte: 'Contact' },
+}[limba];
+const legaturi = ['despre', 'albume', 'video', 'galerie', 'presa', 'contacte'] as const;
 ---
 <header>
   <div class="w">
-    <a href={baza || '#sus'} class="emblema-mica" aria-label="Surorile Osoianu, început"><Image src={emblema} alt="" width={116} /></a>
-    <nav id="nav" aria-label="Meniu principal">
-      {legaturi.map(([id, nume]) => <a href={`${baza}#${id}`}>{nume}</a>)}
+    <a href={baza || '#sus'} class="emblema-mica" aria-label={`Surorile Osoianu, ${t.inceput}`}><Image src={emblema} alt="" width={116} /></a>
+    <nav id="nav" aria-label={t.principal}>
+      {legaturi.map((id) => <a href={`${baza}#${id}`}>{t[id]}</a>)}
     </nav>
-    <div class="retele-antet"><Retele /></div>
-    <button class="meniu" aria-expanded="false" aria-controls="nav"><span>Meniu</span><Icon nume="list" /></button>
+    <div class="dreapta">
+      <div class="retele-antet"><Retele /></div>
+      <Limba />
+      <button class="meniu" aria-expanded="false" aria-controls="nav" data-meniu={t.meniu} data-inchide={t.inchide}><span>{t.meniu}</span><Icon nume="list" /></button>
+    </div>
   </div>
 </header>
 
@@ -34,23 +41,27 @@ const legaturi = [
     transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease-out);
   }
   nav a[aria-current]::after { transform: none; }
+  .dreapta { display: flex; align-items: center; gap: 16px; }
   .meniu { display: none; align-items: center; gap: 8px; font-weight: 700; min-height: 44px; }
   @media (hover: hover) and (pointer: fine) {
     nav a:hover::after { transform: none; }
     .emblema-mica:hover :global(img) { transform: rotate(90deg); }
   }
   @media (max-width: 1100px) { nav { gap: 22px; } .retele-antet { display: none; } }
-  @media (max-width: 700px) {
-    .w { height: 72px; }
-    .emblema-mica { width: 48px; height: 48px; }
+  @media (max-width: 860px) {
     .meniu { display: flex; }
     nav {
-      position: fixed; inset: 72px 0 0; background: #fff; flex-direction: column; gap: 0; padding: 12px 20px; font-size: 30px;
+      position: fixed; inset: 84px 0 0; background: #fff; flex-direction: column; gap: 0; padding: 12px var(--margine); font-size: 30px;
       visibility: hidden; opacity: 0; transition: opacity 200ms ease, visibility 200ms;
     }
     nav.deschis { visibility: visible; opacity: 1; }
     nav a { padding: 14px 0; }
     nav a::after { display: none; }
+  }
+  @media (max-width: 700px) {
+    .w { height: 72px; }
+    .emblema-mica { width: 48px; height: 48px; }
+    nav { inset: 72px 0 0; }
   }
   @media (prefers-reduced-motion: reduce) { .emblema-mica :global(img) { transition: none; } }
 </style>
@@ -61,7 +72,7 @@ const legaturi = [
   const pune = (deschis: boolean) => {
     nav.classList.toggle('deschis', deschis);
     buton.setAttribute('aria-expanded', String(deschis));
-    buton.firstElementChild!.textContent = deschis ? 'Închide' : 'Meniu';
+    buton.firstElementChild!.textContent = buton.dataset[deschis ? 'inchide' : 'meniu']!;
   };
   buton.onclick = () => pune(!nav.classList.contains('deschis'));
   nav.onclick = () => pune(false);

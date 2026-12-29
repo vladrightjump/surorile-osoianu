@@ -68,6 +68,8 @@ h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 60px); line-height: 1.04; l
     @keyframes adanc { from { translate: 0 -4.5%; } to { translate: 0 4.5%; } }
   }
 }
+/* Pastila de limbă alunecă odată cu trecerea lină dintre pagini, pornită din Pagina.astro. */
+::view-transition-group(limba) { animation-duration: 320ms; animation-timing-function: var(--ease-out); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js [data-apare] > *, .js [data-apare]:not(.vazut) > * { opacity: 1; transform: none; transition: none; }

@@ -1,19 +1,21 @@
 ---
 import { Image } from 'astro:assets';
 import { filme } from '../data/continut';
+import { limbaDin } from '../limba';
+const limba = limbaDin(Astro.url);
 ---
 <section class="filme" id="filme">
-  <div class="w"><h2>Filme</h2></div>
+  <div class="w"><h2>{{ ro: 'Filme', en: 'Films' }[limba]}</h2></div>
   <div class="pelicula">
     <ol class="derulare">
       <li class="capat" aria-hidden="true"></li>
       {filme.map((f, i) => (
         <li class="cadru" data-lumina={i === 0 ? 'true' : 'false'}>
           <span class="an">{f.an}</span>
-          <div class="fereastra"><Image src={f.foto} alt={f.alt} widths={[400, 760, 1060]} sizes="(max-width: 700px) 76vw, 380px" /></div>
-          <b>{f.titlu}</b>
-          <span class="regia">{f.detaliu}</span>
-          <small>{f.imagine}</small>
+          <div class="fereastra"><Image src={f.foto} alt={f.alt[limba]} widths={[400, 760, 1060]} sizes="(max-width: 700px) 76vw, 380px" /></div>
+          <b lang="ro">{f.titlu}</b>
+          <span class="regia">{f.detaliu[limba]}</span>
+          <small>{f.imagine[limba]}</small>
         </li>
       ))}
       <li class="capat" aria-hidden="true"></li>

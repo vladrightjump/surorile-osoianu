@@ -3,15 +3,34 @@ import rau from '../assets/broderie/rau-teracota.png';
 import motiv from '../assets/broderie/motiv-teracota.png';
 import AtunciAcum from './AtunciAcum.astro';
 import Icon from './Icon.astro';
+import { cale, limbaDin } from '../limba';
+const limba = limbaDin(Astro.url);
+const t = {
+  ro: {
+    titlu: 'Despre noi',
+    text: [
+      'Când spui surorile Osoianu, spui folclor, tradiții, o școală foarte bună, pe care au transmis-o atâtor generații de copii. Tatăl lor era foarte mândru că fetele lui nu s-au îndepărtat de arta populară, de tradiții și de obiceiuri.',
+      'Locul cel mai drag pentru joacă era un deal, căruia i se spunea „la muchie”, în fața casei părintești. De acolo se vedeau satele de peste Prut. Aceasta a fost prima lor scenă și rămâne până astăzi cea mai dragă.',
+    ],
+    poveste: 'Citește povestea întreagă',
+  },
+  en: {
+    titlu: 'About us',
+    text: [
+      'When you say “the Osoianu Sisters”, you say folklore, tradition and a very good school, one they have passed on to generations of children. Their father was very proud that his girls never strayed from folk art, traditions and customs.',
+      'Their favourite place to play was a hill in front of their parents’ house, known as “la muchie”, the ridge. From there you could see the villages across the river Prut. It was their first stage, and to this day it is the one they love most.',
+    ],
+    poveste: 'Read the whole story',
+  },
+}[limba];
 ---
 <section class="despre" id="despre" style={`--rau:url(${rau.src});--motiv:url(${motiv.src})`}>
   <div class="w">
     <div class="text">
-      <h2>Despre noi</h2>
+      <h2>{t.titlu}</h2>
       <div>
-        <p>Când spui surorile Osoianu, spui folclor, tradiții, o școală foarte bună, pe care au transmis-o atâtor generații de copii. Tatăl lor era foarte mândru că fetele lui nu s-au îndepărtat de arta populară, de tradiții și de obiceiuri.</p>
-        <p>Locul cel mai drag pentru joacă era un deal, căruia i se spunea „la muchie”, în fața casei părintești. De acolo se vedeau satele de peste Prut. Aceasta a fost prima lor scenă și rămâne până astăzi cea mai dragă.</p>
-        <a class="btn plin" href="/poveste"><Icon nume="book" />Citește povestea întreagă</a>
+        {t.text.map((p) => <p>{p}</p>)}
+        <a class="btn plin" href={cale(limba, '/poveste')}><Icon nume="book" />{t.poveste}</a>
       </div>
     </div>
     <AtunciAcum />

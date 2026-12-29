@@ -1,25 +1,52 @@
 ---
 import { Image } from 'astro:assets';
-import Pagina from '../layouts/Pagina.astro';
-import Antet from '../components/Antet.astro';
-import Subsol from '../components/Subsol.astro';
-import { capitole } from '../data/poveste';
-import muchia from '../assets/foto/muchia.jpg';
-import rau from '../assets/broderie/rau-teracota.png';
-import motiv from '../assets/broderie/motiv-teracota.png';
+import Pagina from '../../layouts/Pagina.astro';
+import Antet from '../../components/Antet.astro';
+import Subsol from '../../components/Subsol.astro';
+import { capitole as romana } from '../../data/poveste';
+import { capitole as engleza } from '../../data/poveste.en';
+import { cale, limbaDin } from '../../limba';
+import muchia from '../../assets/foto/muchia.jpg';
+import rau from '../../assets/broderie/rau-teracota.png';
+import motiv from '../../assets/broderie/motiv-teracota.png';
+
+export const getStaticPaths = () => [{ params: { limba: undefined } }, { params: { limba: 'en' } }];
+
+const limba = limbaDin(Astro.url);
+const capitole = { ro: romana, en: engleza }[limba];
+const t = {
+  ro: {
+    titlu: 'Povestea Surorilor Osoianu',
+    descriere: 'Povestea celor cinci surori din Horești: satul, familia, drumul spre scenă, „Tălăncuța” și folclorul de astăzi.',
+    deschidere: 'Povestea Surorilor Osoianu din Horești',
+    alt: 'Surorile Osoianu pe deal, toamna',
+    capitole: 'Capitole',
+    citat: ['„', '”'],
+    inapoi: 'Înapoi la pagina principală',
+  },
+  en: {
+    titlu: 'The story of the Osoianu Sisters',
+    descriere: 'The story of five sisters from Horești: the village, the family, the road to the stage, “Tălăncuța” and folklore today.',
+    deschidere: 'The story of the Osoianu Sisters from Horești',
+    alt: 'The Osoianu Sisters on the hill in autumn',
+    capitole: 'Chapters',
+    citat: ['“', '”'],
+    inapoi: 'Back to the main page',
+  },
+}[limba];
 ---
-<Pagina titlu="Povestea Surorilor Osoianu" descriere="Povestea celor cinci surori din Horești: satul, familia, drumul spre scenă, „Tălăncuța” și folclorul de astăzi.">
+<Pagina titlu={t.titlu} descriere={t.descriere}>
   <Antet />
   <main id="sus">
     <div class="w deschidere">
-      <h1>Povestea Surorilor Osoianu din Horești</h1>
-      <figure class="intreaga" data-vazut><Image src={muchia} alt="Surorile Osoianu pe deal, toamna" widths={[480, 800, 1200, 1500]} sizes="(max-width: 900px) 100vw, 780px" loading="eager" /></figure>
+      <h1>{t.deschidere}</h1>
+      <figure class="intreaga" data-vazut><Image src={muchia} alt={t.alt} widths={[480, 800, 1200, 1500]} sizes="(max-width: 900px) 100vw, 780px" loading="eager" /></figure>
     </div>
 
     <div class="w corp" style={`--rau:url(${rau.src});--motiv:url(${motiv.src})`}>
       <aside>
         <div class="fir" aria-hidden="true"><i></i></div>
-        <nav aria-label="Capitole">
+        <nav aria-label={t.capitole}>
           {capitole.map((c, i) => <a href={`#${c.id}`} style={`--loc:${i / capitole.length}`}><span>{c.nume}</span></a>)}
         </nav>
       </aside>
@@ -39,10 +66,10 @@ import motiv from '../assets/broderie/motiv-teracota.png';
               ))}
             </div>
             <div class="text">
-              {c.text.map((p) => <p>{p}</p>)}
+              {c.text.map((p, i) => <p id={`${c.id}-${i + 1}`}>{p}</p>)}
               {c.citat && (
                 <blockquote>
-                  <p>„{c.citat.text}”</p>
+                  <p>{t.citat[0]}{c.citat.text}{t.citat[1]}</p>
                   <footer>
                     {c.citat.foto && <Image src={c.citat.foto} alt="" width={266} />}
                     <cite>{c.citat.autor}</cite>
@@ -52,7 +79,7 @@ import motiv from '../assets/broderie/motiv-teracota.png';
             </div>
           </article>
         ))}
-        <a class="btn plin" href="/#despre">Înapoi la pagina principală</a>
+        <a class="btn plin" href={cale(limba, '/#despre')}>{t.inapoi}</a>
       </div>
     </div>
   </main>
@@ -134,7 +161,7 @@ import motiv from '../assets/broderie/motiv-teracota.png';
 </style>
 
 <script>
-  import { putinaMiscare } from '../scripts/miscare';
+  import { putinaMiscare } from '../../scripts/miscare';
 
   const zona = document.querySelector<HTMLElement>('.capitole')!;
   const aside = document.querySelector<HTMLElement>('aside')!;
