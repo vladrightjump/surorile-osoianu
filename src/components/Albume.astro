@@ -26,7 +26,7 @@ const ales = 3;
       <div>
         <div class="lista">
           {albume.map((a, i) => (
-            <button class="rand" aria-pressed={i === ales ? 'true' : 'false'} data-spotify={a.spotify} data-apple={a.apple}>
+            <button class="rand" data-apare style={`--i:${i}`} aria-pressed={i === ales ? 'true' : 'false'} data-spotify={a.spotify} data-apple={a.apple}>
               <Image src={a.coperta} alt="" width={144} height={144} /><b lang="ro">{a.titlu}</b><Icon nume="check" marime={28} />
             </button>
           ))}
@@ -41,50 +41,51 @@ const ales = 3;
 </section>
 
 <style>
-  .albume { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 72px; align-items: center; margin-top: 44px; }
+  .albume { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--spatiu-6); align-items: center; margin-top: var(--spatiu-5); }
   .scena { position: relative; padding-right: 26%; }
-  .coperti { position: relative; z-index: 1; aspect-ratio: 1; border-radius: 14px; box-shadow: 0 18px 40px rgb(42 28 20 / 0.22); transition: transform 420ms var(--ease-out); }
-  .coperta { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity 240ms ease, visibility 0s 240ms; }
-  .coperta.activ { opacity: 1; visibility: visible; transition: opacity 240ms ease; }
+  .coperti { position: relative; z-index: 1; aspect-ratio: 1; border-radius: var(--raza); box-shadow: var(--umbra); transition: transform var(--lent) var(--ease-out); }
+  .coperta { position: absolute; inset: 0; border-radius: var(--raza); overflow: hidden; opacity: 0; visibility: hidden; transition: opacity var(--mediu) ease, visibility 0s var(--mediu); }
+  .coperta.activ { opacity: 1; visibility: visible; transition: opacity var(--mediu) ease; }
 
   /* Discul iese din copertă, se învârte cât stai deasupra și intră la loc când schimbi albumul. */
-  .disc { position: absolute; z-index: 0; top: 4%; right: 0; width: 68%; aspect-ratio: 1; transition: transform 700ms var(--ease-out); }
+  .disc { position: absolute; z-index: 0; top: 4%; right: 0; width: 68%; aspect-ratio: 1; transition: transform var(--lent) var(--ease-out); }
   :global(.js) .scena:not(:global(.vazut)) .disc, .scena:global(.schimba) .disc { transform: translateX(-46%); }
-  .scena:global(.schimba) .disc { transition: transform 220ms var(--ease-in-out); }
+  .scena:global(.schimba) .disc { transition: transform var(--rapid) var(--ease-in-out); }
   .platan {
     position: relative; width: 100%; height: 100%; border-radius: 50%;
     background:
       conic-gradient(from 20deg, transparent 0 8%, rgb(255 255 255 / 0.13) 14%, transparent 21% 52%, rgb(255 255 255 / 0.1) 62%, transparent 71%),
-      repeating-radial-gradient(circle, #2a1c14 0 3px, #35251b 3px 4px);
+      repeating-radial-gradient(circle, var(--ink) 0 3px, var(--ink-2) 3px 4px);
     animation: invarte 3.2s linear infinite paused;
   }
-  .centru { position: absolute; inset: 32%; border-radius: 50%; overflow: hidden; opacity: 0; transition: opacity 200ms ease; }
+  .centru { position: absolute; inset: 32%; border-radius: 50%; overflow: hidden; opacity: 0; transition: opacity var(--rapid) ease; }
   .centru.activ { opacity: 1; }
-  .platan::after { content: ''; position: absolute; inset: 48.6%; border-radius: 50%; background: #fff; }
+  .platan::after { content: ''; position: absolute; inset: 48.6%; border-radius: 50%; background: var(--alb); }
   @keyframes invarte { to { transform: rotate(1turn); } }
 
-  .rand { display: grid; grid-template-columns: 72px 1fr 28px; gap: 18px; align-items: center; width: 100%; padding: 12px; border-radius: 14px; transition: background-color 160ms ease; }
-  .rand :global(img) { border-radius: 8px; aspect-ratio: 1; height: auto; }
-  .rand b { font-size: 23px; line-height: 1.15; font-weight: 700; }
-  .rand :global(.icon) { opacity: 0; color: var(--teracota); transform: scale(0.8); transition: opacity 160ms ease, transform 200ms var(--ease-out); }
+  .rand { display: grid; grid-template-columns: 72px 1fr 28px; gap: var(--spatiu-3); align-items: center; width: 100%; padding: var(--spatiu-2); border-radius: var(--raza-mare); transition: scale var(--rapid) var(--ease-out), background-color var(--rapid) ease; }
+  .rand :global(img) { border-radius: var(--raza-mica); aspect-ratio: 1; height: auto; }
+  .rand b { font-size: var(--text-3); line-height: var(--rand-2); font-weight: 700; }
+  .rand :global(.icon) { opacity: 0; color: var(--teracota); transform: scale(0.8); transition: opacity var(--rapid) ease, transform var(--rapid) var(--ease-out); }
   .rand[aria-pressed='true'] { background: var(--cald); }
   .rand[aria-pressed='true'] :global(.icon) { opacity: 1; transform: none; }
-  .asculta { display: flex; gap: 12px; margin-top: 22px; padding-left: 12px; flex-wrap: wrap; }
+  .asculta { display: flex; gap: var(--spatiu-2); margin-top: var(--spatiu-4); padding-left: 12px; flex-wrap: wrap; }
 
   @media (hover: hover) and (pointer: fine) {
+    .rand:hover { background: var(--cald); }
     .scena:hover .platan { animation-play-state: running; }
     .scena:global(.vazut):not(:global(.schimba)):hover .disc { transform: translateX(7%); }
     .scena:hover .coperti { transform: translateX(-2%) rotate(-1deg); }
   }
   .scena:global(.canta) .platan { animation-play-state: running; }
   @media (max-width: 1100px) {
-    .albume { gap: 32px; }
-    .rand { grid-template-columns: 60px 1fr 24px; gap: 14px; padding: 10px; }
-    .rand b { font-size: 20px; }
+    .albume { gap: var(--spatiu-4); }
+    .rand { grid-template-columns: 60px 1fr 24px; gap: var(--spatiu-3); }
+    .rand b { font-size: var(--text-2); }
     .asculta .btn { padding: 0 16px; }
   }
   @media (max-width: 700px) {
-    .albume { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
+    .albume { grid-template-columns: minmax(0, 1fr); margin-top: var(--spatiu-4); }
     .asculta { padding-left: 0; }
     .asculta .btn { flex: 1; }
   }
@@ -112,7 +113,7 @@ const ales = 3;
       scena.classList.remove('schimba');
       scena.classList.add('canta');
       oprire = window.setTimeout(() => scena.classList.remove('canta'), 4000);
-    }, 230);
+    }, 260);
   });
   // Pe telefon, o atingere pe copertă învârte discul.
   scena.addEventListener('click', () => !cuMouse.matches && scena.classList.toggle('canta'));

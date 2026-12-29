@@ -10,12 +10,12 @@ const pagina = paginaDin(Astro.url);
 </div>
 
 <style>
-  .limba { display: flex; gap: 2px; padding: 4px; border-radius: 12px; background: var(--cald); }
-  a { position: relative; min-width: 42px; height: 36px; border-radius: 9px; display: grid; place-items: center; font-size: 18px; font-weight: 700; line-height: 1; text-decoration: none; color: var(--soft); transition: color 160ms ease; }
+  .limba { display: flex; padding: 4px; border-radius: var(--raza); background: var(--cald); }
+  a { position: relative; min-width: 44px; height: 36px; border-radius: var(--raza-mica); display: grid; place-items: center; font-size: var(--text-1); font-weight: 700; line-height: 1; text-decoration: none; color: var(--soft); transition: scale var(--rapid) var(--ease-out), color var(--rapid) ease; }
   /* Zona de atingere are 44px, chiar dacă pastila este mai mică. */
   a::after { content: ''; position: absolute; inset: -4px 0; }
   /* Pastila alunecă de la o limbă la alta când se schimbă pagina. */
-  a[aria-current] { background: var(--teracota); color: #fff; view-transition-name: limba; }
+  a[aria-current] { background: var(--teracota); color: var(--alb); view-transition-name: limba; }
   @media (hover: hover) and (pointer: fine) { a:not([aria-current]):hover { color: var(--teracota); } }
 </style>
 

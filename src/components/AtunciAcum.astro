@@ -10,7 +10,7 @@ const t = {
 }[limbaDin(Astro.url)];
 const marimi = '(max-width: 700px) 100vw, 1150px';
 ---
-<div class="cmp" id="cmp">
+<div class="cmp" id="cmp" data-apare="dezveleste">
   <Image src={atunci} widths={[480, 700]} sizes={marimi} alt={t.altAtunci} draggable="false" />
   <div class="acum"><Image src={acum} widths={[480, 800, 1124]} sizes={marimi} alt={t.altAcum} draggable="false" /></div>
   <span class="eticheta a">{t.atunci}</span>
@@ -20,19 +20,19 @@ const marimi = '(max-width: 700px) 100vw, 1150px';
 </div>
 
 <style>
-  .cmp { --v: 50; position: relative; aspect-ratio: 16 / 9.6; border-radius: var(--raza); overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+  .cmp { --v: 50; position: relative; aspect-ratio: 16 / 9.6; border-radius: var(--raza-mare); overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
   .cmp:active { cursor: grabbing; }
   .cmp :global(img) { position: absolute; inset: 0; pointer-events: none; object-position: 50% 35%; }
   .acum { position: absolute; inset: 0; clip-path: inset(0 0 0 calc(var(--v) * 1%)); }
   .maner { position: absolute; inset: 0; transform: translateX(calc(var(--v) * 1%)); pointer-events: none; }
-  .maner::before { content: ''; position: absolute; inset: 0 auto 0 -2px; width: 4px; background: #fff; }
+  .maner::before { content: ''; position: absolute; inset: 0 auto 0 -2px; width: 4px; background: var(--alb); }
   .maner span {
     position: absolute; left: -36px; top: calc(50% - 36px); width: 72px; height: 72px; border-radius: 50%;
-    background: #fff; color: var(--teracota); display: grid; place-items: center; box-shadow: 0 8px 24px rgb(42 28 20 / 0.28);
-    transition: transform 200ms var(--ease-out);
+    background: var(--alb); color: var(--teracota); display: grid; place-items: center; box-shadow: var(--umbra);
+    transition: transform var(--rapid) var(--ease-out);
   }
   .cmp:active .maner span { transform: scale(0.9); }
-  .eticheta { position: absolute; bottom: 20px; background: #fff; border-radius: 10px; padding: 6px 16px; font-weight: 700; transition: opacity 200ms ease; }
+  .eticheta { position: absolute; bottom: 20px; background: var(--alb); border-radius: var(--raza-mica); padding: 6px 16px; font-weight: 700; transition: opacity var(--rapid) ease; }
   .a { left: 20px; }
   .b { right: 20px; }
   .cmp:global(.fara-atunci) .a, .cmp:global(.fara-acum) .b { opacity: 0; }

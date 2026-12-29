@@ -11,21 +11,23 @@ const t = {
   ro: { titlu: 'Contacte', copiazaAdresa: 'Copiază adresa de email', copiaza: 'Copiază', copiat: 'Copiat', esec: 'Nu s-a copiat', anima: 'Animează emblema' },
   en: { titlu: 'Contact', copiazaAdresa: 'Copy the email address', copiaza: 'Copy', copiat: 'Copied', esec: 'Not copied', anima: 'Animate the emblem' },
 }[limba];
+
+const [nume, domeniu] = contact.email.split('@');
 ---
 <footer id="contacte" class="cald">
   <div class="w contact">
     <div>
       <h2>{t.titlu}</h2>
       <div class="linii">
-        <div class="linie">
+        <div class="linie" data-apare>
           <span class="semn"><Icon nume="mail" /></span>
-          <a href={`mailto:${contact.email}`}><small>Email</small>{contact.email}</a>
+          <a href={`mailto:${contact.email}`}><small>Email</small><span class="cusut">{nume}<wbr />@{domeniu}</span></a>
           <button id="copiaza" data-email={contact.email} data-copiaza={t.copiaza} data-copiat={t.copiat} data-esec={t.esec} aria-label={t.copiazaAdresa}>
             <span class="stare"><Icon nume="copy" /></span><span class="stare gata"><Icon nume="check" /></span><span class="cuvant" aria-live="polite">{t.copiaza}</span>
           </button>
         </div>
-        {contact.telefoane.map((f) => (
-          <a class="linie" href={`tel:${f.tel}`}><span class="semn"><Icon nume="phone" /></span><span><small>{f.tara[limba]}</small>{f.numar}</span></a>
+        {contact.telefoane.map((f, i) => (
+          <a class="linie" data-apare style={`--i:${i + 1}`} href={`tel:${f.tel}`}><span class="semn"><Icon nume="phone" /></span><span><small>{f.tara[limba]}</small><span class="cusut">{f.numar}</span></span></a>
         ))}
       </div>
     </div>
@@ -39,19 +41,21 @@ const t = {
 
 <style>
   footer { overflow: clip; }
-  .contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; padding-block: clamp(64px, 8vw, 112px); }
-  .linii { display: grid; gap: 12px; margin-top: 36px; max-width: 620px; }
-  .linie { display: grid; grid-template-columns: 52px 1fr auto; gap: 18px; align-items: center; background: #fff; border-radius: 16px; padding: 14px 18px 14px 14px; font-weight: 700; font-size: 25px; line-height: 1.15; text-decoration: none; transition: transform 200ms var(--ease-out); }
-  .linie a { text-decoration: none; }
-  small { display: block; font-size: 17px; font-weight: 500; color: var(--soft); }
-  .semn { width: 52px; height: 52px; border-radius: 12px; background: var(--teracota); color: #fff; display: grid; place-items: center; }
-  .semn :global(.icon) { transition: transform 300ms var(--ease-out); }
-  #copiaza { display: grid; grid-template-columns: 24px auto; gap: 8px; align-items: center; font-size: 18px; color: var(--teracota); min-height: 44px; padding: 0 6px; }
-  .stare { grid-area: 1 / 1; transition: opacity 160ms ease, transform 200ms var(--ease-out); }
+  .contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--spatiu-5); align-items: center; padding-block: var(--sectiune); }
+  .linii { display: grid; gap: var(--spatiu-2); margin-top: var(--spatiu-5); max-width: 620px; }
+  .linie { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--spatiu-3); align-items: center; background: var(--alb); border-radius: var(--raza-mare); padding: 14px 18px 14px 14px; font-weight: 700; font-size: var(--text-3); line-height: var(--rand-2); text-decoration: none; }
+  .cusut { display: inline-block; }
+  .cusut::after { bottom: -5px; }
+  .linie a { text-decoration: none; padding-block: 4px; margin-block: -4px; }
+  small { display: block; font-size: var(--text-1); font-weight: 500; color: var(--soft); }
+  .semn { width: 52px; height: 52px; border-radius: var(--raza); background: var(--teracota); color: var(--alb); display: grid; place-items: center; transition: background-color var(--rapid) ease; }
+  .semn :global(.icon) { transition: transform var(--mediu) var(--ease-out); }
+  #copiaza { display: grid; grid-template-columns: 24px auto; gap: var(--spatiu-1); align-items: center; font-size: var(--text-1); color: var(--teracota); min-height: 44px; padding: 0 var(--spatiu-2); border-radius: var(--raza); transition: scale var(--rapid) var(--ease-out), background-color var(--rapid) ease; }
+  .stare { grid-area: 1 / 1; transition: opacity var(--rapid) ease, transform var(--rapid) var(--ease-out); }
   .stare.gata, #copiaza:global(.gata) .stare:not(.gata) { opacity: 0; transform: scale(0.8); }
   #copiaza:global(.gata) .stare.gata { opacity: 1; transform: none; }
   .cuvant { grid-column: 2; min-width: 4em; }
-  .final { background: var(--nisip); padding-block: 28px; --fond-retele: #fff; }
+  .final { background: var(--nisip); padding-block: 28px; --fond-retele: var(--alb); }
   .final .w { display: flex; justify-content: space-between; align-items: center; }
   .simplike { width: 66px; }
   .simplike :global(img) { height: auto; }
@@ -63,10 +67,11 @@ const t = {
   .sigla :global(.orange) { fill: var(--teracota); }
   .sigla :global(.peach) { fill: var(--sofran); }
   .sigla :global(.inel), .sigla :global(.motiv) { transform-origin: 375.4px 370.8px; }
+  .sigla :global(.motiv) { transition: rotate var(--aparitie) var(--ease-out); }
   .sigla :global(.litera), .sigla :global(.romb) { transform-box: fill-box; transform-origin: center; }
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .sigla :global(.inel), :global(.js) .sigla :global(.litera), :global(.js) .sigla :global(.romb) { opacity: 0; }
-    .sigla:global(.vazut) :global(.inel) { animation: coase 900ms var(--ease-out) both; }
+    .sigla:global(.vazut) :global(.inel) { animation: coase var(--aparitie) var(--ease-out) both; }
     .sigla:global(.vazut) :global(.inel-1) { animation-delay: 220ms; }
     .sigla:global(.vazut) :global(.inel-2) { animation-delay: 440ms; }
     .sigla:global(.vazut) :global(.romb) { animation: litera 600ms var(--ease-out) 700ms both; }
@@ -78,13 +83,18 @@ const t = {
     @keyframes sfert { 0%, 14% { transform: rotate(0); } 25%, 39% { transform: rotate(90deg); } 50%, 64% { transform: rotate(180deg); } 75%, 89% { transform: rotate(270deg); } 100% { transform: rotate(360deg); } }
   }
   @media (hover: hover) and (pointer: fine) {
-    a.linie:hover, .linie:has(a:hover) { transform: translateX(6px); }
-    a.linie:hover .semn :global(.icon) { transform: rotate(-14deg) scale(1.1); }
+    a.linie:hover .semn, .linie:has(a:hover) .semn { background: var(--teracota-inchis); }
+    a.linie:hover .semn :global(.icon), .linie:has(a:hover) .semn :global(.icon) { transform: rotate(-14deg) scale(1.12); }
+    #copiaza:hover { background: var(--cald); }
+    .sigla:hover :global(.motiv) { rotate: 90deg; }
   }
-  @media (max-width: 1100px) { .linie { font-size: 21px; gap: 14px; } .cuvant { display: none; } #copiaza { grid-template-columns: 24px; } }
+  @media (max-width: 1100px) { .linie { font-size: var(--text-2); gap: var(--spatiu-3); } .cuvant { display: none; } #copiaza { grid-template-columns: 24px; } }
+  @media (prefers-reduced-motion: reduce) { .semn :global(.icon), .sigla :global(.motiv) { transition: none; transform: none !important; rotate: none !important; } }
   @media (max-width: 700px) {
     .contact { grid-template-columns: minmax(0, 1fr); }
-    .linie { font-size: 19px; padding-right: 8px; }
+    .linie { gap: var(--spatiu-2); padding: var(--spatiu-2); font-size: var(--text-1); }
+    .semn { width: 44px; height: 44px; }
+    #copiaza { padding: 0 10px; margin-right: calc(-1 * var(--spatiu-1)); }
     .sigla { justify-self: center; width: min(320px, 84vw); }
   }
 </style>

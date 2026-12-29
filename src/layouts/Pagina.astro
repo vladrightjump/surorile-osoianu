@@ -40,28 +40,26 @@ const og = await getImage({ src: capita, width: 1200, height: 630, fit: 'cover',
     <meta property="og:title" content={titlu} />
     <meta property="og:description" content={descriere} />
     <meta property="og:image" content={new URL(og.src, Astro.site)} />
-    {/* Trecerea lină de la o pagină la alta. Stă aici, nu în global.css, fiindcă browserul o caută înainte să sosească fișierul de stil. */}
+    <!-- Regula stă aici, nu în global.css: trebuie citită înainte de prima afișare a paginii. -->
     <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <script is:inline define:vars={{ cealalta }}>
-      document.documentElement.classList.add('js');
-      // Venit din cealaltă limbă: animațiile de deschidere nu se mai joacă o dată și pagina se deschide direct
-      // la locul unde citeai, așa că se schimbă doar textul.
+      const html = document.documentElement;
+      html.classList.add('js');
+      addEventListener('pagereveal', (e) => e.viewTransition && html.classList.add('trecere'));
+      // Venit din cealaltă limbă: pagina se deschide direct la locul unde citeai, așa că se schimbă doar textul.
       if (document.referrer.replace(/\/$/, '') === location.origin + cealalta) {
-        document.documentElement.classList.add('tradus');
-        document.documentElement.style.scrollBehavior = 'auto';
+        html.classList.add('trecere', 'tradus');
+        html.style.scrollBehavior = 'auto';
+        addEventListener('load', () => setTimeout(() => (html.style.scrollBehavior = '')));
         // Pagina se arată abia când e citită până la capăt; altfel s-ar vedea o clipă începutul ei.
         document.head.append(Object.assign(document.createElement('link'), { rel: 'expect', href: '#gata', blocking: 'render' }));
-        addEventListener('load', () => setTimeout(() => (document.documentElement.style.scrollBehavior = '')));
       }
     </script>
   </head>
   <body>
     <slot />
     <script is:inline id="gata">
-      if (document.documentElement.classList.contains('tradus')) {
-        document.querySelectorAll('[data-apare], [data-vazut]').forEach((e) => e.classList.add('vazut'));
-        document.getElementById(location.hash.slice(1))?.scrollIntoView();
-      }
+      if (document.documentElement.classList.contains('tradus')) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     </script>
   </body>
 </html>

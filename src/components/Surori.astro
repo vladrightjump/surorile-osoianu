@@ -15,9 +15,9 @@ const t = {
       <h2>{t.titlu}</h2>
       <p>{t.text}</p>
     </div>
-    <div class="surori" data-apare>
+    <div class="surori">
       {surori.map((s, i) => (
-        <button class="sora" style={`--i:${i};--x:${s.x}%`} aria-expanded={i === 0 ? 'true' : 'false'}>
+        <button class="sora poza" data-apare style={`--i:${i};--x:${s.x}%`} aria-expanded={i === 0 ? 'true' : 'false'}>
           <Image src={s.foto} alt={s.nume} widths={[400, 800]} sizes="(max-width: 700px) 100vw, 640px" />
           <span class="nume">{s.nume}</span>
           <span class="fisa">
@@ -32,36 +32,35 @@ const t = {
 </section>
 
 <style>
-  .cap { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 72px; align-items: end; margin-bottom: 44px; }
-  .cap p { font-size: 22px; color: var(--soft); }
-  .surori { display: flex; gap: 12px; height: 600px; }
-  .sora { position: relative; flex: 1 1 0; min-width: 0; border-radius: var(--raza); overflow: hidden; }
-  .surori > .sora { transition: flex-grow 520ms var(--ease-in-out), opacity 500ms ease, transform 700ms var(--ease-out); transition-delay: 0s, calc(var(--i) * 70ms), calc(var(--i) * 70ms); }
+  .cap { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spatiu-4) var(--spatiu-6); align-items: end; margin-bottom: var(--spatiu-5); }
+  .cap p { font-size: var(--text-2); color: var(--soft); }
+  .surori { display: flex; gap: var(--spatiu-2); height: 600px; }
+  .sora { position: relative; flex: 1 1 0; min-width: 0; border-radius: var(--raza-mare); --apasat: 0.985; transition: flex-grow var(--lent) var(--ease-in-out), scale var(--rapid) var(--ease-out); }
   .sora[aria-expanded='true'] { flex-grow: 3.4; cursor: default; }
   .sora :global(img) { position: absolute; inset: 0; object-position: var(--x) 30%; }
-  .nume { position: absolute; left: 12px; bottom: 12px; background: #fff; border-radius: 10px; padding: 5px 14px; font-weight: 800; font-size: 21px; transition: opacity 160ms ease; }
+  .nume { position: absolute; left: 12px; bottom: 12px; background: var(--alb); border-radius: var(--raza-mica); padding: 5px 14px; font-weight: 800; font-size: var(--text-2); transition: opacity var(--rapid) ease, background-color var(--rapid) ease, color var(--rapid) ease; }
   .sora[aria-expanded='true'] .nume { opacity: 0; }
   .fisa {
-    position: absolute; left: 16px; bottom: 16px; width: min(440px, calc(100% - 32px)); background: #fff; border-radius: 14px; padding: 20px 22px;
+    position: absolute; left: 16px; bottom: 16px; width: min(440px, calc(100% - 32px)); background: var(--alb); border-radius: var(--raza); padding: 20px 22px;
     opacity: 0; visibility: hidden; transform: translateY(16px);
-    transition: opacity 120ms ease, transform 120ms ease, visibility 120ms;
+    transition: opacity var(--rapid) ease, transform var(--rapid) ease, visibility var(--rapid);
   }
-  .sora[aria-expanded='true'] .fisa { opacity: 1; visibility: visible; transform: none; transition: opacity 220ms ease 300ms, transform 320ms var(--ease-out) 300ms, visibility 0s 300ms; }
-  .fisa b { display: block; font-weight: 800; font-size: 34px; line-height: 1.05; }
-  .date { display: flex; gap: 20px; margin: 8px 0 10px; font-weight: 500; color: var(--teracota); }
-  .date span { display: flex; gap: 7px; align-items: center; }
-  .citat { display: block; font-size: 19px; line-height: 1.38; }
-  @media (max-width: 1100px) { .cap { gap: 20px 36px; } .surori { height: 500px; gap: 8px; } .nume { left: 8px; bottom: 8px; padding: 4px 9px; font-size: 18px; } }
+  .sora[aria-expanded='true'] .fisa { opacity: 1; visibility: visible; transform: none; transition: opacity var(--rapid) ease var(--mediu), transform var(--mediu) var(--ease-out) var(--mediu), visibility 0s var(--mediu); }
+  .fisa b { display: block; font-weight: 800; font-size: var(--text-5); line-height: var(--rand-1); }
+  .date { display: flex; flex-wrap: wrap; gap: 0 var(--spatiu-3); margin: 8px 0 10px; font-weight: 500; color: var(--teracota); }
+  .date span { display: flex; gap: var(--spatiu-1); align-items: center; }
+  .citat { display: block; font-size: var(--text-2); line-height: var(--rand-3); }
+  @media (hover: hover) and (pointer: fine) { .sora:hover .nume { background: var(--teracota); color: var(--alb); } }
+  @media (max-width: 1100px) { .cap { gap: var(--spatiu-3) var(--spatiu-5); } .surori { height: 500px; gap: var(--spatiu-1); } .nume { left: 8px; bottom: 8px; padding: 4px 9px; font-size: var(--text-1); } }
   @media (max-width: 700px) {
-    .cap { grid-template-columns: 1fr; margin-bottom: 28px; }
-    .surori { flex-direction: column; height: auto; gap: 10px; }
-    .sora { flex: none; width: 100%; height: 88px; }
-    .surori > .sora { transition-property: height, opacity, transform; }
+    .cap { grid-template-columns: 1fr; margin-bottom: var(--spatiu-4); }
+    .surori { flex-direction: column; height: auto; gap: var(--spatiu-2); }
+    .sora { flex: none; width: 100%; height: 88px; transition-property: height, scale; }
     .sora[aria-expanded='true'] { height: 528px; }
     .sora :global(img) { object-position: 50% 27%; }
-    .nume { left: 12px; bottom: 12px; padding: 5px 14px; font-size: 21px; }
+    .nume { left: 12px; bottom: 12px; padding: 5px 14px; font-size: var(--text-2); }
   }
-  @media (prefers-reduced-motion: reduce) { .surori > .sora, .fisa, .sora[aria-expanded='true'] .fisa { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .sora, .fisa, .sora[aria-expanded='true'] .fisa { transition: none; } }
 </style>
 
 <script>

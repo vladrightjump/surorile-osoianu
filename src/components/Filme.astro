@@ -24,23 +24,24 @@ const limba = limbaDin(Astro.url);
 </section>
 
 <style>
-  .filme { padding-top: clamp(64px, 8vw, 112px); }
+  .filme { padding-top: var(--sectiune); }
   /* O bandă de peliculă: anul e tipărit pe margine, iar cadrul de sub mouse este cel „proiectat”. */
   .pelicula {
     --gaura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18'%3E%3Crect x='10' width='16' height='18' rx='4' fill='%23fff'/%3E%3C/svg%3E");
     --cadru: clamp(290px, 23.4vw, 380px);
-    margin-top: 44px; background: var(--ink); overflow: hidden;
+    margin-top: var(--spatiu-5); background: var(--ink); overflow: hidden;
   }
-  .derulare { list-style: none; display: flex; justify-content: center; gap: 16px; padding: 50px 0 54px; position: relative; width: max-content; margin-left: 50%; translate: -50% 0; background: var(--gaura) 0 16px / 36px 18px repeat-x, var(--gaura) 0 calc(100% - 16px) / 36px 18px repeat-x; }
+  .derulare { list-style: none; display: flex; justify-content: center; gap: var(--spatiu-3); padding: 50px 0 54px; position: relative; width: max-content; margin-left: 50%; translate: -50% 0; background: var(--gaura) 0 16px / 36px 18px repeat-x, var(--gaura) 0 calc(100% - 16px) / 36px 18px repeat-x; }
   .cadru { width: var(--cadru); flex: none; color: var(--cald); display: flex; flex-direction: column; }
-  .an { font-weight: 800; font-size: 30px; line-height: 1; color: var(--sofran); padding: 0 4px 12px; }
-  .fereastra { aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: var(--ink-2); }
-  .fereastra :global(img) { width: 100%; height: 100%; object-fit: cover; opacity: 0.68; transition: opacity 420ms ease, transform 1600ms var(--ease-out); }
-  b { margin-top: 18px; padding-inline: 4px; font-size: 27px; font-weight: 800; line-height: 1.1; }
-  .regia { padding-inline: 4px; font-size: 19px; line-height: 1.3; margin-top: 6px; color: var(--nisip); }
-  small { padding-inline: 4px; font-size: 16px; line-height: 1.3; margin-top: 10px; color: var(--nisip); opacity: 0.72; }
+  .an { font-weight: 800; font-size: var(--text-4); line-height: var(--rand-1); color: var(--sofran); padding: 0 4px 12px; }
+  .fereastra { aspect-ratio: 4 / 3; border-radius: var(--raza-mica); overflow: hidden; background: var(--ink-2); }
+  .fereastra :global(img) { width: 100%; height: 100%; object-fit: cover; opacity: 0.68; transition: opacity var(--lent) ease, transform var(--aparitie) var(--ease-out); }
+  b { margin-top: var(--spatiu-3); padding-inline: 4px; font-size: var(--text-3); font-weight: 800; line-height: var(--rand-1); }
+  .regia { padding-inline: 4px; font-size: var(--text-2); line-height: var(--rand-2); margin-top: var(--spatiu-1); color: var(--nisip); }
+  small { padding-inline: 4px; font-size: var(--text-1); line-height: var(--rand-2); margin-top: var(--spatiu-2); color: var(--nisip); opacity: 0.72; }
   .cadru[data-lumina='true'] .fereastra :global(img) { opacity: 1; transform: scale(1.06); }
-  .capat { width: var(--cadru); flex: none; align-self: flex-start; aspect-ratio: 4 / 3; margin-top: 42px; border-radius: 10px; background: var(--ink-2); }
+  .capat { width: var(--cadru); flex: none; align-self: flex-start; aspect-ratio: 4 / 3; margin-top: calc(var(--text-4) * var(--rand-1) + var(--spatiu-2)); border-radius: var(--raza-mica); background: var(--ink-2); }
+  @media (hover: hover) and (pointer: fine) { .cadru:hover .fereastra :global(img) { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .cadru[data-lumina='true'] .fereastra :global(img) { transform: none; } }
 
   @media (min-width: 1101px) and (prefers-reduced-motion: no-preference) {
@@ -55,14 +56,14 @@ const limba = limbaDin(Astro.url);
     .cadru { scroll-snap-align: center; }
     .capat { display: none; }
   }
-  @media (max-width: 700px) { .pelicula { margin-top: 28px; } .pelicula { --cadru: 76vw; } }
+  @media (max-width: 700px) { .pelicula { margin-top: var(--spatiu-4); } .pelicula { --cadru: 76vw; } }
 </style>
 
 <script>
   import { alege } from '../scripts/alege';
   import { cuMouse } from '../scripts/miscare';
 
-  const cadre = [...document.querySelectorAll<HTMLElement>('.cadru')];
+  const cadre = [...document.querySelectorAll<HTMLElement>('.derulare .cadru')];
   const lumina = alege(cadre, 'data-lumina', undefined, 60);
   // Pe ecrane tactile se aprinde cadrul din mijloc.
   const banda = document.querySelector<HTMLElement>('.pelicula')!;
