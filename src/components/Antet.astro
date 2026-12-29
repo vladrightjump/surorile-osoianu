@@ -32,6 +32,8 @@ const legaturi = ['despre', 'albume', 'video', 'galerie', 'presa', 'contacte'] a
 
 <style>
   header { position: sticky; top: 0; z-index: 20; background: var(--alb); view-transition-name: antet; }
+  /* Safari pe iPhone coboară uneori antetul cu câțiva pixeli la derulare; fâșia albă acoperă golul de deasupra. */
+  header::before { content: ''; position: absolute; inset: auto 0 100%; height: 100px; background: inherit; }
   .w { display: flex; align-items: center; justify-content: space-between; height: 84px; }
   .emblema-mica { width: 58px; height: 58px; }
   .emblema-mica :global(img) { transition: transform var(--lent) var(--ease-out); }

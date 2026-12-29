@@ -49,7 +49,8 @@ const t = {
     .actiuni { flex-direction: column; }
   }
   @media (max-width: 700px) {
-    .intro { padding: 0 12px; }
+    /* Fotografia intră puțin mărită; fără clip ar lăți pagina, iar antetul n-ar mai ajunge până la margine. */
+    .intro { padding: 0 12px; overflow-x: clip; }
     .rama { height: auto; overflow: visible; border-radius: 0; }
     .nume { position: static; padding: 4px 8px 20px; }
     .foto { aspect-ratio: 366 / 300; border-radius: var(--raza-mare); overflow: hidden; }
