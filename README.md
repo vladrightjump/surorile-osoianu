@@ -51,12 +51,11 @@ npm run build
 git push -u origin my-feature
 ```
 
-1. Open a pull request into `main`. GitHub checks that the site builds.
-2. For Vlad's commits, Vercel also adds a preview link.
-3. When it is ready, Vlad presses **Merge pull request** (the "Create a merge commit" option).
-4. Vercel publishes `main` to https://surorile-osoianu.vercel.app within a few minutes.
+1. Open a pull request into `main`. GitHub checks that the site builds, and Vercel adds a preview link.
+2. When the preview looks right, press **Merge pull request**.
+3. Vercel publishes `main` to https://surorile-osoianu.vercel.app within a few minutes.
 
-Vlad has to be the one who merges. The Vercel account is on the free plan and the repository is private, so Vercel only builds commits written by the account owner. Do not use squash or rebase on someone else's pull request: the commit keeps their name and the site does not update.
+Keep this repository public. The Vercel account is on the free plan, which only builds the account owner's commits when a repository is private. Because anyone can read it, never commit passwords, keys or private details.
 
 Do not run `vercel deploy --prod` by hand: it can put code online that is not in `main`.
 
