@@ -52,8 +52,9 @@ git push -u origin my-feature
 ```
 
 1. Open a pull request into `main`. GitHub checks that the site builds, and Vercel adds a preview link.
-2. When the preview looks right, press **Merge pull request**.
-3. Vercel publishes `main` to https://surorile-osoianu.vercel.app within a few minutes.
+2. Someone else with write access approves it. You cannot approve your own pull request.
+3. When the preview looks right, press **Merge pull request**.
+4. Vercel publishes `main` to https://surorile-osoianu.vercel.app within a few minutes.
 
 Keep this repository public. The Vercel account is on the free plan, which only builds the account owner's commits when a repository is private. Because anyone can read it, never commit passwords, keys or private details.
 

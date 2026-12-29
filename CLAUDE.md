@@ -15,7 +15,7 @@ A small showcase site for a folk group: two static pages, each in Romanian (defa
 
 ## Ask first
 
-- merging into `main`. Vlad does it, with a merge commit. A squash or a rebase does not update the site
+- merging into `main`. GitHub requires one approval from someone other than the pull request's author
 - removing the `noindex` header in `vercel.json`. The site is a work in progress and stays hidden from search engines until launch
 - adding a dependency
 - deleting photos or content
