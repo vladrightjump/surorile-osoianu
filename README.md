@@ -26,6 +26,8 @@ src/scripts/alege.ts     choosing an item by click, keyboard or hover
 src/assets/              original photos, covers, embroidery
 src/pages/index.astro    the order of the sections
 src/pages/poveste.astro  the story page
+src/styles/global.css    colours, sizes, times and shared pieces
+DESIGN.md                how to use them, and the rules for hover and movement
 ```
 
 To change text, dates or links, edit the two files in `src/data`.

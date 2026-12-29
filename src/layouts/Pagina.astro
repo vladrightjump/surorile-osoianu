@@ -30,7 +30,12 @@ const og = await getImage({ src: capita, width: 1200, height: 630, fit: 'cover',
     <meta property="og:title" content={titlu} />
     <meta property="og:description" content={descriere} />
     <meta property="og:image" content={new URL(og.src, Astro.site)} />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <!-- Regula stă aici, nu în global.css: trebuie citită înainte de prima afișare a paginii. -->
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      addEventListener('pagereveal', (e) => e.viewTransition && document.documentElement.classList.add('trecere'));
+    </script>
   </head>
   <body><slot /></body>
 </html>

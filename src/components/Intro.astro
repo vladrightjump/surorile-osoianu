@@ -20,19 +20,19 @@ import Nume from './Nume.astro';
 
 <style>
   .intro { padding: 0 24px; }
-  .rama { position: relative; max-width: 1392px; margin: auto; height: min(820px, calc(100svh - 108px)); min-height: 600px; border-radius: var(--raza); overflow: hidden; }
+  .rama { position: relative; max-width: 1392px; margin: auto; height: min(820px, calc(100svh - 108px)); min-height: 600px; border-radius: var(--raza-mare); overflow: hidden; }
   .foto { height: 100%; }
   .foto :global(img) { object-position: 50% 40%; }
   .nume { position: absolute; z-index: 1; left: 4%; right: 4%; top: 44px; }
-  .jos { max-width: 1392px; margin: auto; padding: 32px clamp(8px, 2.8vw, 40px) 0; display: flex; justify-content: space-between; align-items: center; gap: 32px; }
-  .jos p { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.2; font-weight: 500; max-width: 19em; text-wrap: balance; }
-  .actiuni { display: flex; gap: 12px; flex: none; }
+  .jos { max-width: 1392px; margin: auto; padding: 32px clamp(8px, 2.8vw, 40px) 0; display: flex; justify-content: space-between; align-items: center; gap: var(--spatiu-4); }
+  .jos p { font-size: var(--text-4); line-height: var(--rand-2); font-weight: 500; max-width: 19em; text-wrap: balance; }
+  .actiuni { display: flex; gap: var(--spatiu-2); flex: none; }
 
   @media (prefers-reduced-motion: no-preference) {
+    :global(.trecere) .foto, :global(.trecere) .nume { animation: none; }
     .foto { animation: aseaza 1600ms var(--ease-out) both; }
     .nume { animation: scrie 1100ms var(--ease-in-out) 150ms both; }
     @keyframes aseaza { from { transform: scale(1.1); } }
-    @keyframes scrie { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% 0 -10% 0); } }
     @supports (animation-timeline: scroll()) {
       .foto :global(img) { animation: pleaca linear both; animation-timeline: scroll(); animation-range: 0 100vh; }
       @keyframes pleaca { to { transform: translateY(9%) scale(1.05); } }
@@ -47,8 +47,8 @@ import Nume from './Nume.astro';
     .intro { padding: 0 12px; }
     .rama { height: auto; overflow: visible; border-radius: 0; }
     .nume { position: static; padding: 4px 8px 20px; }
-    .foto { aspect-ratio: 366 / 300; border-radius: var(--raza); overflow: hidden; }
-    .jos { flex-direction: column; gap: 20px; padding: 24px 8px 0; }
+    .foto { aspect-ratio: 366 / 300; border-radius: var(--raza-mare); overflow: hidden; }
+    .jos { flex-direction: column; gap: var(--spatiu-3); padding: 24px 8px 0; }
     .actiuni { width: 100%; }
   }
 </style>

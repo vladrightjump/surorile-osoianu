@@ -5,11 +5,47 @@
   --teracota: #b8431a;
   --teracota-inchis: #96330f;
   --sofran: #f2a93b;
+  --nisip-inchis: #e8d3b2;
   --ink: #2a1c14;
   --ink-2: #3b2a1f;
   --soft: #6b5443;
-  --raza: 20px;
+  --sters: #857060;
+
+  /* Colțuri: detalii, butoane și plăcuțe, fotografii și carduri. */
+  --raza-mica: 8px;
+  --raza: 12px;
+  --raza-mare: 20px;
+  --umbra: 0 14px 36px rgb(42 28 20 / 0.24);
+
+  --text-1: 17px;
+  --text-2: 20px;
+  --text-3: 24px;
+  --text-4: clamp(26px, 2.4vw, 32px);
+  --text-5: clamp(34px, 2.8vw, 40px);
+  --rand-1: 1.05;
+  --rand-2: 1.2;
+  --rand-3: 1.45;
+
+  --spatiu-1: 8px;
+  --spatiu-2: 12px;
+  --spatiu-3: 16px;
+  --spatiu-4: 28px;
+  --spatiu-5: 44px;
+  --spatiu-6: 72px;
+  --sectiune: clamp(64px, 8vw, 112px);
   --margine: clamp(20px, 4.5vw, 64px);
+
+  /* Timp: răspuns la mouse, schimbare de stare, fotografii și panouri, apariții. */
+  --rapid: 160ms;
+  --mediu: 260ms;
+  --lent: 520ms;
+  --aparitie: 900ms;
+  /* O cruciuliță, folosită ca șablon: culoarea vine de la elementul care o poartă. */
+  --cruce: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Cpath d='M1 1l5 5M6 1 1 6' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+
+  /* O margine cusută: zigzag teracotă, cu puncte de șofran. Un model are 20 pe 15 pixeli. */
+  --cusatura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='15' stroke-width='1.6'%3E%3Cpath stroke='%23b8431a' d='M1 1l3 3m0-3L1 4M6 6l3 3m0-3L6 9M11 11l3 3m0-3l-3 3M16 6l3 3m0-3l-3 3'/%3E%3Cpath stroke='%23f2a93b' d='M11 1l3 3m0-3l-3 3M1 11l3 3m0-3l-3 3'/%3E%3C/svg%3E");
+
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
@@ -17,49 +53,94 @@
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body {
-  font: 400 20px/1.45 'Alegreya Sans', sans-serif;
+  font: 400 var(--text-2)/var(--rand-3) 'Alegreya Sans', sans-serif;
   color: var(--ink);
   background: var(--alb);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
-html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+/* Fundalul umple și locul barei de derulare, altfel rămâne o dungă albă lângă galerie. */
+html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; background: var(--cald); }
 ::selection { background: var(--sofran); color: var(--ink); }
 :focus-visible { outline: 3px solid var(--teracota); outline-offset: 3px; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
 button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; }
 a { color: inherit; }
-h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 60px); line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance; }
+a, button { transition: scale var(--rapid) var(--ease-out); }
+h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 60px); line-height: var(--rand-1); letter-spacing: -0.01em; text-wrap: balance; width: fit-content; }
+h2::after { content: ''; display: block; width: 160px; height: 15px; margin-top: var(--spatiu-3); background: var(--cusatura) repeat-x; }
 .icon { flex: none; fill: currentColor; display: block; }
 .w { max-width: 1440px; margin: auto; padding-inline: var(--margine); }
-.sectiune { padding-block: clamp(64px, 8vw, 112px); }
+.sectiune { padding-block: var(--sectiune); }
 .cald { background: var(--cald); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: 52px; padding: 0 22px; border-radius: 12px;
-  font-weight: 700; font-size: 19px; text-decoration: none; white-space: nowrap;
-  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--spatiu-2);
+  min-height: 52px; padding: 0 22px; border-radius: var(--raza);
+  font-weight: 700; font-size: var(--text-2); text-decoration: none; white-space: nowrap;
+  position: relative; transition: scale var(--rapid) var(--ease-out), background-color var(--rapid) ease;
 }
-.btn:active { transform: scale(0.97); }
-.btn.plin { background: var(--teracota); color: #fff; }
-.btn.calm { background: var(--nisip); }
+.btn.plin { background: var(--teracota); color: var(--alb); --fir: var(--sofran); }
+.btn.calm { --fond: var(--nisip); background: var(--fond); }
+.cald .btn.calm { --fond: var(--nisip-inchis); }
+
+/* Butonul pătrat, doar cu iconiță. */
 .patrat {
-  width: 52px; height: 52px; border-radius: 12px; background: #fff; color: var(--teracota);
-  display: grid; place-items: center; flex: none;
-  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+  width: var(--latura, 52px); height: var(--latura, 52px); border-radius: var(--raza);
+  background: var(--fond, var(--alb)); color: var(--teracota); display: grid; place-items: center; flex: none;
+  transition: scale var(--rapid) var(--ease-out), background-color var(--rapid) ease, color var(--rapid) ease;
 }
-.patrat:active { transform: scale(0.95); }
+
+/* O fotografie în ramă: rama stă pe loc, fotografia se apropie puțin. */
+.poza { overflow: hidden; }
+.poza img { transition: transform var(--lent) var(--ease-out); }
+.btn .icon, .patrat .icon { transition: transform var(--mediu) var(--ease-out); }
+
+/* Cusătura: un rând de cruciulițe care se coase de la stânga la dreapta sub ce atingi. */
+.cusut { position: relative; }
+.cusut::after, .btn::after {
+  content: ''; position: absolute; inset: auto 0 -7px; height: 7px; pointer-events: none;
+  background: var(--fir, var(--teracota)); mask: var(--cruce) 0 0 / 7px 7px round;
+  clip-path: inset(0 100% 0 0); transition: clip-path var(--mediu) steps(12);
+}
+.btn::after { inset: auto 22px 5px; }
+.cusut[aria-current]::after, [aria-current] .cusut::after { clip-path: inset(0); }
 
 @media (hover: hover) and (pointer: fine) {
   .btn.plin:hover { background: var(--teracota-inchis); }
-  .btn.calm:hover { background: #e8d3b2; }
+  .btn.calm:hover { background: color-mix(in srgb, var(--fond) 88%, var(--sters)); }
+  .btn:hover .icon { transform: rotate(-8deg) scale(1.12); }
+  .patrat:hover, button:hover .patrat { background: var(--teracota); color: var(--alb); }
+  .patrat:hover .icon, button:hover .patrat .icon { transform: scale(1.12); }
+  .poza:hover img, a:hover .poza img, button:hover .poza img { transform: scale(1.05); }
+  .btn:hover::after, .cusut:hover::after, a:hover .cusut::after { clip-path: inset(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button):active { scale: var(--apasat, 0.97); }
 }
 
 /* Apariții la derulare. Fără JavaScript totul rămâne vizibil. */
-.js [data-apare] > * { transition: opacity 500ms ease, transform 700ms var(--ease-out); transition-delay: calc(var(--i, 0) * 60ms); }
-.js [data-apare]:not(.vazut) > * { opacity: 0; transform: translateY(36px); }
+/* Titlurile se scriu și se cos, fotografiile se dezvelesc de jos în sus, cardurile urcă la loc. */
+.js :is(h2, [data-apare]):not(.vazut, :focus-within) { opacity: 0; }
+.js h2.vazut { animation: scrie var(--aparitie) var(--ease-out) backwards; }
+.js h2.vazut::after { animation: coase-rand var(--aparitie) steps(32) var(--mediu) backwards; }
+/* Pauza dintre vecini scade puțin de la unul la altul, ca un val. */
+.js [data-apare].vazut { animation: urca var(--lent) var(--ease-out) calc(var(--i, 0) * (70ms - var(--i, 0) * 5ms)) backwards; }
+.js [data-apare='dezveleste'].vazut { animation-name: dezveleste; animation-duration: var(--aparitie); }
+/* La trecerea dintre pagini, ce se vede de la început vine odată cu pagina. */
+.js .direct, .js .direct::after { animation: none !important; }
+@keyframes scrie { from { clip-path: inset(-10% 100% -20% 0); } to { clip-path: inset(-10% -5% -20% 0); } }
+@keyframes coase-rand { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes urca { from { opacity: 0; transform: translateY(28px); } }
+@keyframes dezveleste { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+@keyframes apare { from { opacity: 0; } }
+
+/* Trecerea dintre cele două pagini (pornită în Pagina.astro): antetul stă pe loc, iar pagina nouă se întinde de la stânga. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: coase-rand var(--lent) var(--ease-in-out) both; mix-blend-mode: normal; }
+}
 
 /* Fotografia se mișcă ușor în rama ei cât timp derulezi. */
 @media (prefers-reduced-motion: no-preference) {
@@ -70,5 +151,8 @@ h2 { font-weight: 800; font-size: clamp(38px, 4.4vw, 60px); line-height: 1.04; l
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js [data-apare] > *, .js [data-apare]:not(.vazut) > * { opacity: 1; transform: none; transition: none; }
+  .poza img, .btn .icon, .patrat .icon { transition: none; transform: none !important; }
+  .cusut::after, .btn::after { transition: none; }
+  .js :is(h2, [data-apare]).vazut { animation: apare var(--mediu) ease backwards; }
+  .js h2.vazut::after { animation: none; }
 }

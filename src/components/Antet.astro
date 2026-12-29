@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import emblema from '../assets/broderie/emblema-maro.png';
+import motiv from '../assets/broderie/motiv-teracota.png';
 import Icon from './Icon.astro';
 import Retele from './Retele.astro';
 
@@ -14,45 +15,45 @@ const legaturi = [
 <header>
   <div class="w">
     <a href={baza || '#sus'} class="emblema-mica" aria-label="Surorile Osoianu, început"><Image src={emblema} alt="" width={116} /></a>
-    <nav id="nav" aria-label="Meniu principal">
-      {legaturi.map(([id, nume]) => <a href={`${baza}#${id}`}>{nume}</a>)}
+    <nav id="nav" aria-label="Meniu principal" style={`--motiv:url(${motiv.src})`}>
+      {legaturi.map(([id, nume]) => <a class="cusut" href={`${baza}#${id}`}>{nume}</a>)}
     </nav>
     <div class="retele-antet"><Retele /></div>
-    <button class="meniu" aria-expanded="false" aria-controls="nav"><span>Meniu</span><Icon nume="list" /></button>
+    <button class="meniu" aria-expanded="false" aria-controls="nav"><span>Meniu</span><Icon nume="list" /><Icon nume="x" /></button>
   </div>
 </header>
 
 <style>
-  header { position: sticky; top: 0; z-index: 20; background: var(--alb); }
+  header { position: sticky; top: 0; z-index: 20; background: var(--alb); view-transition-name: antet; }
   .w { display: flex; align-items: center; justify-content: space-between; height: 84px; }
   .emblema-mica { width: 58px; height: 58px; }
-  .emblema-mica :global(img) { transition: transform 700ms var(--ease-out); }
-  nav { display: flex; gap: 30px; }
-  nav a { font-weight: 700; text-decoration: none; padding: 8px 0; position: relative; }
-  nav a::after {
-    content: ''; position: absolute; inset: auto 0 2px; height: 3px; border-radius: 2px; background: var(--teracota);
-    transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease-out);
-  }
-  nav a[aria-current]::after { transform: none; }
-  .meniu { display: none; align-items: center; gap: 8px; font-weight: 700; min-height: 44px; }
+  .emblema-mica :global(img) { transition: transform var(--lent) var(--ease-out); }
+  nav { display: flex; gap: var(--spatiu-4); }
+  nav a { font-weight: 700; text-decoration: none; padding: 8px 0; }
+  nav a::after { bottom: 0; }
+  .meniu { display: none; align-items: center; gap: var(--spatiu-1); font-weight: 700; min-height: 44px; transition: scale var(--rapid) var(--ease-out), color var(--rapid) ease; }
+  .meniu[aria-expanded='false'] :global(.icon:last-child), .meniu[aria-expanded='true'] :global(.icon:nth-child(2)) { display: none; }
   @media (hover: hover) and (pointer: fine) {
-    nav a:hover::after { transform: none; }
+    .meniu:hover { color: var(--teracota); }
     .emblema-mica:hover :global(img) { transform: rotate(90deg); }
   }
-  @media (max-width: 1100px) { nav { gap: 22px; } .retele-antet { display: none; } }
+  @media (max-width: 1100px) { nav { gap: var(--spatiu-4); } .retele-antet { display: none; } }
   @media (max-width: 700px) {
     .w { height: 72px; }
     .emblema-mica { width: 48px; height: 48px; }
     .meniu { display: flex; }
     nav {
-      position: fixed; inset: 72px 0 0; background: #fff; flex-direction: column; gap: 0; padding: 12px 20px; font-size: 30px;
-      visibility: hidden; opacity: 0; transition: opacity 200ms ease, visibility 200ms;
+      position: fixed; inset: 72px 0 0; background: var(--alb); flex-direction: column; gap: 0; padding: 12px 20px; font-size: var(--text-5);
+      visibility: hidden; opacity: 0; transition: opacity var(--rapid) ease, visibility var(--rapid);
     }
     nav.deschis { visibility: visible; opacity: 1; }
-    nav a { padding: 14px 0; }
-    nav a::after { display: none; }
+    /* Meniul deschis își coase broderia la bază. */
+    nav::after { content: ''; height: 44px; margin: auto -20px 0; background: var(--motiv) center / auto 44px repeat-x; clip-path: inset(0 50%); transition: clip-path 0s var(--rapid); }
+    nav.deschis::after { clip-path: inset(0); transition: clip-path var(--aparitie) var(--ease-out); }
+    :global(html:has(nav.deschis)) { overflow: hidden; }
+    nav a { padding: 14px 0; align-self: flex-start; }
   }
-  @media (prefers-reduced-motion: reduce) { .emblema-mica :global(img) { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .emblema-mica :global(img), nav::after, nav.deschis::after { transition: none; } }
 </style>
 
 <script>

@@ -2,17 +2,22 @@
 export const putinaMiscare = matchMedia('(prefers-reduced-motion: reduce)');
 export const cuMouse = matchMedia('(hover: hover) and (pointer: fine)');
 
+let prima = true;
 const vazut = new IntersectionObserver(
   (intrari) => {
+    const direct = prima && document.documentElement.classList.contains('trecere');
+    prima = false;
     for (const { isIntersecting, target } of intrari) {
       if (!isIntersecting) continue;
       target.classList.add('vazut');
+      if (direct) target.classList.add('direct');
       vazut.unobserve(target);
     }
   },
-  { rootMargin: '0px 0px -14% 0px' },
+  // Marginea de sus prinde și ce a fost sărit la o derulare rapidă, ca să nu rămână ascuns.
+  { rootMargin: '99999px 0px -14% 0px' },
 );
-document.querySelectorAll('[data-apare], [data-vazut]').forEach((el) => vazut.observe(el));
+document.querySelectorAll('h2, [data-apare], [data-vazut]').forEach((el) => vazut.observe(el));
 
 // Broderia urmărește derularea cu o mică întârziere, așa că nu sare odată cu rotița.
 const cusaturi = [...document.querySelectorAll<HTMLElement>('[data-cusut]')].map((el) => ({ el, tinta: 0, acum: 0 }));
