@@ -34,10 +34,25 @@ To change text, dates or links, edit the two files in `src/data`.
 
 All movement is reduced when the visitor asks their device for less motion.
 
-## Publish
+## Make a change
+
+`main` is the live site. Every change goes through its own branch and a pull request.
 
 ```bash
-vercel deploy --prod
+git switch main && git pull
+git switch -c my-feature
+# edit, then check it
+npm run build
+git push -u origin my-feature
 ```
+
+1. Open a pull request into `main`. GitHub checks that the site builds.
+2. For Vlad's commits, Vercel also adds a preview link.
+3. When it is ready, Vlad presses **Merge pull request** (the "Create a merge commit" option).
+4. Vercel publishes `main` to https://surorile-osoianu.vercel.app within a few minutes.
+
+Vlad has to be the one who merges. The Vercel account is on the free plan and the repository is private, so Vercel only builds commits written by the account owner. Do not use squash or rebase on someone else's pull request: the commit keeps their name and the site does not update.
+
+Do not run `vercel deploy --prod` by hand: it can put code online that is not in `main`.
 
 `vercel.json` currently hides the page from search engines (`X-Robots-Tag: noindex`). Remove that header when this becomes the main site.
