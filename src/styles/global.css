@@ -138,8 +138,10 @@ h2::after { content: ''; display: block; width: 160px; height: 15px; margin-top:
 
 /* Trecerea dintre cele două pagini (pornită în Pagina.astro): antetul stă pe loc, iar pagina nouă se întinde de la stânga. */
 @media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(root) { animation: none; }
-  ::view-transition-new(root) { animation: coase-rand var(--lent) var(--ease-in-out) both; mix-blend-mode: normal; }
+  :root:not(.tradus)::view-transition-old(root) { animation: none; }
+  :root:not(.tradus)::view-transition-new(root) { animation: coase-rand var(--lent) var(--ease-in-out) both; mix-blend-mode: normal; }
+  /* Între limbi se schimbă doar textul: pagina se topește pe loc, iar pastila alunecă. */
+  ::view-transition-group(limba) { animation-duration: var(--mediu); animation-timing-function: var(--ease-out); }
 }
 
 /* Fotografia se mișcă ușor în rama ei cât timp derulezi. */

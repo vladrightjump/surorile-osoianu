@@ -2,17 +2,22 @@
 import { Image } from 'astro:assets';
 import { aparitii } from '../data/continut';
 import Icon from './Icon.astro';
-const nume = { podcast: 'Podcast', tv: 'TV', radio: 'Radio', articol: 'Articol' };
+import { limbaDin } from '../limba';
+const limba = limbaDin(Astro.url);
+const t = {
+  ro: { titlu: 'Apariții media', podcast: 'Podcast', tv: 'TV', radio: 'Radio', articol: 'Articol' },
+  en: { titlu: 'In the media', podcast: 'Podcast', tv: 'TV', radio: 'Radio', articol: 'Article' },
+}[limba];
 ---
 <section class="sectiune cald" id="presa">
   <div class="w">
-    <h2>Apariții media</h2>
+    <h2>{t.titlu}</h2>
     <div class="presa">
       {aparitii.map((a, i) => (
         <a href={a.link} target="_blank" rel="noopener" data-apare style={`--i:${i % 3}`}>
           <div class="foto poza"><Image src={a.foto} alt="" widths={[420, 800]} sizes="(max-width: 700px) 100vw, 420px" /></div>
-          <h3><Icon nume={a.fel} /><span class="cusut"><span class="sr">{nume[a.fel]}: </span>{a.sursa}</span><Icon nume="ext" marime={20} /></h3>
-          <p>{a.titlu}</p>
+          <h3><Icon nume={a.fel} /><span class="cusut"><span class="sr">{t[a.fel]}: </span>{a.sursa}</span><Icon nume="ext" marime={20} /></h3>
+          <p>{a.titlu[limba]}</p>
         </a>
       ))}
     </div>

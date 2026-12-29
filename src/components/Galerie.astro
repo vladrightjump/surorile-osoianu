@@ -2,24 +2,30 @@
 import { Image, getImage } from 'astro:assets';
 import { galerie } from '../data/continut';
 import Icon from './Icon.astro';
+import { limbaDin } from '../limba';
+const limba = limbaDin(Astro.url);
+const t = {
+  ro: { titlu: 'Galerie foto', mareste: 'Mărește', inchide: 'Închide', inapoi: 'Fotografia anterioară', inainte: 'Fotografia următoare', din: 'din' },
+  en: { titlu: 'Photo gallery', mareste: 'Enlarge', inchide: 'Close', inapoi: 'Previous photo', inainte: 'Next photo', din: 'of' },
+}[limba];
 const mari = await Promise.all(galerie.map((g) => getImage({ src: g.foto, width: Math.min(1500, g.foto.width), format: 'webp' })));
 ---
 <section class="sectiune" id="galerie">
   <div class="w">
-    <h2>Galerie foto</h2>
+    <h2>{t.titlu}</h2>
     <div class="galerie">
       {galerie.map((g, i) => (
-        <button class="foto poza adanc" data-apare="dezveleste" style={`--i:${i % 2 * 2}`} data-mare={mari[i].src} data-alt={g.alt} aria-label={`Mărește: ${g.alt}`}>
-          <Image src={g.foto} alt={g.alt} widths={[400, 800, 1100]} sizes="(max-width: 700px) 100vw, 780px" />
+        <button class="foto poza adanc" data-apare="dezveleste" style={`--i:${i % 2 * 2}`} data-mare={mari[i].src} data-alt={g.alt[limba]} aria-label={`${t.mareste}: ${g.alt[limba]}`}>
+          <Image src={g.foto} alt={g.alt[limba]} widths={[400, 800, 1100]} sizes="(max-width: 700px) 100vw, 780px" />
           <span class="lupa patrat"><Icon nume="zoom" /></span>
         </button>
       ))}
     </div>
   </div>
-  <dialog id="album-foto" aria-label="Galerie foto">
-    <div class="sus"><span id="numar" aria-live="polite"></span><button class="patrat" data-inchide aria-label="Închide"><Icon nume="x" /></button></div>
+  <dialog id="album-foto" aria-label={t.titlu}>
+    <div class="sus"><span id="numar" data-din={t.din} aria-live="polite"></span><button class="patrat" data-inchide aria-label={t.inchide}><Icon nume="x" /></button></div>
     <div class="mare"><img alt="" /></div>
-    <div class="jos"><button class="patrat" data-pas="-1" aria-label="Fotografia anterioară"><Icon nume="left" /></button><button class="patrat" data-pas="1" aria-label="Fotografia următoare"><Icon nume="right" /></button></div>
+    <div class="jos"><button class="patrat" data-pas="-1" aria-label={t.inapoi}><Icon nume="left" /></button><button class="patrat" data-pas="1" aria-label={t.inainte}><Icon nume="right" /></button></div>
   </dialog>
 </section>
 
@@ -56,12 +62,13 @@ const mari = await Promise.all(galerie.map((g) => getImage({ src: g.foto, width:
   const d = document.querySelector<HTMLDialogElement>('#album-foto')!;
   const img = d.querySelector('img')!;
   const poze = [...document.querySelectorAll<HTMLElement>('.galerie .foto')];
+  const numar = d.querySelector<HTMLElement>('#numar')!;
   let i = 0;
   const arata = (n: number, sens = 0) => {
     i = (n + poze.length) % poze.length;
     img.src = poze[i].dataset.mare!;
     img.alt = poze[i].dataset.alt!;
-    d.querySelector('#numar')!.textContent = `${i + 1} din ${poze.length}`;
+    numar.textContent = `${i + 1} ${numar.dataset.din} ${poze.length}`;
     if (putinaMiscare.matches) return;
     img.animate([{ opacity: 0, transform: sens ? `translateX(${sens * 48}px)` : 'scale(0.96)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
   };

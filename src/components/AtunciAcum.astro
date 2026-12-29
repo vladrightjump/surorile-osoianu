@@ -3,15 +3,20 @@ import { Image } from 'astro:assets';
 import atunci from '../assets/foto/familia-alb-negru.jpg';
 import acum from '../assets/foto/cerdac.jpg';
 import Icon from './Icon.astro';
+import { limbaDin } from '../limba';
+const t = {
+  ro: { altAtunci: 'Familia Osoianu într-o fotografie veche, alb-negru', altAcum: 'Surorile Osoianu astăzi, pe treptele cerdacului', atunci: 'Atunci', acum: 'Acum', compara: 'Compară fotografia de atunci cu cea de acum' },
+  en: { altAtunci: 'The Osoianu family in an old black-and-white photograph', altAcum: 'The Osoianu Sisters today, on the porch steps', atunci: 'Then', acum: 'Now', compara: 'Compare the old photograph with the recent one' },
+}[limbaDin(Astro.url)];
 const marimi = '(max-width: 700px) 100vw, 1150px';
 ---
 <div class="cmp" id="cmp" data-apare="dezveleste">
-  <Image src={atunci} widths={[480, 700]} sizes={marimi} alt="Familia Osoianu într-o fotografie veche, alb-negru" draggable="false" />
-  <div class="acum"><Image src={acum} widths={[480, 800, 1124]} sizes={marimi} alt="Surorile Osoianu astăzi, pe treptele cerdacului" draggable="false" /></div>
-  <span class="eticheta a">Atunci</span>
-  <span class="eticheta b">Acum</span>
+  <Image src={atunci} widths={[480, 700]} sizes={marimi} alt={t.altAtunci} draggable="false" />
+  <div class="acum"><Image src={acum} widths={[480, 800, 1124]} sizes={marimi} alt={t.altAcum} draggable="false" /></div>
+  <span class="eticheta a">{t.atunci}</span>
+  <span class="eticheta b">{t.acum}</span>
   <div class="maner"><span><Icon nume="arrows" marime={30} /></span></div>
-  <input type="range" min="0" max="100" value="50" aria-label="Compară fotografia de atunci cu cea de acum" />
+  <input type="range" min="0" max="100" value="50" aria-label={t.compara} />
 </div>
 
 <style>

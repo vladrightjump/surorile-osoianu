@@ -3,17 +3,22 @@ import { Image } from 'astro:assets';
 import capita from '../assets/foto/capita-de-fan.jpg';
 import Icon from './Icon.astro';
 import Nume from './Nume.astro';
+import { limbaDin } from '../limba';
+const t = {
+  ro: { alt: 'Cele cinci surori în ie și catrință, lângă o căpiță de fân, toamna', text: 'Cinci surori din Horești care cântă folclorul în stare pură.', asculta: 'Ascultă pe Spotify', invita: 'Invită-le la un concert' },
+  en: { alt: 'The five sisters in embroidered blouses and woven skirts, beside a haystack in autumn', text: 'Five sisters from Horești, Moldova, who sing folklore in its pure form.', asculta: 'Listen on Spotify', invita: 'Book them for a concert' },
+}[limbaDin(Astro.url)];
 ---
 <div class="intro">
   <div class="rama">
     <div class="nume"><Nume /></div>
-    <div class="foto"><Image src={capita} widths={[480, 800, 1100, 1500]} sizes="(max-width: 700px) 100vw, 1392px" alt="Cele cinci surori în ie și catrință, lângă o căpiță de fân, toamna" loading="eager" fetchpriority="high" /></div>
+    <div class="foto"><Image src={capita} widths={[480, 800, 1100, 1500]} sizes="(max-width: 700px) 100vw, 1392px" alt={t.alt} loading="eager" fetchpriority="high" /></div>
   </div>
   <div class="jos">
-    <p>Cinci surori din Horești care cântă folclorul în stare pură.</p>
+    <p>{t.text}</p>
     <div class="actiuni">
-      <a class="btn plin" href="https://open.spotify.com/album/0mH4kuUHjbc3c8gS4jQf8w" target="_blank" rel="noopener"><Icon nume="spotify" />Ascultă pe Spotify</a>
-      <a class="btn calm" href="#contacte"><Icon nume="phone" />Invită-le la un concert</a>
+      <a class="btn plin" href="https://open.spotify.com/album/0mH4kuUHjbc3c8gS4jQf8w" target="_blank" rel="noopener"><Icon nume="spotify" />{t.asculta}</a>
+      <a class="btn calm" href="#contacte"><Icon nume="phone" />{t.invita}</a>
     </div>
   </div>
 </div>

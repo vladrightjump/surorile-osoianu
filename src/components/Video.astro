@@ -2,26 +2,31 @@
 import { Image } from 'astro:assets';
 import { clipuri } from '../data/continut';
 import Icon from './Icon.astro';
+import { limbaDin } from '../limba';
+const t = {
+  ro: { titlu: 'Video', reda: 'Redă', canal: 'Canalul de YouTube' },
+  en: { titlu: 'Videos', reda: 'Play', canal: 'YouTube channel' },
+}[limbaDin(Astro.url)];
 ---
 <section class="sectiune cald" id="video">
   <div class="w">
-    <h2>Video</h2>
+    <h2>{t.titlu}</h2>
     <div class="video">
       <div>
         <div class="ecran poza" data-apare="dezveleste">
           <div class="cadru"></div>
           {clipuri.map((c, i) => <div class:list={['poster', { activ: i === 0 }]}><Image src={c.poster} alt="" widths={[640, 1280]} sizes="(max-width: 1100px) 100vw, 910px" /></div>)}
-          <button class="reda" aria-label={`Redă: ${clipuri[0].titlu}`}><span><Icon nume="play" marime={38} /></span></button>
+          <button class="reda" data-reda={t.reda} aria-label={`${t.reda}: ${clipuri[0].titlu}`}><span><Icon nume="play" marime={38} /></span></button>
         </div>
-        <p class="titlu">{clipuri[0].titlu}</p>
+        <p class="titlu" lang="ro">{clipuri[0].titlu}</p>
       </div>
       <div class="clipuri">
         {clipuri.map((c, i) => (
           <button class="clip" data-apare style={`--i:${i}`} aria-pressed={i === 0 ? 'true' : 'false'} data-id={c.id} data-start={c.start}>
-            <span class="mica poza"><Image src={c.poster} alt="" width={300} height={169} /><i><Icon nume="play" marime={18} /></i></span><span class="nume-clip">{c.titlu}</span>
+            <span class="mica poza"><Image src={c.poster} alt="" width={300} height={169} /><i><Icon nume="play" marime={18} /></i></span><span class="nume-clip" lang="ro">{c.titlu}</span>
           </button>
         ))}
-        <a class="btn calm" href="https://www.youtube.com/@SurorileOsoianuOfficial" target="_blank" rel="noopener"><Icon nume="youtube" />Canalul de YouTube</a>
+        <a class="btn calm" href="https://www.youtube.com/@SurorileOsoianuOfficial" target="_blank" rel="noopener"><Icon nume="youtube" />{t.canal}</a>
       </div>
     </div>
   </div>
@@ -114,7 +119,7 @@ import Icon from './Icon.astro';
     opreste();
     postere.forEach((p, j) => p.classList.toggle('activ', j === i));
     document.querySelector('.video .titlu')!.textContent = titlu(i);
-    reda.setAttribute('aria-label', `Redă: ${titlu(i)}`);
+    reda.setAttribute('aria-label', `${reda.dataset.reda}: ${titlu(i)}`);
     previzualizeaza(250);
     // Un clip pornit cu sunet nu este întrerupt de trecerea mouse-ului peste listă.
   }, 220, () => !ecran.classList.contains('canta'));

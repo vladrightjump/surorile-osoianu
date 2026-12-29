@@ -60,4 +60,4 @@ Content enters once. There are three entrances:
 - A new entrance goes through `data-apare`, so content stays visible without JavaScript.
 - Animate only `transform`, `scale`, `translate`, `rotate`, `opacity` and `clip-path`. The open sister card is the one exception.
 - With reduced motion, an entrance becomes a 260ms fade. Each new animation needs its own version in a `prefers-reduced-motion` block.
-- The wipe between the two pages is a view transition. Its `@view-transition` rule must stay in the page head in `Pagina.astro`. From the stylesheet it ran only 5 times out of 12.
+- The wipe between the two pages is a view transition. Between the two languages the page fades instead, because only the text changes. Its `@view-transition` rule must stay in the page head in `Pagina.astro`. From the stylesheet it ran only 5 times out of 12.

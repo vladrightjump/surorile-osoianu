@@ -3,23 +3,30 @@ import { Image } from 'astro:assets';
 import emblema from '../assets/broderie/emblema-maro.png';
 import motiv from '../assets/broderie/motiv-teracota.png';
 import Icon from './Icon.astro';
+import Limba from './Limba.astro';
 import Retele from './Retele.astro';
+import { cale, limbaDin, paginaDin } from '../limba';
 
 // Pe celelalte pagini legăturile duc înapoi la secțiunile de pe prima pagină.
-const baza = Astro.url.pathname === '/' ? '' : '/';
-const legaturi = [
-  ['despre', 'Despre'], ['albume', 'Albume'], ['video', 'Video'],
-  ['galerie', 'Galerie foto'], ['presa', 'Apariții media'], ['contacte', 'Contacte'],
-];
+const limba = limbaDin(Astro.url);
+const baza = paginaDin(Astro.url) === '/' ? '' : cale(limba, '/');
+const t = {
+  ro: { inceput: 'început', principal: 'Meniu principal', meniu: 'Meniu', inchide: 'Închide', despre: 'Despre', albume: 'Albume', video: 'Video', galerie: 'Galerie foto', presa: 'Apariții media', contacte: 'Contacte' },
+  en: { inceput: 'home', principal: 'Main menu', meniu: 'Menu', inchide: 'Close', despre: 'About', albume: 'Albums', video: 'Videos', galerie: 'Photos', presa: 'In the media', contacte: 'Contact' },
+}[limba];
+const legaturi = ['despre', 'albume', 'video', 'galerie', 'presa', 'contacte'] as const;
 ---
 <header>
   <div class="w">
-    <a href={baza || '#sus'} class="emblema-mica" aria-label="Surorile Osoianu, început"><Image src={emblema} alt="" width={116} /></a>
-    <nav id="nav" aria-label="Meniu principal" style={`--motiv:url(${motiv.src})`}>
-      {legaturi.map(([id, nume]) => <a class="cusut" href={`${baza}#${id}`}>{nume}</a>)}
+    <a href={baza || '#sus'} class="emblema-mica" aria-label={`Surorile Osoianu, ${t.inceput}`}><Image src={emblema} alt="" width={116} /></a>
+    <nav id="nav" aria-label={t.principal} style={`--motiv:url(${motiv.src})`}>
+      {legaturi.map((id) => <a class="cusut" href={`${baza}#${id}`}>{t[id]}</a>)}
     </nav>
-    <div class="retele-antet"><Retele /></div>
-    <button class="meniu" aria-expanded="false" aria-controls="nav"><span>Meniu</span><Icon nume="list" /><Icon nume="x" /></button>
+    <div class="dreapta">
+      <div class="retele-antet"><Retele /></div>
+      <Limba />
+      <button class="meniu" aria-expanded="false" aria-controls="nav" data-meniu={t.meniu} data-inchide={t.inchide}><span>{t.meniu}</span><Icon nume="list" /><Icon nume="x" /></button>
+    </div>
   </div>
 </header>
 
@@ -31,6 +38,7 @@ const legaturi = [
   nav { display: flex; gap: var(--spatiu-4); }
   nav a { font-weight: 700; text-decoration: none; padding: 8px 0; }
   nav a::after { bottom: 0; }
+  .dreapta { display: flex; align-items: center; gap: var(--spatiu-3); }
   .meniu { display: none; align-items: center; gap: var(--spatiu-1); font-weight: 700; min-height: 44px; transition: scale var(--rapid) var(--ease-out), color var(--rapid) ease; }
   .meniu[aria-expanded='false'] :global(.icon:last-child), .meniu[aria-expanded='true'] :global(.icon:nth-child(2)) { display: none; }
   @media (hover: hover) and (pointer: fine) {
@@ -38,20 +46,23 @@ const legaturi = [
     .emblema-mica:hover :global(img) { transform: rotate(90deg); }
   }
   @media (max-width: 1100px) { nav { gap: var(--spatiu-4); } .retele-antet { display: none; } }
-  @media (max-width: 700px) {
-    .w { height: 72px; }
-    .emblema-mica { width: 48px; height: 48px; }
+  @media (max-width: 860px) {
     .meniu { display: flex; }
     nav {
-      position: fixed; inset: 72px 0 0; background: var(--alb); flex-direction: column; gap: 0; padding: 12px 20px; font-size: var(--text-5);
+      position: fixed; inset: 84px 0 0; background: var(--alb); flex-direction: column; gap: 0; padding: 12px var(--margine); font-size: var(--text-5);
       visibility: hidden; opacity: 0; transition: opacity var(--rapid) ease, visibility var(--rapid);
     }
     nav.deschis { visibility: visible; opacity: 1; }
     /* Meniul deschis își coase broderia la bază. */
-    nav::after { content: ''; height: 44px; margin: auto -20px 0; background: var(--motiv) center / auto 44px repeat-x; clip-path: inset(0 50%); transition: clip-path 0s var(--rapid); }
+    nav::after { content: ''; height: 44px; margin: auto calc(var(--margine) * -1) 0; background: var(--motiv) center / auto 44px repeat-x; clip-path: inset(0 50%); transition: clip-path 0s var(--rapid); }
     nav.deschis::after { clip-path: inset(0); transition: clip-path var(--aparitie) var(--ease-out); }
     :global(html:has(nav.deschis)) { overflow: hidden; }
     nav a { padding: 14px 0; align-self: flex-start; }
+  }
+  @media (max-width: 700px) {
+    .w { height: 72px; }
+    .emblema-mica { width: 48px; height: 48px; }
+    nav { inset: 72px 0 0; }
   }
   @media (prefers-reduced-motion: reduce) { .emblema-mica :global(img), nav::after, nav.deschis::after { transition: none; } }
 </style>
@@ -62,7 +73,7 @@ const legaturi = [
   const pune = (deschis: boolean) => {
     nav.classList.toggle('deschis', deschis);
     buton.setAttribute('aria-expanded', String(deschis));
-    buton.firstElementChild!.textContent = deschis ? 'Închide' : 'Meniu';
+    buton.firstElementChild!.textContent = buton.dataset[deschis ? 'inchide' : 'meniu']!;
   };
   buton.onclick = () => pune(!nav.classList.contains('deschis'));
   nav.onclick = () => pune(false);
